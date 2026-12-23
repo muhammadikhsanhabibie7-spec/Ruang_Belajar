@@ -52,7 +52,7 @@ $activeAcademy = $activeAcademy ?? '';
         </span>
         <h1 class="display-6 fw-bold mb-2">3 Academy &bull; 18 Departemen &bull; 40 Program Kursus Online</h1>
         <p class="text-white-50 mx-auto mb-4" style="max-width:680px;">
-            Pendidikan nonformal terstruktur untuk Anak (Kids Coding), Pelajar, Mahasiswa, Karyawan hingga UMKM — lengkap dengan Self-Paced, Live Webinar, Tugas Mandiri, Final Project &amp; Sertifikat Digital.
+            Pendidikan nonformal terstruktur untuk Anak (Kids Coding), Pelajar, Fresh Graduate, Karyawan, Profesional hingga UMKM — lengkap dengan Self-Paced, Live Webinar, Tugas Mandiri, Final Project &amp; Sertifikat Digital.
         </p>
         <div class="mx-auto bg-white rounded-pill p-1 ps-3 d-flex align-items-center gap-2 shadow-lg" style="max-width:540px;">
             <i class="bi bi-search text-primary"></i>

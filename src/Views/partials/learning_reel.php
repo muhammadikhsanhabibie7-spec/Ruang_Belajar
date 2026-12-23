@@ -30,20 +30,20 @@ $headlineCopy = match ($currLang) {
             [
                 'label' => 'STEP 1 / 3',
                 'tag' => 'Online 1-on-1 Live',
-                'title' => 'Explore the subject through live practice',
-                'desc' => 'Your mentor explains tough university concepts while screen-sharing live code, formulas, or case studies. Two-way webcam interaction helps you practice step-by-step and master every topic with confidence.',
+                'title' => 'Explore UP SKILLING through live practice',
+                'desc' => 'Your tutor explains practical UP SKILLING topics while screen-sharing live code, workflows, or case studies. Two-way webcam interaction helps you practice step-by-step and master every skill with confidence.',
             ],
             [
                 'label' => 'STEP 2 / 3',
                 'tag' => 'Offline Classroom',
                 'title' => 'Experience interactive face-to-face classes',
-                'desc' => 'Prefer learning in person? Join our engaging offline classroom sessions with specialist lecturers — solve problems live on the whiteboard, ask questions freely, and sharpen your exam readiness.',
+                'desc' => 'Prefer learning in person? Join our engaging offline classroom sessions with industry practitioners — practice hands-on, discuss real cases, and build job-ready competence together.',
             ],
             [
                 'label' => 'STEP 3 / 3',
                 'tag' => 'Hybrid Project & LMS',
-                'title' => 'Review real projects & unlock the Student Portal',
-                'desc' => 'Tackle coding labs, assignments, and thesis reviews directly alongside your mentor. Subscribe to instantly unlock 16-session LMS modules, recorded replays, PDF certificates, and GPA 3.8+ guidance.',
+                'title' => 'Complete Practical Tasks & Unlock Digital Certificate',
+                'desc' => 'Work on Practical Assignments and your Final Project directly alongside your tutor. Enroll to instantly unlock 8–12 session LMS modules, 24/7 recorded replays, portfolio showcase, and verified PDF certificates.',
             ],
         ],
     ],
@@ -56,21 +56,21 @@ $headlineCopy = match ($currLang) {
         'steps' => [
             [
                 'label' => 'STEP 1 / 3',
-                'tag' => 'オンライン個別指導',
-                'title' => '画面共有と実践で分かりやすく学ぶ',
-                'desc' => '専任メンターがコードや演習問題を画面共有しながらリアルタイムで解説。双方向ウェブカメラで疑問点をその場で解消できます。',
+                'tag' => 'オンライン実践指導',
+                'title' => '画面共有と実践でスキルを分かりやすく学ぶ',
+                'desc' => '専任チューターがコードや実務演習を画面共有しながらリアルタイムで解説。双方向ウェブカメラで疑問点をその場で解消できます。',
             ],
             [
                 'label' => 'STEP 2 / 3',
-                'tag' => '対面クラス授業',
+                'tag' => '対面ワークショップ授業',
                 'title' => '教室での活気ある対面レッスンも選択可能',
-                'desc' => 'ホワイトボードを使った実践演習や活発なディスカッションを通じて、大学試験や実習対策を仲間・講師と徹底強化できます。',
+                'desc' => 'ホワイトボードを使った実践演習や活発なディスカッションを通じて、現場で使える実践スキルを仲間・講師と徹底強化できます。',
             ],
             [
                 'label' => 'STEP 3 / 3',
-                'tag' => 'プロジェクト＆LMS',
-                'title' => '課題・卒論レビューと学生ポータル全開放',
-                'desc' => '実践プロジェクトやレポート添削に加え、16回分のLMS教材・録画アーカイブ・PDF修了証がすべて利用可能になります。',
+                'tag' => '最終プロジェクト＆LMS',
+                'title' => '実践課題・最終プロジェクトとデジタル修了証',
+                'desc' => '毎回の実践課題やポートフォリオ制作に加え、8〜12回分のLMS教材・録画アーカイブ・デジタルPDF修了証がすべて利用可能になります。',
             ],
         ],
     ],
@@ -84,20 +84,20 @@ $headlineCopy = match ($currLang) {
             [
                 'label' => 'STEP 1 / 3',
                 'tag' => 'Kelas Dalam Talian',
-                'title' => 'Kuasai subjek melalui latihan secara langsung',
-                'desc' => 'Mentor menerangkan konsep sukar sambil berkongsi skrin kod, rumus dan kajian kes secara langsung dengan interaksi kamera 2 hala.',
+                'title' => 'Kuasai kemahiran melalui latihan secara langsung',
+                'desc' => 'Tutor menerangkan kemahiran UP SKILLING sambil berkongsi skrin kod, analisis dan kajian kes secara langsung dengan interaksi kamera 2 hala.',
             ],
             [
                 'label' => 'STEP 2 / 3',
                 'tag' => 'Kelas Bersemuka',
                 'title' => 'Alami suasana pembelajaran dalam kelas (Offline)',
-                'desc' => 'Sertai sesi bersemuka yang aktif bersama pensyarah pakar — latihan papan putih, perbincangan soalan peperiksaan dan bimbingan terus.',
+                'desc' => 'Sertai sesi bersemuka yang aktif bersama tutor praktisi industri — latihan praktikal, perbincangan kes sebenar dan bimbingan terus.',
             ],
             [
                 'label' => 'STEP 3 / 3',
-                'tag' => 'Projek & Portal LMS',
-                'title' => 'Semakan projek, tugasan & akses penuh Portal LMS',
-                'desc' => 'Bimbingan projek praktikal, tugasan kursus hingga tesis, lengkap dengan akses 16 modul LMS, rakaman sesi dan sijil PDF rasmi.',
+                'tag' => 'Projek Akhir & Portal LMS',
+                'title' => 'Tugasan praktikal, Projek Akhir & Sijil Digital',
+                'desc' => 'Bimbingan tugasan praktikal hingga projek akhir portfolio, lengkap dengan akses 8–12 modul LMS, rakaman sesi 24/7 dan sijil digital PDF rasmi.',
             ],
         ],
     ],
@@ -112,19 +112,19 @@ $headlineCopy = match ($currLang) {
                 'label' => 'STEP 1 / 3',
                 'tag' => 'Online 1-on-1 Live',
                 'title' => 'Eksplorasi materi lewat praktik langsung',
-                'desc' => 'Mentor menjelaskan konsep kuliah sulit sambil langsung berbagi layar (screen-share) dan mempraktikkan kode, rumus, atau studi kasus bersama kamu. Interaksi 2 arah lewat webcam bikin materi langsung paham tuntas.',
+                'desc' => 'Tutor menjelaskan materi UP SKILLING sambil langsung berbagi layar (screen-share) dan mempraktikkan kode, analisis, atau studi kasus bersama kamu. Interaksi 2 arah lewat webcam bikin skill langsung dikuasai.',
             ],
             [
                 'label' => 'STEP 2 / 3',
                 'tag' => 'Offline Ruang Kelas',
-                'title' => 'Rasakan serunya mengajar tatap muka di kelas',
-                'desc' => 'Lebih suka belajar langsung? Ikuti sesi tatap muka (offline) di ruang kelas bersama dosen dan mentor spesialis — bahas soal di papan tulis, diskusi interaktif, dan drill persiapan UTS/UAS secara nyata.',
+                'title' => 'Rasakan serunya belajar tatap muka di kelas',
+                'desc' => 'Lebih suka belajar langsung? Ikuti sesi tatap muka (offline) di ruang kelas bersama tutor & mentor praktisi — praktik langsung, diskusi interaktif, dan bedah studi kasus dunia kerja secara nyata.',
             ],
             [
                 'label' => 'STEP 3 / 3',
                 'tag' => 'Hybrid Proyek & LMS',
-                'title' => 'Bedah proyek, tugas & buka akses Portal LMS',
-                'desc' => 'Dampingi langsung pengerjaan tugas praktikum, debugging proyek kampus, hingga bimbingan skripsi. Aktifkan langganan untuk membuka 16 sesi modul LMS, rekaman kelas, dan sertifikat PDF resmi.',
+                'title' => 'Kerjakan Tugas Mandiri, Proyek Akhir & Raih Sertifikat',
+                'desc' => 'Dampingi langsung pengerjaan Tugas Mandiri per pertemuan hingga Proyek Akhir portofolio. Aktifkan kursus untuk membuka modul 8–12 sesi LMS, rekaman kelas 24/7, dan Sertifikat Digital PDF resmi.',
             ],
         ],
     ],
@@ -593,7 +593,7 @@ $headlineCopy = match ($currLang) {
                                 <video autoplay muted loop playsinline preload="auto">
                                     <source src="<?= e(asset('videos/cam_student.mp4')) ?>" type="video/mp4">
                                 </video>
-                                <span class="rb-pip-label"><i class="bi bi-headphones text-info"></i>Mahasiswa</span>
+                                <span class="rb-pip-label"><i class="bi bi-headphones text-info"></i>Peserta</span>
                             </div>
                             <div class="rb-pip-toolbar" aria-hidden="true">
                                 <span class="rb-pip-tool-ic is-on"><i class="bi bi-mic-fill"></i></span>
@@ -643,7 +643,7 @@ $headlineCopy = match ($currLang) {
 
                         <div class="rb-scene-bottom-grad">
                             <div class="rb-scene-caption">
-                                <i class="bi bi-laptop-fill text-warning me-1"></i>Bedah Proyek, Praktikum &amp; Tugas Kuliah Bersama Mentor
+                                <i class="bi bi-laptop-fill text-warning me-1"></i>Bedah Proyek Akhir, Praktik &amp; Tugas Mandiri Bersama Tutor
                             </div>
                         </div>
                     </div>

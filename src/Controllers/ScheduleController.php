@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 
 /**
- * SIAKAD Digital — Politeknik LP3I Jakarta (Kampus Pengembangan)
+ * Ruang Belajar — Nonformal UP SKILLING Online Academy & LMS
  *
  * @author    Muhammad Ikhsan Habibie
  * @copyright Copyright (c) 2026 Muhammad Ikhsan Habibie. All Rights Reserved.
- * @license   Proprietary — Hak Cipta Dilindungi Undang-Undang.
  */
 namespace App\Controllers;
 
@@ -75,7 +74,7 @@ class ScheduleController
         $prodis = $pdo->query('SELECT id, code, name FROM study_programs ORDER BY name')->fetchAll();
 
         return View::render('schedules/index', [
-            'title' => $mineOnly ? 'Jadwal Mengajar Saya' : 'Jadwal Perkuliahan',
+            'title' => $mineOnly ? 'Jadwal Mengajar Saya' : 'Jadwal Live Webinar & Mentoring',
             'schedules' => $stmt->fetchAll(),
             'years' => $years,
             'prodis' => $prodis,
@@ -96,7 +95,7 @@ class ScheduleController
     {
         $schedule = $this->find((int) $id);
         if (!$schedule) {
-            Flash::set('danger', 'Jadwal perkuliahan tidak ditemukan.');
+            Flash::set('danger', 'Jadwal kelas tidak ditemukan.');
             redirect('/schedules');
         }
         return $this->renderForm($schedule);
@@ -117,9 +116,9 @@ class ScheduleController
         try {
             $pdo = Database::getConnection();
             $pdo->prepare('DELETE FROM class_schedules WHERE id = :id')->execute([':id' => (int) $id]);
-            Flash::set('success', 'Jadwal perkuliahan berhasil dihapus.');
+            Flash::set('success', 'Jadwal kelas berhasil dihapus.');
         } catch (\Throwable $e) {
-            Flash::set('danger', 'Jadwal tidak dapat dihapus karena sudah diambil oleh mahasiswa pada KRS.');
+            Flash::set('danger', 'Jadwal tidak dapat dihapus karena sudah diikuti oleh peserta kursus.');
         }
         redirect('/schedules');
     }
@@ -139,15 +138,15 @@ class ScheduleController
             'end_time' => 'required',
             'quota' => 'required|int|between:5,300',
         ], [
-            'academic_year_id' => 'Tahun Akademik',
-            'course_id' => 'Mata Kuliah',
-            'lecturer_id' => 'Dosen Pengampu',
-            'room_id' => 'Ruang Perkuliahan',
+            'academic_year_id' => 'Periode Batch',
+            'course_id' => 'Modul Kursus',
+            'lecturer_id' => 'Tutor / Mentor',
+            'room_id' => 'Ruang Kelas / Studio',
             'class_name' => 'Nama Kelas',
             'day_of_week' => 'Hari',
             'start_time' => 'Jam Mulai',
             'end_time' => 'Jam Selesai',
-            'quota' => 'Kuota Mahasiswa',
+            'quota' => 'Kuota Peserta',
         ]);
 
         if (!empty($errors)) {
@@ -208,7 +207,7 @@ class ScheduleController
             )->execute($params);
         }
 
-        Flash::set('success', $id ? 'Jadwal perkuliahan berhasil diperbarui.' : 'Jadwal perkuliahan baru berhasil disimpan tanpa bentrok.');
+        Flash::set('success', $id ? 'Jadwal kelas berhasil diperbarui.' : 'Jadwal kelas baru berhasil disimpan tanpa bentrok.');
         redirect('/schedules');
     }
 
@@ -248,7 +247,7 @@ class ScheduleController
         $rooms = $pdo->query('SELECT id, code, name, capacity, room_type FROM rooms WHERE is_active = 1 ORDER BY code')->fetchAll();
 
         return View::render('schedules/form', [
-            'title' => $schedule ? 'Edit Jadwal Perkuliahan' : 'Tambah Jadwal Perkuliahan',
+            'title' => $schedule ? 'Edit Jadwal Live Webinar / Kelas' : 'Tambah Jadwal Live Webinar / Kelas',
             'schedule' => $schedule,
             'years' => $years,
             'courses' => $stmtCourses->fetchAll(),

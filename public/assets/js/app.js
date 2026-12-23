@@ -1,10 +1,10 @@
 /*!
- * SIAKAD Digital — Politeknik LP3I Jakarta (Kampus Pengembangan)
+ * Ruang Belajar — Nonformal UP SKILLING Online Academy & LMS
  * Author    : Muhammad Ikhsan Habibie
  * Copyright : Copyright (c) 2026 Muhammad Ikhsan Habibie. All Rights Reserved.
  */
 document.addEventListener('DOMContentLoaded', () => {
-  // Registration page dynamic NIM / NIDN toggle
+  // Registration page dynamic ID Peserta / ID Tutor toggle
   const regRoleSelect = document.getElementById('regRoleType');
   const regIdentityLabel = document.getElementById('regIdentityLabel');
   const regIdentityInput = document.getElementById('regIdentity');
@@ -15,10 +15,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const syncRegRole = () => {
       const isDosen = regRoleSelect.value === 'dosen';
       if (regIdentityLabel) {
-        regIdentityLabel.innerHTML = (isDosen ? 'NIDN' : 'NIM') + ' <span class="text-danger">*</span>';
+        regIdentityLabel.innerHTML = (isDosen ? 'ID Tutor' : 'ID Peserta') + ' <span class="text-danger">*</span>';
       }
       if (regIdentityInput) {
-        regIdentityInput.placeholder = isDosen ? 'Contoh: 0520089101' : 'Contoh: 202601099';
+        regIdentityInput.placeholder = isDosen ? 'Contoh: TUTOR-202601' : 'Contoh: RB202601099';
       }
       if (regEntryYearGroup) {
         regEntryYearGroup.style.display = isDosen ? 'none' : '';

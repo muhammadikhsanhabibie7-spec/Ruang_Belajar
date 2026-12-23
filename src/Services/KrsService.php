@@ -176,10 +176,10 @@ class KrsService
             $stmtAy->execute([':id' => $academicYearId]);
             $ay = $stmtAy->fetch();
             if (!$ay || (int) $ay['is_active'] !== 1) {
-                return ['ok' => false, 'message' => 'Pengisian KRS hanya dapat dilakukan pada tahun akademik yang sedang aktif.'];
+                return ['ok' => false, 'message' => 'Pendaftaran kelas hanya dapat dilakukan pada periode batch yang sedang aktif.'];
             }
             if (!$bypassWindow && !$this->isKrsWindowOpen($ay)) {
-                return ['ok' => false, 'message' => 'Periode pengisian KRS untuk tahun akademik ini sudah ditutup.'];
+                return ['ok' => false, 'message' => 'Periode pendaftaran kelas untuk batch ini sudah ditutup.'];
             }
 
             $krs = $this->getOrCreateKrs($studentId, $academicYearId);
@@ -188,7 +188,7 @@ class KrsService
             $krsLocked = $stmtKrsLock->fetch();
 
             if (!in_array($krsLocked['status'], ['draft', 'revision'], true)) {
-                return ['ok' => false, 'message' => 'KRS berstatus "' . $krsLocked['status'] . '" tidak dapat diubah.'];
+                return ['ok' => false, 'message' => 'Pendaftaran kelas berstatus "' . $krsLocked['status'] . '" tidak dapat diubah.'];
             }
 
             $stmtSch = $pdo->prepare(
@@ -203,16 +203,16 @@ class KrsService
             $stmtSch->execute([':id' => $scheduleId, ':ay_id' => $academicYearId]);
             $schedule = $stmtSch->fetch();
             if (!$schedule) {
-                return ['ok' => false, 'message' => 'Jadwal kelas tidak ditemukan pada tahun akademik aktif.'];
+                return ['ok' => false, 'message' => 'Jadwal kelas tidak ditemukan pada periode batch aktif.'];
             }
 
-            // Cek prasyarat mata kuliah
+            // Cek prasyarat modul kursus
             if (!empty($schedule['prerequisite_course_id'])) {
                 $passedIds = $this->getPassedCourseIds($studentId);
                 if (!in_array((int) $schedule['prerequisite_course_id'], $passedIds, true)) {
                     return [
                         'ok' => false,
-                        'message' => "Prasyarat mata kuliah belum terpenuhi: {$schedule['prereq_code']} - {$schedule['prereq_name']}.",
+                        'message' => "Prasyarat modul kursus belum terpenuhi: {$schedule['prereq_code']} - {$schedule['prereq_name']}.",
                     ];
                 }
             }
@@ -231,11 +231,11 @@ class KrsService
                 return ['ok' => false, 'message' => "Kuota kelas {$schedule['course_code']} ({$schedule['class_name']}) sudah penuh."];
             }
 
-            // Cek duplikasi mata kuliah dan bentrok jadwal dengan kelas di KRS saat ini
+            // Cek duplikasi modul kursus dan bentrok jadwal dengan kelas saat ini
             $existingDetails = $this->getKrsDetails((int) $krsLocked['id']);
             foreach ($existingDetails as $detail) {
                 if ((int) $detail['course_id'] === (int) $schedule['course_id']) {
-                    return ['ok' => false, 'message' => "Mata kuliah {$schedule['course_code']} sudah ada di KRS Anda."];
+                    return ['ok' => false, 'message' => "Modul kursus {$schedule['course_code']} sudah ada di rencana belajar Anda."];
                 }
                 if (
                     $detail['day_of_week'] === $schedule['day_of_week']
@@ -254,14 +254,14 @@ class KrsService
                 }
             }
 
-            // Cek batas maksimal SKS berdasarkan IPS semester sebelumnya
+            // Cek batas maksimal unit modul pada batch berjalan
             $prevIps = $this->gradeService->getPreviousIps($studentId, $academicYearId);
             $maxCredits = $this->gradeService->maxCreditsFromIps($prevIps);
             $newTotalCredits = (int) $krsLocked['total_credits'] + (int) $schedule['credits'];
             if ($newTotalCredits > $maxCredits) {
                 return [
                     'ok' => false,
-                    'message' => "Total SKS ($newTotalCredits) melebihi batas maksimal ($maxCredits SKS) berdasarkan IPS sebelumnya.",
+                    'message' => "Total unit modul ($newTotalCredits) melebihi batas maksimal ($maxCredits Unit) pada batch ini.",
                 ];
             }
 
@@ -278,7 +278,7 @@ class KrsService
 
             return [
                 'ok' => true,
-                'message' => "{$schedule['course_code']} - {$schedule['course_name']} ({$schedule['credits']} SKS) berhasil ditambahkan ke KRS.",
+                'message' => "{$schedule['course_code']} - {$schedule['course_name']} ({$schedule['credits']} Unit) berhasil ditambahkan ke rencana belajar.",
             ];
         });
     }
@@ -299,16 +299,16 @@ class KrsService
             $row = $stmt->fetch();
 
             if (!$row) {
-                return ['ok' => false, 'message' => 'Item KRS tidak ditemukan.'];
+                return ['ok' => false, 'message' => 'Item rencana belajar tidak ditemukan.'];
             }
             if (!in_array($row['status'], ['draft', 'revision'], true)) {
-                return ['ok' => false, 'message' => 'KRS yang sudah diajukan/disetujui tidak dapat diubah.'];
+                return ['ok' => false, 'message' => 'Pendaftaran kelas yang sudah diajukan/disetujui tidak dapat diubah.'];
             }
 
             $pdo->prepare('DELETE FROM krs_details WHERE id = :id')->execute([':id' => $krsDetailId]);
             $this->recalculateTotalCredits($pdo, (int) $row['krs_id']);
 
-            return ['ok' => true, 'message' => "Mata kuliah {$row['course_code']} dihapus dari KRS."];
+            return ['ok' => true, 'message' => "Modul kursus {$row['course_code']} dihapus dari rencana belajar."];
         });
     }
 
@@ -320,29 +320,29 @@ class KrsService
             $krs = $stmt->fetch();
 
             if (!$krs) {
-                return ['ok' => false, 'message' => 'Data KRS tidak ditemukan.'];
+                return ['ok' => false, 'message' => 'Data pendaftaran kelas tidak ditemukan.'];
             }
             if (!in_array($krs['status'], ['draft', 'revision'], true)) {
-                return ['ok' => false, 'message' => 'Hanya KRS berstatus Draft atau Revisi yang dapat diajukan.'];
+                return ['ok' => false, 'message' => 'Hanya rencana belajar berstatus Draft atau Revisi yang dapat diajukan.'];
             }
 
             $total = $this->recalculateTotalCredits($pdo, $krsId);
             if ($total <= 0) {
-                return ['ok' => false, 'message' => 'Pilih minimal 1 mata kuliah sebelum mengajukan KRS.'];
+                return ['ok' => false, 'message' => 'Pilih minimal 1 modul kursus sebelum mengajukan pendaftaran kelas.'];
             }
 
             $pdo->prepare(
                 "UPDATE krs SET status = 'submitted', submitted_at = NOW() WHERE id = :id"
             )->execute([':id' => $krsId]);
 
-            return ['ok' => true, 'message' => 'KRS berhasil diajukan untuk divalidasi oleh Dosen Wali / Bagian Akademik.'];
+            return ['ok' => true, 'message' => 'Rencana belajar berhasil diajukan untuk diverifikasi oleh Mentor / Pengelola Akademi.'];
         });
     }
 
     public function validateKrs(int $krsId, string $decision, string $notes, int $validatorUserId): array
     {
         if (!in_array($decision, ['approved', 'revision', 'rejected'], true)) {
-            return ['ok' => false, 'message' => 'Keputusan validasi tidak valid.'];
+            return ['ok' => false, 'message' => 'Keputusan verifikasi tidak valid.'];
         }
 
         return Database::transaction(function (PDO $pdo) use ($krsId, $decision, $notes, $validatorUserId): array {
@@ -351,10 +351,10 @@ class KrsService
             $krs = $stmt->fetch();
 
             if (!$krs) {
-                return ['ok' => false, 'message' => 'Dokumen KRS tidak ditemukan.'];
+                return ['ok' => false, 'message' => 'Dokumen pendaftaran kelas tidak ditemukan.'];
             }
             if (!in_array($krs['status'], ['submitted', 'revision', 'approved', 'rejected'], true)) {
-                return ['ok' => false, 'message' => 'KRS masih berstatus draft dan belum diajukan mahasiswa.'];
+                return ['ok' => false, 'message' => 'Pendaftaran kelas masih berstatus draft dan belum diajukan peserta.'];
             }
 
             $pdo->prepare(
@@ -377,7 +377,7 @@ class KrsService
                 'rejected' => 'ditolak',
             };
 
-            return ['ok' => true, 'message' => "KRS berhasil $label."];
+            return ['ok' => true, 'message' => "Pendaftaran kelas peserta berhasil $label."];
         });
     }
 

@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 
 /**
- * SIAKAD Digital — Politeknik LP3I Jakarta (Kampus Pengembangan)
+ * Ruang Belajar — Nonformal UP SKILLING Online Academy & LMS
  *
  * @author    Muhammad Ikhsan Habibie
  * @copyright Copyright (c) 2026 Muhammad Ikhsan Habibie. All Rights Reserved.
- * @license   Proprietary — Hak Cipta Dilindungi Undang-Undang.
  */
 namespace App\Controllers;
 
@@ -69,7 +68,7 @@ class GradeController
         $years = $pdo->query('SELECT id, code, name, is_active FROM academic_years ORDER BY start_date DESC')->fetchAll();
 
         return View::render('grades/index', [
-            'title' => 'Input & Pengolahan Nilai Mahasiswa',
+            'title' => 'Penilaian Tugas Mandiri & Sertifikat',
             'schedules' => $stmt->fetchAll(),
             'years' => $years,
             'yearFilter' => $yearFilter,
@@ -89,7 +88,7 @@ class GradeController
         $canEdit = in_array($user['role_name'], ['admin_akademik', 'dosen'], true);
 
         return View::render('grades/manage', [
-            'title' => "Input Nilai - {$schedule['course_code']}",
+            'title' => "Evaluasi Tugas & Sertifikat - {$schedule['course_code']}",
             'schedule' => $schedule,
             'students' => $students,
             'canEdit' => $canEdit,
@@ -100,13 +99,13 @@ class GradeController
     {
         $schedule = $this->findAuthorizedSchedule((int) $scheduleId, false);
         if (!$schedule) {
-            Flash::set('danger', 'Anda tidak memiliki hak menginput nilai pada kelas ini.');
+            Flash::set('danger', 'Anda tidak memiliki hak menginput evaluasi pada kelas ini.');
             redirect('/grades');
         }
 
         $rows = $_POST['grades'] ?? [];
         if (empty($rows) || !is_array($rows)) {
-            Flash::set('warning', 'Tidak ada data nilai untuk disimpan.');
+            Flash::set('warning', 'Tidak ada data skor untuk disimpan.');
             redirect("/grades/class/$scheduleId");
         }
 
@@ -117,9 +116,9 @@ class GradeController
         $service = new AcademicGradeService();
         $result = $service->saveClassGrades((int) $scheduleId, $rows, (int) $user['id'], $finalize, $allowUnlock);
 
-        $msg = "Nilai untuk {$result['updated']} mahasiswa berhasil disimpan" . ($finalize ? ' dan difinalisasi.' : ' sebagai draft.');
+        $msg = "Skor evaluasi untuk {$result['updated']} peserta berhasil disimpan" . ($finalize ? ' dan difinalisasi ke Sertifikat.' : ' sebagai draft.');
         if ($result['skipped_locked'] > 0) {
-            $msg .= " ({$result['skipped_locked']} nilai sudah difinalisasi dan terkunci).";
+            $msg .= " ({$result['skipped_locked']} skor sudah difinalisasi dan terkunci).";
         }
         Flash::set('success', $msg);
         redirect("/grades/class/$scheduleId");
@@ -153,13 +152,13 @@ class GradeController
         }
 
         ExcelExporter::download(
-            "Daftar_Nilai_{$schedule['course_code']}_{$schedule['class_name']}.xlsx",
-            'Daftar Nilai Kelas',
-            ['No', 'NIM', 'Nama Mahasiswa', 'Tugas (20%)', 'Kuis (15%)', 'UTS (30%)', 'UAS (35%)', 'Nilai Akhir', 'Huruf', 'Bobot', 'Status'],
+            "Evaluasi_Peserta_{$schedule['course_code']}_{$schedule['class_name']}.xlsx",
+            'Evaluasi Tugas Peserta',
+            ['No', 'ID Peserta', 'Nama Peserta', 'Tugas Mandiri (20%)', 'Kuis (15%)', 'Praktik (30%)', 'Proyek Akhir (35%)', 'Skor Akhir', 'Predikat', 'Indeks', 'Status'],
             $rows,
             [
-                "DAFTAR NILAI MAHASISWA - {$schedule['course_code']} {$schedule['course_name']} (Kelas {$schedule['class_name']})",
-                "Dosen Pengampu: {$schedule['lecturer_name']} | Tahun Akademik: {$schedule['ay_name']}",
+                "REKAP EVALUASI TUGAS & SERTIFIKAT PESERTA - {$schedule['course_code']} {$schedule['course_name']} (Kelas {$schedule['class_name']})",
+                "Tutor / Mentor: {$schedule['lecturer_name']} | Periode Batch: {$schedule['ay_name']}",
             ]
         );
     }

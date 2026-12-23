@@ -21,25 +21,25 @@
 <body>
     <div class="header">
         <?php $logoUri = lp3i_logo_data_uri(true); if ($logoUri !== ''): ?>
-            <img src="<?= $logoUri ?>" alt="Politeknik LP3I Jakarta" style="height:44px;margin-bottom:4px;">
+            <img src="<?= $logoUri ?>" alt="Ruang Belajar Academy" style="height:44px;margin-bottom:4px;">
         <?php endif; ?>
-        <h2>POLITEKNIK LP3I JAKARTA</h2>
-        <p><?= e($student['faculty']) ?> &bull; Jl. Kramat Raya No. 7–9, Jakarta Pusat</p>
+        <h2>RUANG BELAJAR &mdash; NONFORMAL UP SKILLING ACADEMY</h2>
+        <p><?= e($student['faculty']) ?> &bull; Jl. Kramat Raya No. 7–9, Jakarta Pusat &bull; halo@ruangbelajar.id</p>
     </div>
-    <div class="title">KARTU RENCANA STUDI (KRS)</div>
+    <div class="title">KARTU PENDAFTARAN KELAS KURSUS NONFORMAL</div>
 
     <table class="meta">
         <tr>
-            <td width="18%"><strong>NIM</strong></td><td width="32%">: <?= e($student['nim']) ?></td>
-            <td width="20%"><strong>Tahun Akademik</strong></td><td width="30%">: <?= e($activeYear['name']) ?></td>
+            <td width="18%"><strong>ID Peserta</strong></td><td width="32%">: <?= e($student['nim']) ?></td>
+            <td width="20%"><strong>Periode Batch</strong></td><td width="30%">: <?= e($activeYear['name']) ?></td>
         </tr>
         <tr>
-            <td><strong>Nama Mahasiswa</strong></td><td>: <?= e($student['full_name']) ?></td>
-            <td><strong>Semester</strong></td><td>: Semester <?= (int) $student['current_semester'] ?></td>
+            <td><strong>Nama Peserta</strong></td><td>: <?= e($student['full_name']) ?></td>
+            <td><strong>Tahap Belajar</strong></td><td>: Tahap <?= (int) $student['current_semester'] ?></td>
         </tr>
         <tr>
-            <td><strong>Program Studi</strong></td><td>: <?= e($student['degree_level'] . ' ' . $student['prodi_name']) ?></td>
-            <td><strong>Status KRS</strong></td><td>: <?= strtoupper(e($krs['status'])) ?></td>
+            <td><strong>Akademi / Jalur</strong></td><td>: <?= e($student['prodi_name']) ?></td>
+            <td><strong>Status Kelas</strong></td><td>: <?= strtoupper(e($krs['status'])) ?></td>
         </tr>
     </table>
 
@@ -47,12 +47,12 @@
         <thead>
         <tr>
             <th width="5%" class="text-center">No</th>
-            <th width="13%">Kode MK</th>
-            <th width="34%">Nama Mata Kuliah</th>
+            <th width="13%">Kode Modul</th>
+            <th width="34%">Nama Modul Kursus</th>
             <th width="7%" class="text-center">Kls</th>
-            <th width="6%" class="text-center">SKS</th>
+            <th width="6%" class="text-center">Unit</th>
             <th width="17%">Jadwal</th>
-            <th width="18%">Dosen Pengampu</th>
+            <th width="18%">Tutor / Mentor</th>
         </tr>
         </thead>
         <tbody>
@@ -68,7 +68,7 @@
             </tr>
         <?php endforeach; ?>
         <tr>
-            <td colspan="4" style="text-align:right;"><strong>TOTAL SKS DIAMBIL</strong></td>
+            <td colspan="4" style="text-align:right;"><strong>TOTAL UNIT MODUL DIAMBIL</strong></td>
             <td class="text-center"><strong><?= (int) $krs['total_credits'] ?></strong></td>
             <td colspan="2"></td>
         </tr>
@@ -77,8 +77,8 @@
 
     <table class="sign">
         <tr>
-            <td>Mengetahui,<br>Dosen Wali<br><br><br><br><u><?= e($student['advisor_name'] ?: '....................') ?></u><br>NIDN. <?= e($student['advisor_nidn'] ?: '-') ?></td>
-            <td>Jakarta, <?= e(format_date_id(date('Y-m-d'))) ?><br>Mahasiswa<br><br><br><br><u><?= e($student['full_name']) ?></u><br>NIM. <?= e($student['nim']) ?></td>
+            <td>Mengetahui,<br>Mentor Pembimbing<br><br><br><br><u><?= e($student['advisor_name'] ?: '....................') ?></u><br>ID Tutor: <?= e($student['advisor_nidn'] ?: '-') ?></td>
+            <td>Jakarta, <?= e(format_date_id(date('Y-m-d'))) ?><br>Peserta Kursus<br><br><br><br><u><?= e($student['full_name']) ?></u><br>ID Peserta: <?= e($student['nim']) ?></td>
         </tr>
     </table>
 </body>

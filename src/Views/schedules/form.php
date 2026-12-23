@@ -14,13 +14,13 @@ foreach ($years as $y) {
     </div>
     <div class="card-body">
         <div class="alert alert-info small py-2 mb-3">
-            <i class="bi bi-shield-check me-1"></i>Sistem otomatis mendeteksi dan menolak <strong>bentrok jadwal ruangan</strong>, <strong>bentrok dosen pengampu</strong>, serta kuota melebihi kapasitas ruangan.
+            <i class="bi bi-shield-check me-1"></i>Sistem otomatis mendeteksi dan menolak <strong>bentrok jadwal ruang/studio</strong>, <strong>bentrok tutor pengajar</strong>, serta kuota melebihi kapasitas kelas.
         </div>
         <form method="POST" action="<?= e($action) ?>">
             <?= csrf_field() ?>
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label fw-semibold">Tahun Akademik <span class="text-danger">*</span></label>
+                    <label class="form-label fw-semibold">Periode Batch <span class="text-danger">*</span></label>
                     <select name="academic_year_id" class="form-select" required>
                         <?php foreach ($years as $y): ?>
                             <option value="<?= $y['id'] ?>" <?= ((int)$val('academic_year_id', $activeAyId) === (int)$y['id']) ? 'selected' : '' ?>><?= e($y['name']) ?></option>
@@ -28,20 +28,20 @@ foreach ($years as $y) {
                     </select>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label fw-semibold">Mata Kuliah <span class="text-danger">*</span></label>
+                    <label class="form-label fw-semibold">Modul Kursus <span class="text-danger">*</span></label>
                     <select name="course_id" class="form-select" required>
-                        <option value="">-- Pilih Mata Kuliah --</option>
+                        <option value="">-- Pilih Modul Kursus --</option>
                         <?php foreach ($courses as $c): ?>
                             <option value="<?= $c['id'] ?>" <?= ((int)$val('course_id') === (int)$c['id']) ? 'selected' : '' ?>>
-                                [<?= e($c['prodi_code']) ?>] <?= e($c['code'] . ' - ' . $c['name'] . ' (' . $c['credits'] . ' SKS)') ?>
+                                [<?= e($c['prodi_code']) ?>] <?= e($c['code'] . ' - ' . $c['name'] . ' (' . max(8, (int)$c['credits'] * 4) . ' Jam)') ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label fw-semibold">Dosen Pengampu <span class="text-danger">*</span></label>
+                    <label class="form-label fw-semibold">Tutor / Mentor Pengajar <span class="text-danger">*</span></label>
                     <select name="lecturer_id" class="form-select" required>
-                        <option value="">-- Pilih Dosen --</option>
+                        <option value="">-- Pilih Tutor / Mentor --</option>
                         <?php foreach ($lecturers as $l): ?>
                             <option value="<?= $l['id'] ?>" <?= ((int)$val('lecturer_id') === (int)$l['id']) ? 'selected' : '' ?>>
                                 <?= e($l['full_name'] . ' (' . $l['prodi_code'] . ')') ?>
@@ -50,7 +50,7 @@ foreach ($years as $y) {
                     </select>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label fw-semibold">Ruang Perkuliahan <span class="text-danger">*</span></label>
+                    <label class="form-label fw-semibold">Ruang Kelas / Studio <span class="text-danger">*</span></label>
                     <select name="room_id" class="form-select" required>
                         <option value="">-- Pilih Ruangan --</option>
                         <?php foreach ($rooms as $r): ?>

@@ -72,7 +72,7 @@ $isIntl = \App\Core\Lang::isInternational();
         </button>
         <div class="collapse navbar-collapse" id="artNav">
             <ul class="navbar-nav mx-auto gap-lg-2">
-                <li class="nav-item"><a class="nav-link fw-semibold" href="<?= e(url('/')) ?>#jurusan"><?= e(lang_t('nav_majors')) ?></a></li>
+                <li class="nav-item"><a class="nav-link fw-semibold" href="<?= e(url('/')) ?>#upskilling"><?= e(lang_t('nav_majors')) ?></a></li>
                 <li class="nav-item"><a class="nav-link fw-bold text-primary" href="<?= e(url('/articles')) ?>"><?= e(lang_t('nav_articles')) ?></a></li>
                 <li class="nav-item"><a class="nav-link fw-semibold" href="<?= e(url('/trial')) ?>"><?= e(lang_t('nav_trial')) ?></a></li>
                 <li class="nav-item"><a class="nav-link fw-semibold" href="<?= e(url('/faq')) ?>"><?= e(lang_t('nav_faq')) ?></a></li>
@@ -97,14 +97,14 @@ $isIntl = \App\Core\Lang::isInternational();
         <form method="GET" action="<?= e(url('/articles')) ?>" class="mx-auto bg-white rounded-pill p-1 ps-3 d-flex align-items-center gap-2 shadow-lg" style="max-width:560px;">
             <?php if ($activeProdi !== ''): ?><input type="hidden" name="jurusan" value="<?= e($activeProdi) ?>"><?php endif; ?>
             <i class="bi bi-search text-primary"></i>
-            <input type="search" name="q" value="<?= e($searchQuery) ?>" class="form-control border-0 shadow-none" placeholder="Cari topik: Algoritma, PSAK, SPSS, IRAC, Figma...">
+            <input type="search" name="q" value="<?= e($searchQuery) ?>" class="form-control border-0 shadow-none" placeholder="Cari topik: Kids Coding, Python, Digital Marketing, Excel, Pajak...">
             <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold" style="background:#0c1f5c;border-color:#0c1f5c;">Cari</button>
         </form>
     </div>
 </section>
 
 <main class="container py-5">
-    <!-- Filter Pills per 8 Jurusan -->
+    <!-- Filter Pills per Jalur UP SKILLING -->
     <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
         <a href="<?= e(url('/articles')) ?>" class="major-filter-pill <?= $activeProdi === '' ? 'active' : '' ?>">
             <i class="bi bi-grid-fill"></i><?= e(lang_t('filter_all_majors')) ?> (16)
@@ -151,7 +151,7 @@ $isIntl = \App\Core\Lang::isInternational();
                             <p class="small text-muted flex-grow-1 mb-3"><?= e($aExcerpt) ?></p>
                             <div class="pt-3 border-top d-flex justify-content-between align-items-center">
                                 <a href="<?= e(url('/jurusan/' . strtolower((string) $art['prodi_code']))) ?>" class="small fw-semibold text-secondary">
-                                    Jurusan <?= e($art['prodi_code']) ?>
+                                    Jalur <?= e($art['prodi_code']) ?>
                                 </a>
                                 <a href="<?= e(url('/articles/' . $art['slug'])) ?>" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold" style="background:#0c1f5c;border-color:#0c1f5c;">
                                     <?= e(lang_t('btn_read_article')) ?> &rarr;

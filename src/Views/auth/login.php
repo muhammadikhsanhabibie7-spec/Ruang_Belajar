@@ -1,24 +1,24 @@
 <?php
 $cfg = $portalCfg ?? [
     'portal' => 'mahasiswa',
-    'badge' => 'PORTAL MAHASISWA • SIAKAD & LMS',
-    'headline' => 'Portal Akademik & Pembelajaran Online Mahasiswa',
-    'subtext' => 'Layanan akademik terpadu Politeknik LP3I Jakarta.',
-    'form_title' => 'Masuk Portal Mahasiswa',
-    'form_sub' => 'Gunakan NIM, Username, atau Email Anda.',
-    'id_label' => 'NIM / Username / Email Mahasiswa',
-    'id_placeholder' => 'Masukkan NIM / Username / Email',
+    'badge' => 'PORTAL PESERTA • UP SKILLING ACADEMY',
+    'headline' => 'Portal Belajar Nonformal & Kelas Interaktif UP SKILLING',
+    'subtext' => 'Layanan kursus nonformal UP SKILLING, Live Webinar, Tugas Mandiri & Sertifikat Digital Ruang Belajar.',
+    'form_title' => 'Masuk Portal Peserta',
+    'form_sub' => 'Gunakan ID Peserta, Username, atau Email Anda.',
+    'id_label' => 'ID Peserta / Username / Email',
+    'id_placeholder' => 'Masukkan ID Peserta / Username / Email',
     'action' => '/login/mahasiswa',
     'gradient' => 'linear-gradient(155deg,#070a5c 0%,#14286e 60%,#0f172a 100%)',
     'accent_border' => '#1d4ed8',
     'btn_bg' => '#16a34a',
     'btn_border' => '#15803d',
-    'btn_label' => 'Masuk Portal',
+    'btn_label' => 'Masuk Portal Belajar',
     'highlights' => [],
     'allow_register' => true,
-    'register_url' => '/register?role=mahasiswa',
-    'register_label' => 'Registrasi Akun Baru',
-    'register_desc' => 'Buat akun mandiri untuk mengakses portal.',
+    'register_url' => '/beli-paket',
+    'register_label' => 'Daftar Kursus UP SKILLING',
+    'register_desc' => 'Buat akun peserta untuk mengakses ruang kelas nonformal & sertifikat digital.',
 ];
 $isAdminPortal = ($cfg['portal'] ?? '') === 'admin';
 ?>
@@ -104,7 +104,7 @@ $isAdminPortal = ($cfg['portal'] ?? '') === 'admin';
             <?php else: ?>
                 <div class="alert alert-light border small text-muted mb-0">
                     <i class="bi bi-lock-fill text-danger me-1"></i>
-                    Portal ini khusus untuk Administrator BAAK terdaftar. Seluruh aktivitas login dicatat oleh sistem keamanan.
+                    Portal ini khusus untuk Administrator Akademi Ruang Belajar terdaftar. Seluruh aktivitas login dicatat oleh sistem keamanan.
                 </div>
             <?php endif; ?>
             <div class="text-center text-muted mt-3" style="font-size:0.75rem;">

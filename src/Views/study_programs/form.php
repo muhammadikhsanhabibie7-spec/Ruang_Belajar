@@ -13,37 +13,37 @@ $val = static fn (string $k, mixed $def = '') => old($k, $prodi[$k] ?? $def);
             <?= csrf_field() ?>
             <div class="row g-3">
                 <div class="col-md-4">
-                    <label class="form-label fw-semibold">Kode Prodi <span class="text-danger">*</span></label>
+                    <label class="form-label fw-semibold">Kode Jalur <span class="text-danger">*</span></label>
                     <input type="text" name="code" class="form-control" value="<?= e($val('code')) ?>" required>
                 </div>
                 <div class="col-md-8">
-                    <label class="form-label fw-semibold">Nama Program Studi <span class="text-danger">*</span></label>
+                    <label class="form-label fw-semibold">Nama Akademi / Jalur Skill <span class="text-danger">*</span></label>
                     <input type="text" name="name" class="form-control" value="<?= e($val('name')) ?>" required>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label fw-semibold">Jenjang <span class="text-danger">*</span></label>
+                    <label class="form-label fw-semibold">Kategori Level <span class="text-danger">*</span></label>
                     <select name="degree_level" class="form-select" required>
-                        <?php foreach (['D3', 'D4', 'S1', 'S2'] as $dl): ?>
-                            <option value="<?= $dl ?>" <?= ($val('degree_level', 'S1') === $dl) ? 'selected' : '' ?>><?= $dl ?></option>
+                        <?php foreach (['D3' => 'Level 1 — Foundation', 'D4' => 'Level 2 — Intermediate', 'S1' => 'UP SKILLING Reguler', 'S2' => 'Level 4 — Specialist'] as $dl => $dlLbl): ?>
+                            <option value="<?= $dl ?>" <?= ($val('degree_level', 'S1') === $dl) ? 'selected' : '' ?>><?= e($dlLbl) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
                 <div class="col-md-8">
-                    <label class="form-label fw-semibold">Fakultas <span class="text-danger">*</span></label>
-                    <input type="text" name="faculty" class="form-control" value="<?= e($val('faculty', 'Fakultas Ilmu Komputer')) ?>" required>
+                    <label class="form-label fw-semibold">Divisi Akademi <span class="text-danger">*</span></label>
+                    <input type="text" name="faculty" class="form-control" value="<?= e($val('faculty', 'IT & Digital Technology Academy')) ?>" required>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label fw-semibold">Akreditasi <span class="text-danger">*</span></label>
+                    <label class="form-label fw-semibold">Klasifikasi Mutu <span class="text-danger">*</span></label>
                     <select name="accreditation" class="form-select" required>
                         <?php foreach (['Unggul', 'Baik Sekali', 'Baik', 'A', 'B', 'C'] as $acc): ?>
-                            <option value="<?= $acc ?>" <?= ($val('accreditation', 'Baik Sekali') === $acc) ? 'selected' : '' ?>><?= $acc ?></option>
+                            <option value="<?= $acc ?>" <?= ($val('accreditation', 'Unggul') === $acc) ? 'selected' : '' ?>><?= $acc ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
                 <div class="col-md-8">
-                    <label class="form-label fw-semibold">Ketua Program Studi (Kaprodi)</label>
+                    <label class="form-label fw-semibold">Kepala Akademi</label>
                     <select name="head_lecturer_id" class="form-select">
-                        <option value="">-- Pilih Kaprodi --</option>
+                        <option value="">-- Pilih Kepala Akademi --</option>
                         <?php foreach ($lecturers as $l): ?>
                             <option value="<?= $l['id'] ?>" <?= ((int)$val('head_lecturer_id') === (int)$l['id']) ? 'selected' : '' ?>><?= e($l['full_name'] . ' (' . $l['nidn'] . ')') ?></option>
                         <?php endforeach; ?>

@@ -20,23 +20,24 @@
 </style>
 </head>
 <body>
+    <?php $cumScore100 = min(100, round(((float) ($transcript['ipk'] ?? 0)) * 25, 1)); ?>
     <div class="header">
         <?php $logoUri = lp3i_logo_data_uri(true); if ($logoUri !== ''): ?>
-            <img src="<?= $logoUri ?>" alt="Politeknik LP3I Jakarta" style="height:44px;margin-bottom:4px;">
+            <img src="<?= $logoUri ?>" alt="Ruang Belajar Academy" style="height:44px;margin-bottom:4px;">
         <?php endif; ?>
-        <h2>POLITEKNIK LP3I JAKARTA</h2>
-        <p><?= e($student['faculty']) ?> &bull; Jl. Kramat Raya No. 7–9, Jakarta Pusat</p>
+        <h2>RUANG BELAJAR &mdash; NONFORMAL UP SKILLING ACADEMY</h2>
+        <p><?= e($student['faculty']) ?> &bull; Jl. Kramat Raya No. 7–9, Jakarta Pusat &bull; halo@ruangbelajar.id</p>
     </div>
-    <div class="title">TRANSKRIP NILAI AKADEMIK SEMENTARA</div>
+    <div class="title">RINGKASAN KOMPETENSI &amp; EVALUASI SERTIFIKAT NONFORMAL</div>
 
     <table class="meta">
-        <tr><td width="18%"><strong>NIM</strong></td><td width="32%">: <?= e($student['nim']) ?></td><td width="22%"><strong>Program Studi</strong></td><td width="28%">: <?= e($student['degree_level'] . ' ' . $student['prodi_name']) ?></td></tr>
-        <tr><td><strong>Nama Mahasiswa</strong></td><td>: <?= e($student['full_name']) ?></td><td><strong>Tahun Masuk</strong></td><td>: <?= (int) $student['entry_year'] ?></td></tr>
+        <tr><td width="18%"><strong>ID Peserta</strong></td><td width="32%">: <?= e($student['nim']) ?></td><td width="22%"><strong>Akademi / Jalur</strong></td><td width="28%">: <?= e($student['prodi_name']) ?></td></tr>
+        <tr><td><strong>Nama Peserta</strong></td><td>: <?= e($student['full_name']) ?></td><td><strong>Tahun Bergabung</strong></td><td>: <?= (int) $student['entry_year'] ?></td></tr>
     </table>
 
     <table class="data">
         <thead>
-        <tr><th class="text-center" width="5%">No</th><th width="12%">Kode</th><th width="42%">Nama Mata Kuliah</th><th class="text-center" width="7%">Sem</th><th class="text-center" width="7%">SKS</th><th class="text-center" width="9%">Huruf</th><th class="text-center" width="9%">Bobot</th><th class="text-center" width="9%">Mutu</th></tr>
+        <tr><th class="text-center" width="5%">No</th><th width="12%">Kode</th><th width="42%">Nama Modul Kursus</th><th class="text-center" width="7%">Level</th><th class="text-center" width="7%">Unit</th><th class="text-center" width="9%">Predikat</th><th class="text-center" width="9%">Indeks</th><th class="text-center" width="9%">Poin</th></tr>
         </thead>
         <tbody>
         <?php $no = 1; foreach ($transcript['courses'] as $c): ?>
@@ -44,7 +45,7 @@
                 <td class="text-center"><?= $no++ ?></td>
                 <td><?= e($c['course_code']) ?></td>
                 <td><?= e($c['course_name']) ?></td>
-                <td class="text-center"><?= (int)$c['semester_recommended'] ?></td>
+                <td class="text-center">L<?= min(4, max(1, (int) ceil(((int)$c['semester_recommended']) / 2))) ?></td>
                 <td class="text-center"><?= (int)$c['credits'] ?></td>
                 <td class="text-center"><?= e($c['grade_letter']) ?></td>
                 <td class="text-center"><?= number_format((float)$c['grade_point'], 2) ?></td>
@@ -52,20 +53,20 @@
             </tr>
         <?php endforeach; ?>
         <tr>
-            <td colspan="4" class="text-right"><strong>TOTAL SKS / MUTU</strong></td>
+            <td colspan="4" class="text-right"><strong>TOTAL UNIT MODUL / POIN</strong></td>
             <td class="text-center"><strong><?= $transcript['total_credits'] ?></strong></td>
-            <td colspan="2" class="text-right"><strong>IPK: <?= number_format($transcript['ipk'], 2) ?></strong></td>
+            <td colspan="2" class="text-right"><strong>SKOR: <?= number_format($cumScore100, 1) ?> / 100</strong></td>
             <td class="text-center"><strong><?= number_format($transcript['total_quality_points'], 2) ?></strong></td>
         </tr>
         </tbody>
     </table>
 
-    <p><strong>SKS Lulus:</strong> <?= $transcript['passed_credits'] ?> SKS &bull; <strong>Predikat:</strong> <?= e($transcript['predicate']) ?></p>
+    <p><strong>Unit Modul Lulus:</strong> <?= $transcript['passed_credits'] ?> Unit &bull; <strong>Predikat Sertifikat:</strong> <?= e($transcript['predicate']) ?></p>
 
     <table class="sign">
         <tr>
-            <td>Mengetahui,<br>Ketua Program Studi<br><br><br><br><u><?= e($student['kaprodi_name'] ?: '....................') ?></u></td>
-            <td>Jakarta, <?= e(format_date_id(date('Y-m-d'))) ?><br>Bagian Administrasi Akademik<br><br><br><br><u>Dra. Ratna Dewi, M.Si.</u></td>
+            <td>Mengetahui,<br>Kepala Akademi<br><br><br><br><u><?= e($student['kaprodi_name'] ?: '....................') ?></u></td>
+            <td>Jakarta, <?= e(format_date_id(date('Y-m-d'))) ?><br>Pengelola Akademi Ruang Belajar<br><br><br><br><u>Muhammad Ikhsan Habibie</u></td>
         </tr>
     </table>
 </body>

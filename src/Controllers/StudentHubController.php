@@ -199,7 +199,7 @@ class StudentHubController
         )->fetchAll();
 
         return View::render('hub/portfolio', [
-            'title' => 'Portofolio Proyek & Karya Mahasiswa',
+            'title' => 'Portofolio Proyek Akhir Peserta',
             'courses' => $courses,
             'portfolios' => $portfolios,
         ]);
@@ -210,7 +210,7 @@ class StudentHubController
         $user = Auth::user();
         $sid = (int) ($user['student_id'] ?? 0);
         $title = trim((string) ($_POST['title'] ?? ''));
-        $category = trim((string) ($_POST['category'] ?? 'Proyek Akademik'));
+        $category = trim((string) ($_POST['category'] ?? 'Proyek Akhir UP SKILLING'));
         $courseId = (int) ($_POST['course_id'] ?? 0);
         $tech = trim((string) ($_POST['tech_stack'] ?? ''));
         $desc = trim((string) ($_POST['description'] ?? ''));
@@ -267,7 +267,7 @@ class StudentHubController
             ':cmt' => $comment !== '' ? $comment : 'Karya berkualitas tinggi dan direkomendasikan oleh Mentor Ruang Belajar.',
             ':id' => (int) $id,
         ]);
-        Flash::set('success', 'Lencana "Mentor Endorsed ★" berhasil diberikan pada proyek mahasiswa!');
+        Flash::set('success', 'Lencana "Tutor Endorsed ★" berhasil diberikan pada proyek peserta!');
         redirect('/portfolio');
     }
 

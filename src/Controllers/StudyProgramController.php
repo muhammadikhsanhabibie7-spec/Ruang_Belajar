@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 
 /**
- * SIAKAD Digital — Politeknik LP3I Jakarta (Kampus Pengembangan)
+ * Ruang Belajar — Nonformal UP SKILLING Online Academy & LMS
  *
  * @author    Muhammad Ikhsan Habibie
  * @copyright Copyright (c) 2026 Muhammad Ikhsan Habibie. All Rights Reserved.
- * @license   Proprietary — Hak Cipta Dilindungi Undang-Undang.
  */
 namespace App\Controllers;
 
@@ -33,7 +32,7 @@ class StudyProgramController
         )->fetchAll();
 
         return View::render('study_programs/index', [
-            'title' => 'Manajemen Program Studi',
+            'title' => 'Manajemen Akademi & Jalur Skill',
             'prodis' => $prodis,
         ]);
     }
@@ -47,7 +46,7 @@ class StudyProgramController
     {
         $prodi = $this->find((int) $id);
         if (!$prodi) {
-            Flash::set('danger', 'Program studi tidak ditemukan.');
+            Flash::set('danger', 'Akademi / jalur skill tidak ditemukan.');
             redirect('/study-programs');
         }
         return $this->renderForm($prodi);
@@ -68,9 +67,9 @@ class StudyProgramController
         try {
             $pdo = Database::getConnection();
             $pdo->prepare('DELETE FROM study_programs WHERE id = :id')->execute([':id' => (int) $id]);
-            Flash::set('success', 'Program studi berhasil dihapus.');
+            Flash::set('success', 'Akademi / jalur skill berhasil dihapus.');
         } catch (\Throwable $e) {
-            Flash::set('danger', 'Program studi tidak dapat dihapus karena masih memiliki data mahasiswa, dosen, atau mata kuliah.');
+            Flash::set('danger', 'Jalur skill tidak dapat dihapus karena masih memiliki data peserta, tutor, atau modul kursus.');
         }
         redirect('/study-programs');
     }
@@ -86,11 +85,11 @@ class StudyProgramController
             'faculty' => 'required|min:3|max:150',
             'accreditation' => 'required|in:Unggul,Baik Sekali,Baik,A,B,C',
         ], [
-            'code' => 'Kode Prodi',
-            'name' => 'Nama Program Studi',
-            'degree_level' => 'Jenjang',
-            'faculty' => 'Fakultas',
-            'accreditation' => 'Akreditasi',
+            'code' => 'Kode Jalur',
+            'name' => 'Nama Akademi / Jalur Skill',
+            'degree_level' => 'Kategori Level',
+            'faculty' => 'Divisi Akademi',
+            'accreditation' => 'Klasifikasi Mutu',
         ]);
 
         $code = strtoupper(trim((string) ($_POST['code'] ?? '')));
@@ -101,7 +100,7 @@ class StudyProgramController
         }
         $stmtDup->execute($params);
         if ($stmtDup->fetch()) {
-            $errors['code'] = 'Kode program studi sudah digunakan.';
+            $errors['code'] = 'Kode jalur skill sudah digunakan.';
         }
 
         if (!empty($errors)) {
@@ -134,7 +133,7 @@ class StudyProgramController
             )->execute($data);
         }
 
-        Flash::set('success', $id ? 'Program studi berhasil diperbarui.' : 'Program studi baru berhasil ditambahkan.');
+        Flash::set('success', $id ? 'Akademi / jalur skill berhasil diperbarui.' : 'Akademi / jalur skill baru berhasil ditambahkan.');
         redirect('/study-programs');
     }
 
@@ -158,7 +157,7 @@ class StudyProgramController
         )->fetchAll();
 
         return View::render('study_programs/form', [
-            'title' => $prodi ? 'Edit Program Studi' : 'Tambah Program Studi',
+            'title' => $prodi ? 'Edit Akademi / Jalur Skill' : 'Tambah Akademi / Jalur Skill',
             'prodi' => $prodi,
             'lecturers' => $lecturers,
         ]);

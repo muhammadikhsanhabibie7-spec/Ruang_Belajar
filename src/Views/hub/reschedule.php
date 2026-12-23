@@ -18,9 +18,9 @@ $statusBadge = static fn (string $st): string => match ($st) {
             <div class="row g-3 align-items-center">
                 <div class="col-md-7">
                     <span class="badge bg-warning text-dark fw-bold rounded-pill px-3 mb-2">
-                        <i class="bi bi-lightning-charge-fill me-1"></i>SALDO SESI PRIVAT (LESSON BALANCE)
+                        <i class="bi bi-lightning-charge-fill me-1"></i>SALDO SESI LIVE &amp; MENTORING
                     </span>
-                    <h4 class="fw-bold mb-1"><?= e($sub['package_name']) ?> &mdash; <?= e($sub['degree_level'] . ' ' . $sub['prodi_name']) ?></h4>
+                    <h4 class="fw-bold mb-1"><?= e($sub['package_name']) ?> &mdash; <?= e($sub['prodi_name']) ?></h4>
                     <div class="small text-white-50">
                         Invoice: <strong class="text-white"><?= e($sub['invoice_code']) ?></strong> &bull;
                         Aktif s.d. <strong class="text-warning"><?= e(format_date_id(substr((string) $sub['expires_at'], 0, 10))) ?></strong>
@@ -55,17 +55,17 @@ $statusBadge = static fn (string $st): string => match ($st) {
         <div class="col-lg-5">
             <div class="card card-modern h-100">
                 <div class="card-header fw-bold">
-                    <i class="bi bi-calendar2-plus text-primary me-2"></i>Ajukan Reschedule Sesi Privat
+                    <i class="bi bi-calendar2-plus text-primary me-2"></i>Ajukan Reschedule Sesi Belajar
                 </div>
                 <div class="card-body">
                     <div class="alert alert-info small py-2 mb-3">
                         <i class="bi bi-info-circle-fill me-1"></i>
-                        <strong>Aturan Reschedule:</strong> Pengajuan pindah jadwal 1-on-1 dapat diajukan minimal <strong>H-2 jam</strong> sebelum kelas dimulai. Jika terlewat mendadak, Anda tetap dapat menonton <strong>Rekaman Sesi</strong> di LMS.
+                        <strong>Aturan Reschedule:</strong> Pengajuan pindah jadwal sesi Live Webinar / Mentoring dapat diajukan minimal <strong>H-2 jam</strong> sebelum kelas dimulai. Jika terlewat mendadak, Anda tetap dapat menonton <strong>Rekaman Pelajaran</strong> 24/7 di LMS.
                     </div>
                     <form method="POST" action="<?= e(url('/reschedule')) ?>" class="row g-3">
                         <?= csrf_field() ?>
                         <div class="col-12">
-                            <label class="form-label fw-semibold small">Pilih Kelas / Mata Kuliah *</label>
+                            <label class="form-label fw-semibold small">Pilih Kelas / Modul Kursus *</label>
                             <select name="class_schedule_id" class="form-select" required>
                                 <option value="">-- Pilih Kelas Aktif --</option>
                                 <?php foreach ($enrolledClasses as $cls): ?>
@@ -97,7 +97,7 @@ $statusBadge = static fn (string $st): string => match ($st) {
                         </div>
                         <div class="col-12">
                             <label class="form-label fw-semibold small">Alasan Reschedule *</label>
-                            <textarea name="reason" rows="3" class="form-control" placeholder="Contoh: Bentrok dengan jadwal praktikum lab kampus / kegiatan UKM..." required></textarea>
+                            <textarea name="reason" rows="3" class="form-control" placeholder="Contoh: Bentrok dengan jam kerja / kegiatan sekolah / keperluan keluarga..." required></textarea>
                         </div>
                         <div class="col-12">
                             <button type="submit" class="btn btn-primary w-100 fw-semibold">
@@ -113,14 +113,14 @@ $statusBadge = static fn (string $st): string => match ($st) {
     <div class="<?= $isMhs ? 'col-lg-7' : 'col-12' ?>">
         <div class="card card-modern">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span class="fw-bold"><i class="bi bi-clock-history text-primary me-2"></i><?= $isMhs ? 'Riwayat Pengajuan Reschedule Saya' : 'Antrean Persetujuan Reschedule Mahasiswa' ?></span>
+                <span class="fw-bold"><i class="bi bi-clock-history text-primary me-2"></i><?= $isMhs ? 'Riwayat Pengajuan Reschedule Saya' : 'Antrean Persetujuan Reschedule Peserta' ?></span>
                 <span class="badge bg-primary-subtle text-primary rounded-pill"><?= count($requests) ?> Pengajuan</span>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                     <thead>
                     <tr>
-                        <?php if (!$isMhs): ?><th>Mahasiswa</th><?php endif; ?>
+                        <?php if (!$isMhs): ?><th>Peserta</th><?php endif; ?>
                         <th>Kelas &amp; Sesi</th>
                         <th>Perubahan Jadwal</th>
                         <th>Alasan &amp; Catatan</th>

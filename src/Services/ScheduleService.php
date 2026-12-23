@@ -35,10 +35,10 @@ class ScheduleService
         $endNorm = strlen($endTime) === 5 ? $endTime . ':00' : $endTime;
 
         if ($endNorm <= $startNorm) {
-            $errors[] = 'Jam selesai perkuliahan harus lebih besar dari jam mulai.';
+            $errors[] = 'Jam selesai sesi belajar harus lebih besar dari jam mulai.';
         }
 
-        // Cek duplikasi kelas pada mata kuliah dan tahun akademik yang sama
+        // Cek duplikasi kelas pada modul kursus dan batch yang sama
         $sqlDup = 'SELECT id FROM class_schedules WHERE academic_year_id = :ay AND course_id = :c AND class_name = :cls';
         $paramsDup = [':ay' => $academicYearId, ':c' => $courseId, ':cls' => $className];
         if ($ignoreId !== null) {
@@ -48,7 +48,7 @@ class ScheduleService
         $stmtDup = $pdo->prepare($sqlDup);
         $stmtDup->execute($paramsDup);
         if ($stmtDup->fetch()) {
-            $errors[] = "Kelas '$className' untuk mata kuliah dan tahun akademik tersebut sudah terdaftar.";
+            $errors[] = "Kelas '$className' untuk modul kursus dan periode batch tersebut sudah terdaftar.";
         }
 
         // Cek kapasitas ruangan
@@ -56,9 +56,9 @@ class ScheduleService
         $stmtRoom->execute([':id' => $roomId]);
         $room = $stmtRoom->fetch();
         if (!$room) {
-            $errors[] = 'Ruang perkuliahan tidak ditemukan.';
+            $errors[] = 'Ruang kelas / studio tidak ditemukan.';
         } elseif ($quota > (int) $room['capacity']) {
-            $errors[] = "Kuota kelas ($quota) melebihi kapasitas ruang {$room['code']} ({$room['capacity']} kursi).";
+            $errors[] = "Kuota kelas ($quota) melebihi kapasitas ruang {$room['code']} ({$room['capacity']} peserta).";
         }
 
         // Cek bentrok ruang perkuliahan
@@ -119,7 +119,7 @@ class ScheduleService
         $stmtLc->execute($paramsLec);
         if ($conflict = $stmtLc->fetch()) {
             $errors[] = sprintf(
-                'Bentrok jadwal dosen pada hari %s pukul %s-%s (mengajar %s %s Kelas %s).',
+                'Bentrok jadwal tutor pada hari %s pukul %s-%s (mengajar %s %s Kelas %s).',
                 $dayOfWeek,
                 substr($conflict['start_time'], 0, 5),
                 substr($conflict['end_time'], 0, 5),

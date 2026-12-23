@@ -6,11 +6,11 @@
 <div class="card card-modern">
     <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
         <span><i class="bi bi-calculator text-primary me-2"></i><?= e($schedule['course_code'] . ' - ' . $schedule['course_name']) ?> (Kelas <?= e($schedule['class_name']) ?>)</span>
-        <span class="small text-muted">Bobot Penilaian: Tugas 20% &bull; Kuis 15% &bull; UTS 30% &bull; UAS 35%</span>
+        <span class="small text-muted">Bobot Evaluasi Sertifikat: Tugas Mandiri 20% &bull; Kuis 15% &bull; Praktik 30% &bull; Proyek Akhir 35%</span>
     </div>
     <div class="card-body">
         <?php if (empty($students)): ?>
-            <div class="alert alert-warning mb-0">Belum ada mahasiswa peserta kelas (KRS Approved) pada kelas ini.</div>
+            <div class="alert alert-warning mb-0">Belum ada peserta kursus aktif pada kelas ini.</div>
         <?php else: ?>
             <form method="POST" action="<?= e(url('/grades/class/' . $schedule['id'])) ?>">
                 <?= csrf_field() ?>
@@ -18,15 +18,15 @@
                     <table class="table table-hover align-middle">
                         <thead>
                         <tr>
-                            <th>NIM</th>
-                            <th>Nama Mahasiswa</th>
-                            <th style="width:105px;">Tugas (20%)</th>
+                            <th>ID Peserta</th>
+                            <th>Nama Peserta</th>
+                            <th style="width:115px;">Tugas Mandiri (20%)</th>
                             <th style="width:105px;">Kuis (15%)</th>
-                            <th style="width:105px;">UTS (30%)</th>
-                            <th style="width:105px;">UAS (35%)</th>
-                            <th class="text-center">Akhir</th>
-                            <th class="text-center">Huruf</th>
-                            <th class="text-center">Bobot</th>
+                            <th style="width:110px;">Praktik (30%)</th>
+                            <th style="width:120px;">Proyek Akhir (35%)</th>
+                            <th class="text-center">Skor</th>
+                            <th class="text-center">Predikat</th>
+                            <th class="text-center">Indeks</th>
                             <th class="text-center">Status</th>
                         </tr>
                         </thead>
@@ -58,8 +58,8 @@
                 <?php if ($canEdit): ?>
                     <div class="mt-3 d-flex gap-2 flex-wrap">
                         <button type="submit" name="action_type" value="draft" class="btn btn-primary"><i class="bi bi-save me-1"></i>Simpan sebagai Draft</button>
-                        <button type="submit" name="action_type" value="finalize" class="btn btn-success" onclick="return confirm('Finalisasi nilai kelas ini? Nilai yang sudah final akan terkunci untuk dosen.');">
-                            <i class="bi bi-lock-fill me-1"></i>Simpan &amp; Finalisasi Nilai
+                        <button type="submit" name="action_type" value="finalize" class="btn btn-success" onclick="return confirm('Finalisasi skor kelas ini? Skor yang sudah final akan terkunci untuk tutor dan siap dicetak ke Sertifikat Digital.');">
+                            <i class="bi bi-lock-fill me-1"></i>Simpan &amp; Finalisasi Skor Sertifikat
                         </button>
                     </div>
                 <?php endif; ?>

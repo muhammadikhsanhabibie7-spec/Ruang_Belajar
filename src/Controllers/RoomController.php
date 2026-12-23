@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 
 /**
- * SIAKAD Digital — Politeknik LP3I Jakarta (Kampus Pengembangan)
+ * Ruang Belajar — Nonformal UP SKILLING Online Academy & LMS
  *
  * @author    Muhammad Ikhsan Habibie
  * @copyright Copyright (c) 2026 Muhammad Ikhsan Habibie. All Rights Reserved.
- * @license   Proprietary — Hak Cipta Dilindungi Undang-Undang.
  */
 namespace App\Controllers;
 
@@ -30,24 +29,24 @@ class RoomController
         )->fetchAll();
 
         return View::render('rooms/index', [
-            'title' => 'Manajemen Ruang Perkuliahan',
+            'title' => 'Manajemen Ruang Kelas & Studio',
             'rooms' => $rooms,
         ]);
     }
 
     public function create(): string
     {
-        return View::render('rooms/form', ['title' => 'Tambah Ruang Perkuliahan', 'room' => null]);
+        return View::render('rooms/form', ['title' => 'Tambah Ruang Kelas / Studio', 'room' => null]);
     }
 
     public function edit(string $id): string
     {
         $room = $this->find((int) $id);
         if (!$room) {
-            Flash::set('danger', 'Data ruangan tidak ditemukan.');
+            Flash::set('danger', 'Data ruang kelas tidak ditemukan.');
             redirect('/rooms');
         }
-        return View::render('rooms/form', ['title' => 'Edit Ruang Perkuliahan', 'room' => $room]);
+        return View::render('rooms/form', ['title' => 'Edit Ruang Kelas / Studio', 'room' => $room]);
     }
 
     public function store(): void
@@ -65,9 +64,9 @@ class RoomController
         try {
             $pdo = Database::getConnection();
             $pdo->prepare('DELETE FROM rooms WHERE id = :id')->execute([':id' => (int) $id]);
-            Flash::set('success', 'Data ruangan berhasil dihapus.');
+            Flash::set('success', 'Data ruang kelas berhasil dihapus.');
         } catch (\Throwable $e) {
-            Flash::set('danger', 'Ruangan tidak dapat dihapus karena masih digunakan pada jadwal perkuliahan.');
+            Flash::set('danger', 'Ruang kelas tidak dapat dihapus karena masih digunakan pada jadwal belajar.');
         }
         redirect('/rooms');
     }
@@ -135,7 +134,7 @@ class RoomController
             )->execute($data);
         }
 
-        Flash::set('success', $id ? 'Data ruang berhasil diperbarui.' : 'Ruang perkuliahan berhasil ditambahkan.');
+        Flash::set('success', $id ? 'Data ruang kelas berhasil diperbarui.' : 'Ruang kelas / studio baru berhasil ditambahkan.');
         redirect('/rooms');
     }
 

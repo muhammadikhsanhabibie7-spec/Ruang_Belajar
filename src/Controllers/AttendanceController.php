@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 
 /**
- * SIAKAD Digital — Politeknik LP3I Jakarta (Kampus Pengembangan)
+ * Ruang Belajar — Nonformal UP SKILLING Online Academy & LMS
  *
  * @author    Muhammad Ikhsan Habibie
  * @copyright Copyright (c) 2026 Muhammad Ikhsan Habibie. All Rights Reserved.
- * @license   Proprietary — Hak Cipta Dilindungi Undang-Undang.
  */
 namespace App\Controllers;
 
@@ -81,7 +80,7 @@ class AttendanceController
     {
         $schedule = $this->findAuthorizedSchedule((int) $scheduleId);
         if (!$schedule) {
-            Flash::set('danger', 'Kelas perkuliahan tidak ditemukan atau tidak berada dalam pengampuan Anda.');
+            Flash::set('danger', 'Kelas kursus tidak ditemukan atau tidak berada dalam pengajaran Anda.');
             redirect('/attendance');
         }
 
@@ -268,11 +267,11 @@ class AttendanceController
         ExcelExporter::download(
             "Rekap_Kehadiran_{$schedule['course_code']}_{$schedule['class_name']}.xlsx",
             'Rekap Kehadiran',
-            ['No', 'NIM', 'Nama Mahasiswa', 'Hadir', 'Izin', 'Sakit', 'Alpa', 'Total Pertemuan', 'Persentase', 'Status UAS'],
+            ['No', 'ID Peserta', 'Nama Peserta', 'Hadir', 'Izin', 'Sakit', 'Alpa', 'Total Sesi', 'Persentase', 'Syarat Sertifikat'],
             $rows,
             [
-                "REKAP KEHADIRAN MAHASISWA - {$schedule['course_code']} {$schedule['course_name']} (Kelas {$schedule['class_name']})",
-                "Dosen Pengampu: {$schedule['lecturer_name']} | Tahun Akademik: {$schedule['ay_name']}",
+                "REKAP KEHADIRAN PESERTA - {$schedule['course_code']} {$schedule['course_name']} (Kelas {$schedule['class_name']})",
+                "Tutor / Mentor: {$schedule['lecturer_name']} | Periode Batch: {$schedule['ay_name']}",
             ]
         );
     }

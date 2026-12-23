@@ -2,7 +2,7 @@
     <div class="card-body">
         <form method="GET" action="<?= e(url('/grades')) ?>" class="row g-2 align-items-end">
             <div class="col-md-5">
-                <label class="form-label small fw-semibold">Tahun Akademik</label>
+                <label class="form-label small fw-semibold">Periode Batch</label>
                 <select name="academic_year_id" class="form-select">
                     <?php foreach ($years as $y): ?>
                         <option value="<?= $y['id'] ?>" <?= ((int)$yearFilter === (int)$y['id']) ? 'selected' : '' ?>><?= e($y['name']) ?></option>
@@ -17,22 +17,22 @@
 </div>
 
 <div class="card card-modern">
-    <div class="card-header"><i class="bi bi-award text-primary me-2"></i>Daftar Kelas - Input &amp; Pengolahan Nilai</div>
+    <div class="card-header"><i class="bi bi-award text-primary me-2"></i>Daftar Kelas &mdash; Penilaian Tugas Mandiri &amp; Sertifikat</div>
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
             <thead>
-            <tr><th>Mata Kuliah</th><th>Kelas</th><th>Dosen Pengampu</th><th>Peserta</th><th>Progress Nilai</th><th>Finalisasi</th><th class="text-end">Aksi</th></tr>
+            <tr><th>Modul Kursus</th><th>Kelas</th><th>Tutor / Mentor</th><th>Peserta</th><th>Progress Penilaian</th><th>Finalisasi</th><th class="text-end">Aksi</th></tr>
             </thead>
             <tbody>
             <?php foreach ($schedules as $s): ?>
                 <tr>
                     <td>
                         <div class="fw-semibold"><code><?= e($s['course_code']) ?></code> <?= e($s['course_name']) ?></div>
-                        <small class="text-muted"><?= e($s['prodi_code']) ?> &bull; <?= (int)$s['credits'] ?> SKS</small>
+                        <small class="text-muted"><?= e($s['prodi_code']) ?> &bull; <?= max(8, (int)$s['credits'] * 4) ?> Jam</small>
                     </td>
                     <td><span class="badge bg-primary-subtle text-primary-emphasis">Kelas <?= e($s['class_name']) ?></span></td>
                     <td><?= e($s['lecturer_name']) ?></td>
-                    <td><?= (int)$s['student_count'] ?> Mhs</td>
+                    <td><?= (int)$s['student_count'] ?> Peserta</td>
                     <td><?= (int)$s['graded_count'] ?> / <?= (int)$s['student_count'] ?></td>
                     <td>
                         <?php if ((int)$s['student_count'] > 0 && (int)$s['finalized_count'] === (int)$s['student_count']): ?>

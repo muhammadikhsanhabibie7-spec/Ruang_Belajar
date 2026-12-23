@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 
 /**
- * SIAKAD Digital — Politeknik LP3I Jakarta (Kampus Pengembangan)
+ * Ruang Belajar — Nonformal UP SKILLING Online Academy & LMS
  *
  * @author    Muhammad Ikhsan Habibie
  * @copyright Copyright (c) 2026 Muhammad Ikhsan Habibie. All Rights Reserved.
- * @license   Proprietary — Hak Cipta Dilindungi Undang-Undang.
  */
 namespace App\Controllers;
 
@@ -56,7 +55,7 @@ class CourseController
         $prodis = $pdo->query('SELECT id, code, name FROM study_programs ORDER BY name')->fetchAll();
 
         return View::render('courses/index', [
-            'title' => 'Manajemen Mata Kuliah',
+            'title' => 'Katalog Modul Kursus Nonformal',
             'courses' => $stmt->fetchAll(),
             'prodis' => $prodis,
             'filters' => ['prodi_id' => $prodiId, 'q' => $search],
@@ -72,7 +71,7 @@ class CourseController
     {
         $course = $this->find((int) $id);
         if (!$course) {
-            Flash::set('danger', 'Mata kuliah tidak ditemukan.');
+            Flash::set('danger', 'Modul kursus tidak ditemukan.');
             redirect('/courses');
         }
         $this->guardKaprodiScope($course);
@@ -93,7 +92,7 @@ class CourseController
     {
         $course = $this->find((int) $id);
         if (!$course) {
-            Flash::set('danger', 'Mata kuliah tidak ditemukan.');
+            Flash::set('danger', 'Modul kursus tidak ditemukan.');
             redirect('/courses');
         }
         $this->guardKaprodiScope($course);
@@ -101,9 +100,9 @@ class CourseController
         try {
             $pdo = Database::getConnection();
             $pdo->prepare('DELETE FROM courses WHERE id = :id')->execute([':id' => (int) $id]);
-            Flash::set('success', "Mata kuliah {$course['code']} berhasil dihapus.");
+            Flash::set('success', "Modul kursus {$course['code']} berhasil dihapus.");
         } catch (\Throwable $e) {
-            Flash::set('danger', 'Mata kuliah tidak dapat dihapus karena sudah terjadwal atau menjadi prasyarat mata kuliah lain.');
+            Flash::set('danger', 'Modul kursus tidak dapat dihapus karena sudah terjadwal atau menjadi prasyarat modul lain.');
         }
         redirect('/courses');
     }
@@ -113,7 +112,7 @@ class CourseController
         $user = Auth::user();
         if ($user['role_name'] === 'kaprodi' && $course && !empty($user['head_study_program_id'])) {
             if ((int) $course['study_program_id'] !== (int) $user['head_study_program_id']) {
-                Flash::set('danger', 'Anda hanya dapat mengelola mata kuliah pada program studi yang Anda pimpin.');
+                Flash::set('danger', 'Anda hanya dapat mengelola modul kursus pada akademi yang Anda pimpin.');
                 redirect('/courses');
             }
         }
@@ -125,7 +124,7 @@ class CourseController
         $user = Auth::user();
         $existing = $id ? $this->find($id) : null;
         if ($id && !$existing) {
-            Flash::set('danger', 'Mata kuliah tidak ditemukan.');
+            Flash::set('danger', 'Modul kursus tidak ditemukan.');
             redirect('/courses');
         }
         $this->guardKaprodiScope($existing);
@@ -143,12 +142,12 @@ class CourseController
             'semester_recommended' => 'required|int|between:1,8',
             'course_type' => 'required|in:Wajib,Pilihan',
         ], [
-            'study_program_id' => 'Program Studi',
-            'code' => 'Kode Mata Kuliah',
-            'name' => 'Nama Mata Kuliah',
-            'credits' => 'Bobot SKS',
-            'semester_recommended' => 'Semester Rekomendasi',
-            'course_type' => 'Jenis Mata Kuliah',
+            'study_program_id' => 'Akademi / Jalur Skill',
+            'code' => 'Kode Modul Kursus',
+            'name' => 'Nama Modul Kursus',
+            'credits' => 'Bobot Unit Praktik',
+            'semester_recommended' => 'Urutan Level',
+            'course_type' => 'Jenis Modul',
         ]);
 
         $code = strtoupper(trim((string) ($_POST['code'] ?? '')));
@@ -159,12 +158,12 @@ class CourseController
         }
         $stmtDup->execute($paramsDup);
         if ($stmtDup->fetch()) {
-            $errors['code'] = 'Kode mata kuliah sudah terdaftar.';
+            $errors['code'] = 'Kode modul kursus sudah terdaftar.';
         }
 
         $prereqId = !empty($_POST['prerequisite_course_id']) ? (int) $_POST['prerequisite_course_id'] : null;
         if ($id && $prereqId === $id) {
-            $errors['prerequisite_course_id'] = 'Mata kuliah tidak boleh menjadi prasyarat bagi dirinya sendiri.';
+            $errors['prerequisite_course_id'] = 'Modul kursus tidak boleh menjadi prasyarat bagi dirinya sendiri.';
         }
 
         if (!empty($errors)) {
@@ -203,7 +202,7 @@ class CourseController
             )->execute($data);
         }
 
-        Flash::set('success', $id ? 'Data mata kuliah berhasil diperbarui.' : 'Mata kuliah baru berhasil ditambahkan.');
+        Flash::set('success', $id ? 'Data modul kursus berhasil diperbarui.' : 'Modul kursus baru berhasil ditambahkan.');
         redirect('/courses');
     }
 
@@ -223,7 +222,7 @@ class CourseController
         $allCourses = $pdo->query('SELECT id, code, name, study_program_id FROM courses ORDER BY code ASC')->fetchAll();
 
         return View::render('courses/form', [
-            'title' => $course ? 'Edit Mata Kuliah' : 'Tambah Mata Kuliah',
+            'title' => $course ? 'Edit Modul Kursus' : 'Tambah Modul Kursus',
             'course' => $course,
             'prodis' => $prodis,
             'allCourses' => $allCourses,

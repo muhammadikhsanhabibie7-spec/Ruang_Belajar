@@ -11,8 +11,8 @@
         <table class="table table-bordered table-sm align-middle mb-0">
             <thead>
             <tr>
-                <th>NIM</th>
-                <th>Nama Mahasiswa</th>
+                <th>ID Peserta</th>
+                <th>Nama Peserta</th>
                 <?php foreach ($recap['meetings'] as $m): ?>
                     <th class="text-center">P<?= $m ?></th>
                 <?php endforeach; ?>
@@ -21,12 +21,12 @@
                 <th class="text-center">S</th>
                 <th class="text-center">A</th>
                 <th class="text-center">% Hadir</th>
-                <th>Status UAS</th>
+                <th>Syarat Sertifikat</th>
             </tr>
             </thead>
             <tbody>
             <?php if (empty($recap['students'])): ?>
-                <tr><td colspan="10" class="text-center text-muted py-4">Belum ada mahasiswa di kelas ini.</td></tr>
+                <tr><td colspan="10" class="text-center text-muted py-4">Belum ada peserta di kelas ini.</td></tr>
             <?php else: foreach ($recap['students'] as $st): ?>
                 <tr>
                     <td><code><?= e($st['nim']) ?></code></td>

@@ -404,8 +404,8 @@ class ElearningController
             ->execute([':v' => $newVal, ':id' => $sid]);
 
         $msg = $newVal === 0
-            ? 'Mode Kunci Jadwal diaktifkan: mahasiswa hanya bisa masuk sesuai Hari & Jam perkuliahan.'
-            : 'Mode Akses Fleksibel diaktifkan: mahasiswa dapat mengakses materi kapan saja.';
+            ? 'Mode Kunci Jadwal diaktifkan: peserta hanya bisa masuk sesuai Hari & Jam sesi live.'
+            : 'Mode Akses Fleksibel diaktifkan: peserta dapat mengakses materi & rekaman kapan saja.';
         Flash::set('success', $msg);
         redirect("/elearning/class/{$sid}?meeting={$meeting}");
     }
@@ -603,7 +603,7 @@ class ElearningController
         $schedule = $this->service->getScheduleWithMeta($sid);
 
         if (!$schedule || $user['role_name'] !== 'mahasiswa' || !$this->service->canUserAccessClass($schedule, $user)) {
-            Flash::set('danger', 'Hanya mahasiswa peserta kelas yang dapat mengirim tanggapan diskusi.');
+            Flash::set('danger', 'Hanya peserta aktif kelas ini yang dapat mengirim tanggapan diskusi.');
             redirect('/elearning');
         }
         if (mb_strlen($responseText) < 10) {
@@ -661,7 +661,7 @@ class ElearningController
             ':id' => (int) $id,
         ]);
 
-        Flash::set('success', 'Nilai & catatan tanggapan mahasiswa berhasil disimpan.');
+        Flash::set('success', 'Skor & catatan tanggapan peserta berhasil disimpan.');
         redirect('/elearning/class/' . (int) $disc['class_schedule_id'] . '?meeting=' . (int) $disc['meeting_number'] . '#diskusi');
     }
 
@@ -925,7 +925,7 @@ class ElearningController
             ':id' => (int) $id,
         ]);
 
-        Flash::set('success', 'Nilai jawaban mahasiswa berhasil disimpan.');
+        Flash::set('success', 'Skor Tugas Mandiri peserta berhasil disimpan (otomatis masuk ke Sertifikat Digital).');
         redirect('/elearning/class/' . (int) $sub['class_schedule_id'] . '?meeting=' . (int) $sub['meeting_number'] . '#tugas');
     }
 }

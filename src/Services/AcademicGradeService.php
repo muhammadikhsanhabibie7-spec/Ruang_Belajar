@@ -252,12 +252,12 @@ class AcademicGradeService
 
         $ipk = $totalCredits > 0 ? round($totalQualityPoints / $totalCredits, 2) : 0.00;
         $predicate = match (true) {
-            $totalCredits === 0 => 'Belum Ada Nilai',
-            $ipk >= 3.51 => 'Dengan Pujian (Cum Laude)',
-            $ipk >= 3.01 => 'Sangat Memuaskan',
-            $ipk >= 2.76 => 'Memuaskan',
-            $ipk >= 2.00 => 'Cukup',
-            default => 'Perlu Pembinaan Akademik',
+            $totalCredits === 0 => 'Sedang Berlangsung',
+            $ipk >= 3.51 => 'Sangat Kompeten (Unggul)',
+            $ipk >= 3.01 => 'Kompeten Sangat Baik',
+            $ipk >= 2.76 => 'Kompeten Baik',
+            $ipk >= 2.00 => 'Kompeten',
+            default => 'Perlu Pendampingan Belajar',
         };
 
         return [

@@ -1,5 +1,5 @@
 <?php if (empty($courses)): ?>
-    <div class="alert alert-info">Belum ada data kehadiran pada semester aktif (pastikan KRS semester aktif Anda sudah disetujui).</div>
+    <div class="alert alert-info">Belum ada data kehadiran sesi belajar pada periode batch aktif Anda.</div>
 <?php else: ?>
     <div class="row g-4">
         <?php foreach ($courses as $c): ?>

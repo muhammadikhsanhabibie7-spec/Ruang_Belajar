@@ -121,11 +121,11 @@ $defaultDate = (string) old('preferred_date', date('Y-m-d', strtotime('+2 days')
                     </div>
                     <h2 class="h4 fw-bold text-dark mb-2">Halo <?= e($confirmedBooking['full_name']) ?>, Jadwal Kelas Gratis Kamu Sudah Terdaftar!</h2>
                     <div class="row g-2 small text-secondary mt-2">
-                        <div class="col-sm-6"><i class="bi bi-mortarboard-fill text-primary me-1"></i>Jurusan: <strong><?= e($confirmedBooking['prodi_name']) ?></strong></div>
-                        <div class="col-sm-6"><i class="bi bi-person-badge-fill text-success me-1"></i>Mentor: <strong><?= e($confirmedBooking['mentor_name']) ?></strong></div>
+                        <div class="col-sm-6"><i class="bi bi-rocket-takeoff-fill text-primary me-1"></i>Bidang UP SKILLING: <strong><?= e($confirmedBooking['prodi_name']) ?></strong></div>
+                        <div class="col-sm-6"><i class="bi bi-person-badge-fill text-success me-1"></i>Tutor: <strong><?= e($confirmedBooking['mentor_name']) ?></strong></div>
                         <div class="col-sm-6"><i class="bi bi-calendar-event-fill text-warning me-1"></i>Jadwal: <strong><?= e(format_date_id($confirmedBooking['preferred_date'])) ?>, <?= e($confirmedBooking['preferred_time']) ?></strong></div>
                         <div class="col-sm-6"><i class="bi bi-laptop-fill text-info me-1"></i>Mode: <strong><?= e($confirmedBooking['learning_mode']) ?> (Level: <?= e($confirmedBooking['skill_level']) ?>)</strong></div>
-                        <div class="col-12"><i class="bi bi-book-half text-danger me-1"></i>Materi Dibahas: <strong><?= e($confirmedBooking['difficult_topic']) ?></strong></div>
+                        <div class="col-12"><i class="bi bi-book-half text-danger me-1"></i>Topik Skill Dibahas: <strong><?= e($confirmedBooking['difficult_topic']) ?></strong></div>
                     </div>
                 </div>
                 <div class="col-lg-4 d-grid gap-2">
@@ -133,7 +133,7 @@ $defaultDate = (string) old('preferred_date', date('Y-m-d', strtotime('+2 days')
                         <i class="bi bi-whatsapp me-1"></i>Konfirmasi Link Zoom via WA
                     </a>
                     <a href="<?= e(url('/beli-paket?prodi=' . (int) $confirmedBooking['prodi_id'])) ?>" class="btn btn-primary fw-bold rounded-pill py-2">
-                        <i class="bi bi-bag-check-fill me-1"></i>Langsung Beli Paket Belajar
+                        <i class="bi bi-bag-check-fill me-1"></i>Daftar Kursus UP SKILLING
                     </a>
                 </div>
             </div>
@@ -148,24 +148,24 @@ $defaultDate = (string) old('preferred_date', date('Y-m-d', strtotime('+2 days')
                     <span class="badge bg-warning text-dark fw-bold rounded-pill px-3 py-2 mb-3 rb-gold-pulse">
                         <i class="bi bi-gift-fill me-1"></i>100% GRATIS &bull; TANPA KARTU KREDIT
                     </span>
-                    <h1 class="h2 fw-bold text-white mb-3">Coba Kelas Privat 1-on-1 Gratis 60 Menit Sebelum Berlangganan!</h1>
+                    <h1 class="h2 fw-bold text-white mb-3">Coba Kelas Kursus Nonformal Gratis 60 Menit Sebelum Mendaftar!</h1>
                     <p class="small text-white-50 mb-4">
-                        Masih ragu apakah cocok? Ikuti sesi percobaan gratis bersama mentor spesialis jurusanmu &mdash; bawa materi kuliah atau tugas yang sedang bikin bingung dan rasakan langsung cara mengajar Ruang Belajar.
+                        Masih ragu program mana yang paling cocok? Ikuti sesi percobaan gratis bersama tutor spesialis UP SKILLING &mdash; langsung praktik 1 topik pilihanmu (IT, Kids Coding, Bisnis, atau Akuntansi) dan rasakan cara belajar interaktif Ruang Belajar.
                     </p>
 
                     <div class="trial-perk rb-card-pop">
                         <div class="trial-perk-icon rb-icon-bounce"><i class="bi bi-person-video3"></i></div>
                         <div>
-                            <div class="fw-bold small">Sesi Privat 1-on-1 (60 Menit)</div>
-                            <div class="text-white-50" style="font-size:0.78rem;">Langsung bedah 1 topik mata kuliah / tugas kampus tersulitmu bersama mentor.</div>
+                            <div class="fw-bold small">Sesi Praktik 1-on-1 (60 Menit)</div>
+                            <div class="text-white-50" style="font-size:0.78rem;">Langsung bedah &amp; praktik 1 topik skill pilihanmu (Coding, Desain, Excel, Bisnis, atau Keuangan) bersama tutor.</div>
                         </div>
                     </div>
 
                     <div class="trial-perk rb-card-pop">
                         <div class="trial-perk-icon rb-icon-bounce"><i class="bi bi-clipboard2-data-fill"></i></div>
                         <div>
-                            <div class="fw-bold small">Asesmen Diagnostik &amp; Roadmap IPK</div>
-                            <div class="text-white-50" style="font-size:0.78rem;">Mentor petakan kelemahan belajarmu &amp; susun strategi menembus nilai A.</div>
+                            <div class="fw-bold small">Asesmen Level Kompetensi (L1–L4)</div>
+                            <div class="text-white-50" style="font-size:0.78rem;">Tutor petakan kemampuan awalmu (Foundation hingga Specialist) &amp; susun rekomendasi jalur kursus.</div>
                         </div>
                     </div>
 
@@ -173,13 +173,13 @@ $defaultDate = (string) old('preferred_date', date('Y-m-d', strtotime('+2 days')
                         <div class="trial-perk-icon rb-icon-bounce"><i class="bi bi-laptop-fill"></i></div>
                         <div>
                             <div class="fw-bold small">Tour Langsung Portal LMS &amp; Portofolio</div>
-                            <div class="text-white-50" style="font-size:0.78rem;">Lihat contoh modul 16 pertemuan, rekaman sesi, latihan UTS/UAS &amp; sertifikat.</div>
+                            <div class="text-white-50" style="font-size:0.78rem;">Lihat contoh modul 8–12 pertemuan, rekaman sesi, Tugas Mandiri, Proyek Akhir &amp; Sertifikat Digital.</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="pt-3 border-top border-white border-opacity-15 small text-white-50">
-                    <i class="bi bi-star-fill text-warning me-1"></i><strong>4.9 / 5.0</strong> rating kepuasan dari 1.200+ mahasiswa yang memulai lewat sesi Free Trial.
+                    <i class="bi bi-star-fill text-warning me-1"></i><strong>4.9 / 5.0</strong> rating kepuasan dari 1.200+ peserta kursus yang memulai lewat sesi Free Trial.
                 </div>
             </div>
         </div>
@@ -190,7 +190,7 @@ $defaultDate = (string) old('preferred_date', date('Y-m-d', strtotime('+2 days')
                 <h2 class="h4 fw-bold text-dark mb-1" style="font-family:'DM Sans',sans-serif;">
                     <i class="bi bi-calendar-heart-fill text-primary me-2"></i>Formulir Booking Kelas Percobaan Gratis
                 </h2>
-                <p class="text-muted small mb-4">Isi data singkat di bawah ini agar kami mencocokkan mentor terbaik sesuai jurusan &amp; kebutuhan kuliahmu.</p>
+                <p class="text-muted small mb-4">Isi data singkat di bawah ini agar kami mencocokkan tutor terbaik sesuai bidang UP SKILLING &amp; target skill-mu.</p>
 
                 <?php if (!empty($validationErrors)): ?>
                     <div class="alert alert-danger rounded-4 small">
@@ -206,11 +206,11 @@ $defaultDate = (string) old('preferred_date', date('Y-m-d', strtotime('+2 days')
                     <?= csrf_field() ?>
 
                     <div class="col-12">
-                        <label for="trialProdi" class="form-label fw-semibold">Pilih Jurusan Kuliah <span class="text-danger">*</span></label>
+                        <label for="trialProdi" class="form-label fw-semibold">Pilih Bidang / Akademi UP SKILLING <span class="text-danger">*</span></label>
                         <select id="trialProdi" name="study_program_id" class="form-select" required>
                             <?php foreach ($majors as $m): ?>
                                 <option value="<?= (int) $m['id'] ?>" <?= (int) $selectedProdiId === (int) $m['id'] ? 'selected' : '' ?>>
-                                    <?= e($m['degree_level'] . ' ' . $m['name'] . ' (' . $m['code'] . ') — ' . $m['faculty']) ?>
+                                    <?= e($m['name'] . ' (' . $m['code'] . ') — ' . $m['faculty']) ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
@@ -222,8 +222,8 @@ $defaultDate = (string) old('preferred_date', date('Y-m-d', strtotime('+2 days')
                     </div>
 
                     <div class="col-md-6">
-                        <label for="trialCampus" class="form-label fw-semibold">Asal Kampus / Universitas <span class="text-danger">*</span></label>
-                        <input type="text" id="trialCampus" name="campus_origin" class="form-control" value="<?= e(old('campus_origin')) ?>" placeholder="Contoh: Politeknik LP3I / UI / Binus" required>
+                        <label for="trialCampus" class="form-label fw-semibold">Instansi / Sekolah / Profesi / Umum <span class="text-danger">*</span></label>
+                        <input type="text" id="trialCampus" name="campus_origin" class="form-control" value="<?= e(old('campus_origin')) ?>" placeholder="Contoh: Pelajar / Karyawan / UMKM / Umum" required>
                     </div>
 
                     <div class="col-md-6">
@@ -237,9 +237,9 @@ $defaultDate = (string) old('preferred_date', date('Y-m-d', strtotime('+2 days')
                     </div>
 
                     <div class="col-12">
-                        <label for="trialTopic" class="form-label fw-semibold">Mata Kuliah / Materi yang Ingin Dibahas di Sesi Gratis <span class="text-danger">*</span></label>
+                        <label for="trialTopic" class="form-label fw-semibold">Topik Skill / Materi Kursus yang Ingin Dicoba di Sesi Gratis <span class="text-danger">*</span></label>
                         <input type="text" id="trialTopic" name="difficult_topic" class="form-control" value="<?= e(old('difficult_topic')) ?>"
-                               placeholder="Contoh: Struktur Data Linked List / Jurnal Penyesuaian Akuntansi / Olah Data SPSS / Figma Prototype" required>
+                               placeholder="Contoh: Coding Scratch untuk Anak / Python Dasar / Laporan Keuangan Excel / Digital Marketing" required>
                     </div>
 
                     <div class="col-md-4">

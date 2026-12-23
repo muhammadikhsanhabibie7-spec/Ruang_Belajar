@@ -18,10 +18,10 @@ $badgeSt = static fn (string $st): string => match ($st) {
         <table class="table table-hover align-middle mb-0">
             <thead>
             <tr>
-                <th>Kode &amp; Calon Siswa</th>
-                <th>Jurusan &amp; Materi Sulit</th>
+                <th>Kode &amp; Calon Peserta</th>
+                <th>Bidang UP SKILLING &amp; Topik</th>
                 <th>Jadwal &amp; Mode</th>
-                <th>Mentor Ditugaskan</th>
+                <th>Tutor Ditugaskan</th>
                 <th>Status</th>
                 <th class="text-end">Tindak Lanjut</th>
             </tr>
@@ -38,7 +38,7 @@ $badgeSt = static fn (string $st): string => match ($st) {
                     </td>
                     <td class="small">
                         <span class="badge bg-primary-subtle text-primary"><?= e($b['prodi_code']) ?></span>
-                        <strong><?= e($b['degree_level'] . ' ' . $b['prodi_name']) ?></strong>
+                        <strong><?= e($b['prodi_name']) ?></strong>
                         <div class="text-secondary mt-1"><?= e($b['difficult_topic']) ?> <span class="badge bg-light text-dark border"><?= e($b['skill_level']) ?></span></div>
                     </td>
                     <td class="small">

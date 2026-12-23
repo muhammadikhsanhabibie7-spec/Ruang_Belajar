@@ -69,7 +69,7 @@ $pCodeLow = strtolower((string) $article['prodi_code']);
                 <div class="p-4 p-lg-5">
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                         <a href="<?= e(url('/jurusan/' . $pCodeLow)) ?>" class="badge bg-primary rounded-pill px-3 py-2 fw-bold">
-                            <?= e($article['degree_level'] . ' ' . $article['prodi_name']) ?>
+                            UP SKILLING &bull; <?= e($article['prodi_name']) ?>
                         </a>
                         <span class="badge bg-light text-dark border rounded-pill px-3 py-2">
                             <i class="bi bi-clock me-1"></i><?= (int) $article['read_minutes'] ?> <?= e(lang_t('read_min')) ?>
@@ -113,10 +113,10 @@ $pCodeLow = strtolower((string) $article['prodi_code']);
         <div class="col-lg-4">
             <!-- Conversion Card for This Major -->
             <div class="p-4 rounded-4 text-white shadow-lg mb-4" style="background:linear-gradient(155deg,#070e33 0%,#0c1f5c 62%,#0f4c81 100%);">
-                <span class="badge bg-warning text-dark fw-bold rounded-pill px-3 mb-2">MENTOR PRIVAT <?= e($article['prodi_code']) ?></span>
+                <span class="badge bg-warning text-dark fw-bold rounded-pill px-3 mb-2">TUTOR UP SKILLING <?= e($article['prodi_code']) ?></span>
                 <h2 class="h4 fw-bold text-white mb-2">Ingin Dibimbing Langsung Materi <?= e($article['prodi_name']) ?>?</h2>
                 <p class="small text-white-50 mb-4">
-                    Ikuti sesi Free Trial 1-on-1 gratis 60 menit bersama mentor spesialis <?= e($article['prodi_name']) ?> atau langsung berlangganan untuk membuka Portal Mahasiswa &amp; LMS 16 Sesi.
+                    Ikuti sesi Free Trial 1-on-1 gratis 60 menit bersama tutor spesialis <?= e($article['prodi_name']) ?> atau langsung daftar kursus nonformal untuk membuka Portal Belajar, Tugas Mandiri &amp; Sertifikat Digital.
                 </p>
                 <div class="d-grid gap-2">
                     <a href="<?= e(url('/trial?prodi=' . (int) $article['study_program_id'])) ?>" class="btn btn-info fw-bold text-dark rounded-pill py-2 btn-shimmer">

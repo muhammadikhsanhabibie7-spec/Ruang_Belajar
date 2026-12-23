@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 
 /**
- * SIAKAD Digital — Politeknik LP3I Jakarta (Kampus Pengembangan)
+ * Ruang Belajar — Nonformal UP SKILLING Online Academy & LMS
  *
  * @author    Muhammad Ikhsan Habibie
  * @copyright Copyright (c) 2026 Muhammad Ikhsan Habibie. All Rights Reserved.
- * @license   Proprietary — Hak Cipta Dilindungi Undang-Undang.
  */
 namespace App\Controllers;
 
@@ -56,7 +55,7 @@ class LecturerController
         $prodis = $pdo->query('SELECT id, code, name FROM study_programs ORDER BY name')->fetchAll();
 
         return View::render('lecturers/index', [
-            'title' => 'Manajemen Data Dosen',
+            'title' => 'Manajemen Tim Tutor & Mentor',
             'lecturers' => $lecturers,
             'prodis' => $prodis,
             'filters' => ['q' => $search, 'prodi_id' => $prodiId],
@@ -72,7 +71,7 @@ class LecturerController
     {
         $lecturer = $this->findLecturer((int) $id);
         if (!$lecturer) {
-            Flash::set('danger', 'Data dosen tidak ditemukan.');
+            Flash::set('danger', 'Data tutor tidak ditemukan.');
             redirect('/lecturers');
         }
         return $this->renderForm($lecturer);
@@ -82,7 +81,7 @@ class LecturerController
     {
         $lecturer = $this->findLecturer((int) $id);
         if (!$lecturer) {
-            Flash::set('danger', 'Data dosen tidak ditemukan.');
+            Flash::set('danger', 'Data tutor tidak ditemukan.');
             redirect('/lecturers');
         }
 
@@ -109,7 +108,7 @@ class LecturerController
         $stmtClasses->execute([':lid' => $id]);
 
         return View::render('lecturers/show', [
-            'title' => 'Detail Dosen - ' . $lecturer['full_name'],
+            'title' => 'Profil Tutor & Mentor - ' . $lecturer['full_name'],
             'lecturer' => $lecturer,
             'advisees' => $stmtAdvisees->fetchAll(),
             'classes' => $stmtClasses->fetchAll(),
@@ -130,16 +129,16 @@ class LecturerController
     {
         $lecturer = $this->findLecturer((int) $id);
         if (!$lecturer) {
-            Flash::set('danger', 'Data dosen tidak ditemukan.');
+            Flash::set('danger', 'Data tutor tidak ditemukan.');
             redirect('/lecturers');
         }
 
         try {
             $pdo = Database::getConnection();
             $pdo->prepare('DELETE FROM users WHERE id = :id')->execute([':id' => $lecturer['user_id']]);
-            Flash::set('success', "Data dosen {$lecturer['full_name']} berhasil dihapus.");
+            Flash::set('success', "Data tutor {$lecturer['full_name']} berhasil dihapus.");
         } catch (\Throwable $e) {
-            Flash::set('danger', 'Dosen tidak dapat dihapus karena masih mengampu jadwal perkuliahan. Ubah status menjadi nonaktif.');
+            Flash::set('danger', 'Tutor tidak dapat dihapus karena masih mengajar jadwal kelas aktif. Ubah status menjadi nonaktif.');
         }
         redirect('/lecturers');
     }
@@ -149,7 +148,7 @@ class LecturerController
         $pdo = Database::getConnection();
         $existing = $id ? $this->findLecturer($id) : null;
         if ($id && !$existing) {
-            Flash::set('danger', 'Data dosen tidak ditemukan.');
+            Flash::set('danger', 'Data tutor tidak ditemukan.');
             redirect('/lecturers');
         }
 
@@ -171,13 +170,13 @@ class LecturerController
 
         $validator = new Validator();
         $errors = $validator->validate($_POST, $rules, [
-            'nidn' => 'NIDN',
+            'nidn' => 'ID Tutor',
             'username' => 'Username',
-            'full_name' => 'Nama & Gelar Dosen',
+            'full_name' => 'Nama Lengkap Tutor',
             'email' => 'Email',
-            'study_program_id' => 'Program Studi Homebase',
+            'study_program_id' => 'Bidang Akademi',
             'role_name' => 'Peran Akun',
-            'academic_rank' => 'Jabatan Fungsional',
+            'academic_rank' => 'Level / Peran Pengajar',
             'status' => 'Status',
             'password' => 'Kata Sandi',
         ]);
@@ -193,7 +192,7 @@ class LecturerController
         }
         $stmtDupNidn->execute($paramsNidn);
         if ($stmtDupNidn->fetch()) {
-            $errors['nidn'] = 'NIDN sudah terdaftar pada dosen lain.';
+            $errors['nidn'] = 'ID Tutor sudah terdaftar pada tutor lain.';
         }
 
         $uid = $existing ? (int) $existing['user_id'] : null;
@@ -287,7 +286,7 @@ class LecturerController
             }
         });
 
-        Flash::set('success', $id ? 'Data dosen berhasil diperbarui.' : 'Data dosen dan akun berhasil ditambahkan.');
+        Flash::set('success', $id ? 'Data tutor berhasil diperbarui.' : 'Data tutor dan akun berhasil ditambahkan.');
         redirect('/lecturers');
     }
 
@@ -313,7 +312,7 @@ class LecturerController
         $pdo = Database::getConnection();
         $prodis = $pdo->query('SELECT id, code, name FROM study_programs ORDER BY name')->fetchAll();
         return View::render('lecturers/form', [
-            'title' => $lecturer ? 'Edit Data Dosen' : 'Tambah Dosen Baru',
+            'title' => $lecturer ? 'Edit Data Tutor / Mentor' : 'Tambah Tutor / Mentor Baru',
             'lecturer' => $lecturer,
             'prodis' => $prodis,
         ]);

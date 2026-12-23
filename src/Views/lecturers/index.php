@@ -2,13 +2,13 @@
     <div class="card-body">
         <form method="GET" action="<?= e(url('/lecturers')) ?>" class="row g-2 align-items-end">
             <div class="col-md-5">
-                <label class="form-label small fw-semibold">Cari Dosen</label>
-                <input type="text" name="q" class="form-control" placeholder="NIDN, Nama, atau Bidang Keahlian..." value="<?= e($filters['q']) ?>">
+                <label class="form-label small fw-semibold">Cari Tutor / Mentor</label>
+                <input type="text" name="q" class="form-control" placeholder="ID Tutor, Nama, atau Keahlian..." value="<?= e($filters['q']) ?>">
             </div>
             <div class="col-md-4">
-                <label class="form-label small fw-semibold">Program Studi Homebase</label>
+                <label class="form-label small fw-semibold">Bidang Akademi</label>
                 <select name="prodi_id" class="form-select">
-                    <option value="">Semua Program Studi</option>
+                    <option value="">Semua Akademi / Jalur</option>
                     <?php foreach ($prodis as $p): ?>
                         <option value="<?= $p['id'] ?>" <?= ((int)$filters['prodi_id'] === (int)$p['id']) ? 'selected' : '' ?>><?= e($p['code'] . ' - ' . $p['name']) ?></option>
                     <?php endforeach; ?>
@@ -25,11 +25,11 @@
 </div>
 
 <div class="card card-modern">
-    <div class="card-header"><i class="bi bi-person-badge text-primary me-2"></i>Daftar Dosen (<?= count($lecturers) ?> data)</div>
+    <div class="card-header"><i class="bi bi-person-badge text-primary me-2"></i>Daftar Tim Tutor &amp; Mentor (<?= count($lecturers) ?> tutor)</div>
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
             <thead>
-            <tr><th>NIDN</th><th>Nama &amp; Gelar</th><th>Homebase</th><th>Jabatan / Peran</th><th>Bimbingan</th><th>Status</th><th class="text-end">Aksi</th></tr>
+            <tr><th>ID Tutor</th><th>Nama &amp; Keahlian</th><th>Bidang</th><th>Peran Pengajar</th><th>Peserta Bimbingan</th><th>Status</th><th class="text-end">Aksi</th></tr>
             </thead>
             <tbody>
             <?php foreach ($lecturers as $l): ?>
@@ -44,13 +44,13 @@
                         <div><?= e($l['academic_rank']) ?></div>
                         <?= role_label_badge($l['role_name']) ?>
                     </td>
-                    <td><?= (int) $l['advisee_count'] ?> Mhs</td>
+                    <td><?= (int) $l['advisee_count'] ?> Peserta</td>
                     <td><span class="badge bg-<?= $l['status'] === 'aktif' ? 'success' : 'secondary' ?>-subtle text-<?= $l['status'] === 'aktif' ? 'success' : 'secondary' ?>-emphasis"><?= strtoupper(e($l['status'])) ?></span></td>
                     <td class="text-end text-nowrap">
                         <a href="<?= e(url('/lecturers/' . $l['id'])) ?>" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i></a>
                         <?php if ($currentUser['role_name'] === 'admin_akademik'): ?>
                             <a href="<?= e(url('/lecturers/' . $l['id'] . '/edit')) ?>" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
-                            <form method="POST" action="<?= e(url('/lecturers/' . $l['id'] . '/delete')) ?>" class="d-inline" onsubmit="return confirm('Hapus data dosen ini?');">
+                            <form method="POST" action="<?= e(url('/lecturers/' . $l['id'] . '/delete')) ?>" class="d-inline" onsubmit="return confirm('Hapus data tutor ini?');">
                                 <?= csrf_field() ?>
                                 <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
                             </form>

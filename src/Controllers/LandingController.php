@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Ruang Belajar — Landing Page Les Privat Kuliah & Registrasi Langganan Paket Belajar
+ * Ruang Belajar — Portal Publik Pendidikan Nonformal UP SKILLING Online Academy & LMS
  *
  * @author    Muhammad Ikhsan Habibie
  * @copyright Copyright (c) 2026 Muhammad Ikhsan Habibie. All Rights Reserved.
@@ -21,169 +21,169 @@ use DateTimeImmutable;
 class LandingController
 {
     /**
-     * Metadata tampilan visual untuk setiap kode jurusan di landing page.
+     * Metadata tampilan visual untuk setiap jalur UP SKILLING di landing page.
      */
     private function majorCatalogMeta(): array
     {
         return [
             'TI' => [
                 'category' => 'teknologi',
-                'category_label' => 'Teknologi & IT',
+                'category_label' => 'IT & Digital Technology',
                 'icon' => 'bi-code-slash',
                 'accent' => '#1d4ed8',
                 'gradient' => 'linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%)',
                 'image' => 'ti.jpg',
                 'overlay' => 'linear-gradient(180deg, rgba(15,23,42,0.18) 0%, rgba(15,23,42,0.42) 45%, rgba(12,31,92,0.94) 100%)',
-                'tagline' => 'Kuasai Algoritma, Struktur Data, Web Fullstack, Basis Data hingga Kecerdasan Buatan.',
-                'highlights' => ['Live Coding & Debugging', 'Proyek Aplikasi Nyata', 'Persiapan UTS/UAS Praktikum'],
+                'tagline' => 'Kuasai Kids Coding, Pemrograman Python & Web Fullstack, Basis Data hingga Kecerdasan Buatan.',
+                'highlights' => ['Live Coding & Debugging', 'Proyek Aplikasi Nyata', 'Tugas Mandiri → Sertifikat'],
                 'outcomes' => ['Fullstack Web Developer', 'Software Engineer', 'Data & AI Specialist', 'Cloud / DevOps Engineer'],
                 'benefits' => [
-                    ['icon' => 'bi-terminal-fill', 'color' => 'primary', 'title' => 'Live Coding & Debugging 1-on-1', 'desc' => 'Mentor bantu bedah error kode (PHP, Python, Java, SQL) langsung secara interaktif sampai program berjalan mulus.'],
-                    ['icon' => 'bi-laptop-fill', 'color' => 'success', 'title' => 'Portal Mahasiswa & Modul 16 Sesi', 'desc' => 'Akses materi PDF, source code, video pembahasan, dan forum diskusi tiap pertemuan di LMS Ruang Belajar.'],
-                    ['icon' => 'bi-diagram-2-fill', 'color' => 'info', 'title' => 'Pendampingan Proyek & Praktikum', 'desc' => 'Dibimbing menyusun ERD, UML, aplikasi MVC, hingga proyek besar untuk portofolio GitHub & nilai praktikum A.'],
-                    ['icon' => 'bi-journal-check', 'color' => 'warning', 'title' => 'Bedah Soal UTS, UAS & Kuis', 'desc' => 'Latihan soal algoritma, kompleksitas, dan studi kasus rekayasa perangkat lunak untuk target IPK 3.8+.'],
-                    ['icon' => 'bi-chat-dots-fill', 'color' => 'danger', 'title' => 'Koreksi Tugas + Feedback Mentor', 'desc' => 'Unggah tugas & formatif langsung di LMS, dapatkan penilaian transparan serta catatan perbaikan baris kode.'],
-                    ['icon' => 'bi-award-fill', 'color' => 'primary', 'title' => 'Kesiapan Skripsi & Karier Tech', 'desc' => 'Rekomendasi topik tugas akhir, arsitektur sistem, serta latihan presentasi teknis layaknya engineer profesional.'],
+                    ['icon' => 'bi-terminal-fill', 'color' => 'primary', 'title' => 'Live Coding & Debugging 1-on-1', 'desc' => 'Tutor bantu bedah error kode (Scratch, Python, PHP, Laravel, SQL) langsung secara interaktif sampai program berjalan mulus.'],
+                    ['icon' => 'bi-laptop-fill', 'color' => 'success', 'title' => 'Portal Peserta & Modul 8–12 Sesi', 'desc' => 'Akses video HD, modul PDF, source code, rekaman sesi, dan forum diskusi tiap pertemuan di LMS Ruang Belajar.'],
+                    ['icon' => 'bi-diagram-2-fill', 'color' => 'info', 'title' => 'Pendampingan Proyek Akhir', 'desc' => 'Dibimbing menyusun arsitektur, database, hingga aplikasi nyata untuk portofolio GitHub siap kerja.'],
+                    ['icon' => 'bi-journal-check', 'color' => 'warning', 'title' => 'Tugas Mandiri per Pertemuan', 'desc' => 'Latihan praktik terukur di setiap sesi — seluruh skor otomatis dirangkum ke dalam Sertifikat Digital.'],
+                    ['icon' => 'bi-chat-dots-fill', 'color' => 'danger', 'title' => 'Koreksi Tugas + Feedback Tutor', 'desc' => 'Unggah tugas praktik langsung di LMS, dapatkan penilaian transparan serta catatan perbaikan baris kode.'],
+                    ['icon' => 'bi-award-fill', 'color' => 'primary', 'title' => 'Sertifikat Digital & Karier Tech', 'desc' => 'Sertifikat penyelesaian bernomor unik + review portofolio teknis layaknya engineer profesional.'],
                 ],
             ],
             'SI' => [
                 'category' => 'teknologi',
-                'category_label' => 'Teknologi & IT',
+                'category_label' => 'IT & Digital Technology',
                 'icon' => 'bi-diagram-3-fill',
                 'accent' => '#0f766e',
                 'gradient' => 'linear-gradient(135deg, #064e3b 0%, #0f766e 100%)',
                 'image' => 'si.jpg',
                 'overlay' => 'linear-gradient(180deg, rgba(6,78,59,0.18) 0%, rgba(6,78,59,0.42) 45%, rgba(6,60,49,0.94) 100%)',
-                'tagline' => 'Pendampingan Analisis Sistem, UML, BPMN, UI/UX, ERP hingga Business Intelligence.',
-                'highlights' => ['Pemodelan UML & ERD', 'Analisis Proses Bisnis', 'Desain Sistem Enterprise'],
+                'tagline' => 'Pelatihan praktis Analisis Sistem, UML, BPMN, UI/UX, ERP hingga Business Intelligence.',
+                'highlights' => ['Pemodelan UML & ERD', 'Analisis Proses Bisnis', 'Dashboard Power BI'],
                 'outcomes' => ['System Analyst', 'IT Business Analyst', 'Product / UI-UX Designer', 'BI & Data Analyst'],
                 'benefits' => [
-                    ['icon' => 'bi-diagram-3-fill', 'color' => 'success', 'title' => 'Praktik UML, BPMN & ERD Draw.io', 'desc' => 'Bimbingan langkah demi langkah menyusun Use Case, Activity, Sequence Diagram & normalisasi database yang rapi.'],
-                    ['icon' => 'bi-window-desktop', 'color' => 'primary', 'title' => 'Prototyping UI/UX & Studi Kasus ERP', 'desc' => 'Belajar merancang antarmuka sistem informasi bisnis dan integrasi proses perusahaan berbasis kasus nyata.'],
-                    ['icon' => 'bi-bar-chart-line-fill', 'color' => 'info', 'title' => 'Dashboard BI & Data Warehouse', 'desc' => 'Pahami konsep ETL, star schema, OLAP, dan visualisasi data eksekutif untuk tugas proyek & presentasi.'],
-                    ['icon' => 'bi-laptop-fill', 'color' => 'warning', 'title' => 'Akses LMS & Template Dokumen SRS', 'desc' => 'Gratis unduh template SRS, laporan analisis sistem (Word/Excel/PDF), video & forum diskusi mentor 16 sesi.'],
-                    ['icon' => 'bi-patch-check-fill', 'color' => 'danger', 'title' => 'Evaluasi Tugas & Persiapan Ujian', 'desc' => 'Koreksi langsung laporan proyek TI, manajemen risiko, serta simulasi soal UTS & UAS bersama mentor.'],
-                    ['icon' => 'bi-briefcase-fill', 'color' => 'success', 'title' => 'Portofolio Siap Magang & Skripsi', 'desc' => 'Hasil tugas sistem informasi Anda dipoles menjadi portofolio kuat untuk melamar magang BUMN & startup.'],
+                    ['icon' => 'bi-diagram-3-fill', 'color' => 'success', 'title' => 'Praktik UML, BPMN & ERD Draw.io', 'desc' => 'Bimbingan langkah demi langkah menyusun Use Case, Activity, Flowchart & desain database yang rapi.'],
+                    ['icon' => 'bi-window-desktop', 'color' => 'primary', 'title' => 'Prototyping UI/UX & Studi Kasus Bisnis', 'desc' => 'Belajar merancang antarmuka aplikasi bisnis dan integrasi proses perusahaan berbasis kasus industri nyata.'],
+                    ['icon' => 'bi-bar-chart-line-fill', 'color' => 'info', 'title' => 'Dashboard BI & Analitik Data', 'desc' => 'Pahami konsep pengolahan data, KPI dashboard, dan visualisasi data eksekutif untuk proyek portofolio.'],
+                    ['icon' => 'bi-laptop-fill', 'color' => 'warning', 'title' => 'Akses LMS & Template Dokumen SRS', 'desc' => 'Gratis unduh template dokumen analisis sistem (Word/Excel/PDF), video & forum diskusi tutor.'],
+                    ['icon' => 'bi-patch-check-fill', 'color' => 'danger', 'title' => 'Evaluasi Tugas Mandiri & Proyek', 'desc' => 'Koreksi langsung dokumen proyek TI dan studi kasus bisnis bersama tutor praktisi.'],
+                    ['icon' => 'bi-briefcase-fill', 'color' => 'success', 'title' => 'Portofolio Siap Kerja & Sertifikat', 'desc' => 'Hasil Proyek Akhir dipoles menjadi portofolio kuat untuk melamar kerja di perusahaan maupun startup.'],
                 ],
             ],
             'MI' => [
                 'category' => 'teknologi',
-                'category_label' => 'Teknologi & IT',
+                'category_label' => 'IT & Digital Technology',
                 'icon' => 'bi-hdd-network-fill',
                 'accent' => '#4338ca',
                 'gradient' => 'linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%)',
                 'image' => 'mi.jpg',
                 'overlay' => 'linear-gradient(180deg, rgba(30,27,75,0.18) 0%, rgba(30,27,75,0.44) 45%, rgba(30,27,75,0.94) 100%)',
-                'tagline' => 'Fokus vokasi praktis: Web Aplikasi Bisnis PHP/MySQL, Jaringan Komputer & Administrasi Server.',
-                'highlights' => ['Praktikum PHP & MySQL', 'Lab Jaringan & Server', 'Siap Tugas Akhir Vokasi'],
+                'tagline' => 'Pelatihan terapan: Aplikasi Bisnis Web PHP/MySQL, Jaringan Komputer & Administrasi Server.',
+                'highlights' => ['Praktik PHP & MySQL', 'Lab Jaringan & Cloud', 'Proyek Aplikasi Bisnis'],
                 'outcomes' => ['Web Application Developer', 'IT Support & SysAdmin', 'Network Administrator', 'Database Operator'],
                 'benefits' => [
-                    ['icon' => 'bi-filetype-php', 'color' => 'primary', 'title' => 'Bikin Aplikasi Bisnis dari Nol', 'desc' => 'Praktek langsung membangun CRUD PHP & MySQL (sistem kasir, arsip, akademik) sampai siap demo ke dosen.'],
+                    ['icon' => 'bi-filetype-php', 'color' => 'primary', 'title' => 'Bangun Aplikasi Bisnis dari Nol', 'desc' => 'Praktik langsung membangun aplikasi web PHP & MySQL (kasir, inventori, arsip digital) sampai siap pakai.'],
                     ['icon' => 'bi-router-fill', 'color' => 'info', 'title' => 'Simulasi Jaringan & Server Linux', 'desc' => 'Bimbingan konfigurasi IP/subnetting, DNS, web server lokal (XAMPP/Linux), dan troubleshooting jaringan.'],
-                    ['icon' => 'bi-laptop-fill', 'color' => 'success', 'title' => 'Portal Mahasiswa & Bank Modul', 'desc' => 'Materi praktikum 16 pertemuan, template laporan, video tutorial, serta diskusi terstruktur di LMS.'],
-                    ['icon' => 'bi-clipboard2-check-fill', 'color' => 'warning', 'title' => 'Pendampingan KKI / Magang & TA', 'desc' => 'Siap bantu menyusun aplikasi proyek KKI, manual book penggunaan sistem, hingga persiapan sidang D3.'],
-                    ['icon' => 'bi-check2-circle', 'color' => 'danger', 'title' => 'Review Tugas & Persiapan Ujian', 'desc' => 'Pembahasan soal ujian praktikum & teori disertai koreksi langsung oleh mentor vokasi berpengalaman.'],
-                    ['icon' => 'bi-rocket-takeoff-fill', 'color' => 'primary', 'title' => 'Skill Siap Kerja Industri IT', 'desc' => 'Kurikulum difokuskan pada keterampilan praktis yang paling dicari perusahaan saat rekrutmen lulusan D3.'],
+                    ['icon' => 'bi-laptop-fill', 'color' => 'success', 'title' => 'Portal Peserta & Bank Modul', 'desc' => 'Materi praktik 8–12 pertemuan, template dokumentasi, rekaman video, serta diskusi terstruktur di LMS.'],
+                    ['icon' => 'bi-clipboard2-check-fill', 'color' => 'warning', 'title' => 'Pendampingan Proyek Akhir & Manual Book', 'desc' => 'Siap bantu menyusun aplikasi Proyek Akhir, panduan penggunaan sistem, hingga presentasi demo karya.'],
+                    ['icon' => 'bi-check2-circle', 'color' => 'danger', 'title' => 'Review Tugas Mandiri per Sesi', 'desc' => 'Pembahasan praktik & evaluasi hasil kerja disertai koreksi langsung oleh tutor praktisi IT.'],
+                    ['icon' => 'bi-rocket-takeoff-fill', 'color' => 'primary', 'title' => 'Skill Siap Kerja Industri IT', 'desc' => 'Kurikulum nonformal difokuskan pada keterampilan teknis praktis yang paling dicari perusahaan.'],
                 ],
             ],
             'AK' => [
                 'category' => 'bisnis',
-                'category_label' => 'Ekonomi & Bisnis',
+                'category_label' => 'Accounting & Finance',
                 'icon' => 'bi-calculator-fill',
                 'accent' => '#b45309',
                 'gradient' => 'linear-gradient(135deg, #451a03 0%, #b45309 100%)',
                 'image' => 'ak.jpg',
                 'overlay' => 'linear-gradient(180deg, rgba(69,26,3,0.16) 0%, rgba(69,26,3,0.44) 45%, rgba(69,26,3,0.94) 100%)',
-                'tagline' => 'Bedah tuntas Siklus Akuntansi, PSAK, Akuntansi Biaya, Perpajakan SPT & Audit Keuangan.',
-                'highlights' => ['Latihan Jurnal & Neraca', 'Simulasi PPh & PPN', 'Studi Kasus Laporan PSAK'],
+                'tagline' => 'Pelatihan praktis Siklus Akuntansi, Excel Keuangan, Perpajakan Coretax/SPT & Audit Bisnis.',
+                'highlights' => ['Praktik Jurnal & Neraca', 'Simulasi PPh & PPN', 'Template Excel Siap Pakai'],
                 'outcomes' => ['Staff Akuntansi / Accounting', 'Tax Specialist / Konsultan Pajak', 'Internal & External Auditor', 'Financial Analyst'],
                 'benefits' => [
-                    ['icon' => 'bi-file-earmark-spreadsheet-fill', 'color' => 'warning', 'title' => 'Praktikum Siklus & Excel Akuntansi', 'desc' => 'Kuasai jurnal umum, penyesuaian, neraca lajur, hingga laporan laba rugi & arus kas memakai template Excel rapi.'],
-                    ['icon' => 'bi-receipt-cutoff', 'color' => 'danger', 'title' => 'Simulasi Pajak PPh 21/23, PPN & SPT', 'desc' => 'Latihan hitung pajak terkini, rekonsiliasi fiskal, dan praktik pengisian e-Filing sesuai regulasi terbaru.'],
-                    ['icon' => 'bi-calculator-fill', 'color' => 'primary', 'title' => 'Bedah Akuntansi Biaya & Audit', 'desc' => 'Pahami job order costing, process costing, varians biaya, dan kertas kerja audit tanpa bingung rumus.'],
-                    ['icon' => 'bi-laptop-fill', 'color' => 'success', 'title' => 'Akses Penuh LMS & Kertas Kerja', 'desc' => 'Unduh kertas kerja Excel, handout PSAK (PDF), video pembahasan soal, dan forum tanya jawab 16 sesi.'],
-                    ['icon' => 'bi-award-fill', 'color' => 'info', 'title' => 'Tryout & Drill Soal UTS/UAS', 'desc' => 'Pembahasan tuntas soal hitungan panjang dengan metode cepat & teliti agar neraca selalu balance saat ujian.'],
-                    ['icon' => 'bi-briefcase-fill', 'color' => 'warning', 'title' => 'Siap Brevet Pajak & Karier KAP', 'desc' => 'Dibimbing praktisi bersertifikat CA/Akuntan sehingga siap tembus magang KAP maupun perusahaan multinasional.'],
+                    ['icon' => 'bi-file-earmark-spreadsheet-fill', 'color' => 'warning', 'title' => 'Praktik Siklus & Excel Akuntansi', 'desc' => 'Kuasai jurnal umum, penyesuaian, neraca lajur, hingga laporan laba rugi & arus kas memakai template Excel rapi.'],
+                    ['icon' => 'bi-receipt-cutoff', 'color' => 'danger', 'title' => 'Simulasi Pajak PPh 21/23, PPN & Coretax', 'desc' => 'Latihan hitung pajak terkini, rekonsiliasi fiskal, dan praktik pelaporan SPT sesuai regulasi terbaru.'],
+                    ['icon' => 'bi-calculator-fill', 'color' => 'primary', 'title' => 'Akuntansi Biaya & Audit Praktis', 'desc' => 'Pahami perhitungan HPP, budgeting, analisis biaya, dan kertas kerja audit berbasis kasus bisnis nyata.'],
+                    ['icon' => 'bi-laptop-fill', 'color' => 'success', 'title' => 'Akses Penuh LMS & Kertas Kerja', 'desc' => 'Unduh kertas kerja Excel, modul PDF, rekaman sesi pembahasan, dan forum tanya jawab bersama tutor.'],
+                    ['icon' => 'bi-award-fill', 'color' => 'info', 'title' => 'Tugas Mandiri & Proyek Laporan Keuangan', 'desc' => 'Menyusun laporan keuangan lengkap perusahaan jasa/dagang sebagai Proyek Akhir penentu Sertifikat Digital.'],
+                    ['icon' => 'bi-briefcase-fill', 'color' => 'warning', 'title' => 'Siap Karier Keuangan & UMKM', 'desc' => 'Dibimbing praktisi akuntan & konsultan pajak bersertifikat sehingga siap kerja di perusahaan maupun UMKM.'],
                 ],
             ],
             'MN' => [
                 'category' => 'bisnis',
-                'category_label' => 'Ekonomi & Bisnis',
+                'category_label' => 'Business & Management',
                 'icon' => 'bi-graph-up-arrow',
                 'accent' => '#047857',
                 'gradient' => 'linear-gradient(135deg, #064e3b 0%, #059669 100%)',
                 'image' => 'mn.jpg',
                 'overlay' => 'linear-gradient(180deg, rgba(6,78,59,0.16) 0%, rgba(6,78,59,0.42) 45%, rgba(4,62,47,0.94) 100%)',
-                'tagline' => 'Pahami Manajemen Keuangan, Strategi Pemasaran Digital, SDM & Analisis Kasus Bisnis.',
-                'highlights' => ['Analisis Rasio & NPV/IRR', 'Strategi Digital Branding', 'Presentasi Case Study'],
+                'tagline' => 'Kuasai Strategi Bisnis, Pemasaran Digital, Manajemen Keuangan, HR & Kepemimpinan Tim.',
+                'highlights' => ['Analisis Finansial & KPI', 'Strategi Digital Marketing', 'Proyek Business Plan'],
                 'outcomes' => ['Business Development', 'Digital Marketing Strategist', 'Corporate Finance Analyst', 'HR & Operations Manager'],
                 'benefits' => [
-                    ['icon' => 'bi-cash-coin', 'color' => 'success', 'title' => 'Kuasai Hitungan Keuangan (NPV/IRR)', 'desc' => 'Bimbingan langkah demi langkah time value of money, rasio keuangan, WACC, dan valuasi investasi bisnis.'],
-                    ['icon' => 'bi-megaphone-fill', 'color' => 'primary', 'title' => 'Strategi Marketing & Digital Branding', 'desc' => 'Bedah framework STP, 7P, funnel kampanye digital, hingga riset konsumen berbasis studi kasus brand nyata.'],
-                    ['icon' => 'bi-easel2-fill', 'color' => 'warning', 'title' => 'Coaching Presentasi & Case Study', 'desc' => 'Latihan menyusun slide analisis SWOT, Porter Five Forces & Balanced Scorecard yang memukau dosen penguji.'],
-                    ['icon' => 'bi-laptop-fill', 'color' => 'info', 'title' => 'LMS 16 Sesi & Template Bisnis', 'desc' => 'Akses modul materi, template business plan, kalkulator rasio Excel, video, dan diskusi kelas privat.'],
-                    ['icon' => 'bi-clipboard-data-fill', 'color' => 'danger', 'title' => 'Review Makalah, Tugas & UTS/UAS', 'desc' => 'Koreksi makalah analisis manajemen + latihan soal esai & hitungan agar nilai tugas dan ujian maksimal.'],
-                    ['icon' => 'bi-trophy-fill', 'color' => 'success', 'title' => 'Siap Kompetisi Bisnis & Skripsi', 'desc' => 'Pendampingan olah kuesioner riset pemasaran/SDM serta persiapan lomba business case nasional.'],
+                    ['icon' => 'bi-cash-coin', 'color' => 'success', 'title' => 'Analisis Keuangan & Valuasi Bisnis', 'desc' => 'Bimbingan langkah demi langkah rasio keuangan, arus kas, proyeksi profitabilitas, dan budgeting perusahaan.'],
+                    ['icon' => 'bi-megaphone-fill', 'color' => 'primary', 'title' => 'Strategi Marketing & Digital Branding', 'desc' => 'Bedah framework STP, funnel kampanye Meta/Google Ads, hingga strategi konten berbasis studi kasus nyata.'],
+                    ['icon' => 'bi-easel2-fill', 'color' => 'warning', 'title' => 'Coaching Presentasi & Pitch Deck', 'desc' => 'Latihan menyusun slide analisis SWOT, Business Model Canvas & pitch deck profesional untuk klien atau pimpinan.'],
+                    ['icon' => 'bi-laptop-fill', 'color' => 'info', 'title' => 'LMS 8–12 Sesi & Template Bisnis', 'desc' => 'Akses modul materi, template business plan, kalkulator rasio Excel, rekaman video, dan diskusi tutor.'],
+                    ['icon' => 'bi-clipboard-data-fill', 'color' => 'danger', 'title' => 'Evaluasi Tugas Mandiri & Case Study', 'desc' => 'Review langsung rencana bisnis dan analisis studi kasus dengan umpan balik praktisi industri.'],
+                    ['icon' => 'bi-trophy-fill', 'color' => 'success', 'title' => 'Sertifikat Digital & Portofolio Bisnis', 'desc' => 'Bangun portofolio strategi bisnis dan kampanye nyata yang tervalidasi pada Sertifikat Kompetensi Digital.'],
                 ],
             ],
             'HK' => [
                 'category' => 'sosial',
-                'category_label' => 'Hukum, Psikologi & Kreatif',
+                'category_label' => 'Business & Compliance',
                 'icon' => 'bi-bank2',
                 'accent' => '#881337',
                 'gradient' => 'linear-gradient(135deg, #4c0519 0%, #9f1239 100%)',
                 'image' => 'hk.jpg',
                 'overlay' => 'linear-gradient(180deg, rgba(76,5,25,0.16) 0%, rgba(76,5,25,0.44) 45%, rgba(76,5,25,0.94) 100%)',
-                'tagline' => 'Kupas tuntas Hukum Perdata, Pidana, Hukum Bisnis, Legal Drafting & Analisis Putusan.',
-                'highlights' => ['Bedah Pasal & Yurisprudensi', 'Praktik Legal Drafting', 'Argumentasi Hukum Terstruktur'],
-                'outcomes' => ['Corporate Legal Officer', 'Advokat / Konsultan Hukum', 'Contract & Legal Drafter', 'Compliance Specialist'],
+                'tagline' => 'Pelatihan terapan Legalitas Usaha, Kontrak Bisnis, Kepatuhan Kerja & Legal Drafting Praktis.',
+                'highlights' => ['Review Kontrak Bisnis', 'Praktik Legal Drafting', 'Kepatuhan Regulasi Usaha'],
+                'outcomes' => ['Corporate Legal Officer', 'Compliance & Contract Specialist', 'Legal Admin UMKM', 'HR Industrial Relations'],
                 'benefits' => [
-                    ['icon' => 'bi-journal-bookmark-fill', 'color' => 'danger', 'title' => 'Bedah Pasal & Analisis Putusan', 'desc' => 'Belajar memetakan isu hukum (IRAC), menganalisis KUHPerdata/KUHP, dan mengkaji yurisprudensi secara tajam.'],
-                    ['icon' => 'bi-file-earmark-text-fill', 'color' => 'primary', 'title' => 'Praktik Legal Drafting & Kontrak', 'desc' => 'Bimbingan menyusun draf perjanjian komersial, somasi, gugatan, serta legal opinion sesuai standar firma hukum.'],
-                    ['icon' => 'bi-mic-fill', 'color' => 'warning', 'title' => 'Latihan Argumentasi & Sidang Semu', 'desc' => 'Asah logika hukum dan kemampuan berargumen lisan maupun tertulis untuk kelas diskusi, moot court, & ujian.'],
-                    ['icon' => 'bi-laptop-fill', 'color' => 'info', 'title' => 'LMS 16 Pertemuan & Bank Contoh Draf', 'desc' => 'Unduh ringkasan UU, contoh kontrak bisnis (Word/PDF), video bedah kasus, serta forum diskusi bersama mentor.'],
-                    ['icon' => 'bi-check-circle-fill', 'color' => 'success', 'title' => 'Koreksi Legal Memo & Esai Ujian', 'desc' => 'Setiap jawaban kasus dan makalah hukum dikoreksi struktur sitasi dan ketepatan dasar hukumnya.'],
-                    ['icon' => 'bi-shield-check', 'color' => 'danger', 'title' => 'Pendampingan Riset & Skripsi Hukum', 'desc' => 'Bimbingan metode penelitian hukum normatif/empiris hingga siap menghadapi sidang skripsi & PKPA.'],
+                    ['icon' => 'bi-journal-bookmark-fill', 'color' => 'danger', 'title' => 'Analisis Regulasi & Legalitas Usaha', 'desc' => 'Belajar memetakan izin usaha (NIB/OSS), perjanjian kerja, dan kepatuhan bisnis secara praktis.'],
+                    ['icon' => 'bi-file-earmark-text-fill', 'color' => 'primary', 'title' => 'Praktik Legal Drafting & Kontrak', 'desc' => 'Bimbingan menyusun draf perjanjian kerja sama, MoU, NDA, serta kontrak komersial siap pakai.'],
+                    ['icon' => 'bi-mic-fill', 'color' => 'warning', 'title' => 'Simulasi Negosiasi & Mitigasi Risiko', 'desc' => 'Asah ketajaman membaca klausul perjanjian dan teknik negosiasi kontrak bisnis secara profesional.'],
+                    ['icon' => 'bi-laptop-fill', 'color' => 'info', 'title' => 'LMS & Bank Template Dokumen Legal', 'desc' => 'Unduh contoh kontrak bisnis (Word/PDF), video bedah kasus, serta forum diskusi bersama praktisi.'],
+                    ['icon' => 'bi-check-circle-fill', 'color' => 'success', 'title' => 'Koreksi Draf Kontrak & Tugas Mandiri', 'desc' => 'Setiap draf perjanjian dikoreksi langsung oleh tutor legal untuk masuk ke skor Sertifikat Digital.'],
+                    ['icon' => 'bi-shield-check', 'color' => 'danger', 'title' => 'Siap Kerja Legal Corporate & UMKM', 'desc' => 'Bekal skill praktis kepatuhan bisnis untuk staf perusahaan, HR, maupun pemilik usaha.'],
                 ],
             ],
             'PS' => [
                 'category' => 'sosial',
-                'category_label' => 'Hukum, Psikologi & Kreatif',
+                'category_label' => 'People & HR Development',
                 'icon' => 'bi-heart-pulse-fill',
                 'accent' => '#6d28d9',
                 'gradient' => 'linear-gradient(135deg, #2e1065 0%, #7c3aed 100%)',
                 'image' => 'ps.jpg',
                 'overlay' => 'linear-gradient(180deg, rgba(46,16,101,0.16) 0%, rgba(46,16,101,0.44) 45%, rgba(46,16,101,0.94) 100%)',
-                'tagline' => 'Bimbingan Statistika Psikologi (SPSS/JASP), Psikodiagnostika, Klinis & Riset Eksperimen.',
-                'highlights' => ['Olah Data SPSS & JASP', 'Penyusunan Skala & Alat Ukur', 'Studi Kasus Asesmen Klinis'],
-                'outcomes' => ['HR Assessment & Recruiter', 'Asisten Peneliti Psikologi', 'Konselor & Edukator', 'People Development Specialist'],
+                'tagline' => 'Pelatihan praktis People Analytics, Rekrutmen & Asesmen HR, Coaching serta Komunikasi Efektif.',
+                'highlights' => ['HR Assessment & Interview', 'People Analytics & Survei', 'Coaching & Komunikasi Kerja'],
+                'outcomes' => ['HR Assessment & Recruiter', 'People Analytics Specialist', 'Trainer & Coach', 'People Development Specialist'],
                 'benefits' => [
-                    ['icon' => 'bi-bar-chart-steps', 'color' => 'primary', 'title' => 'Praktek Olah Data SPSS & JASP', 'desc' => 'Kuasai uji normalitas, korelasi, regresi, ANOVA, hingga interpretasi tabel output statistik tanpa pusing.'],
-                    ['icon' => 'bi-clipboard2-pulse-fill', 'color' => 'danger', 'title' => 'Konstruksi Skala & Alat Ukur', 'desc' => 'Dibimbing merancang blueprint skala psikologi, uji validitas & reliabilitas Cronbach Alpha untuk tugas riset.'],
-                    ['icon' => 'bi-people-fill', 'color' => 'info', 'title' => 'Simulasi Wawancara & Observasi', 'desc' => 'Latihan teknik anamnesis, observasi perilaku, dan penyusunan laporan praktikum psikodiagnostika yang etis.'],
-                    ['icon' => 'bi-laptop-fill', 'color' => 'success', 'title' => 'Portal LMS, Dataset & Panduan APA 7', 'desc' => 'Akses modul 16 pertemuan, template sitasi APA Style edisi 7, dataset latihan SPSS, serta diskusi mentor.'],
-                    ['icon' => 'bi-patch-check-fill', 'color' => 'warning', 'title' => 'Review Laporan Praktikum & Ujian', 'desc' => 'Feedback terperinci pada laporan praktikum & latihan soal studi kasus psikologi perkembangan hingga klinis.'],
-                    ['icon' => 'bi-mortarboard-fill', 'color' => 'primary', 'title' => 'Siap Skripsi Kuantitatif & Kualitatif', 'desc' => 'Pendampingan penentuan variabel, kajian pustaka jurnal bereputasi, dan analisis data hingga lulus sidang.'],
+                    ['icon' => 'bi-bar-chart-steps', 'color' => 'primary', 'title' => 'Praktik Olah Data Survei & HR Analytics', 'desc' => 'Kuasai analisis survei kepuasan karyawan, dashboard KPI HR, dan pelaporan berbasis data.'],
+                    ['icon' => 'bi-clipboard2-pulse-fill', 'color' => 'danger', 'title' => 'Teknik Asesmen & Seleksi Kandidat', 'desc' => 'Dibimbing merancang rubrik wawancara berbasis kompetensi (BEI) dan penilaian kinerja tim.'],
+                    ['icon' => 'bi-people-fill', 'color' => 'info', 'title' => 'Simulasi Wawancara & Coaching', 'desc' => 'Latihan teknik interview profesional, feedback konstruktif, dan pengembangan potensi SDM.'],
+                    ['icon' => 'bi-laptop-fill', 'color' => 'success', 'title' => 'Portal LMS, Dataset & Template HR', 'desc' => 'Akses modul terstruktur, template rubrik asesmen, dataset latihan, serta diskusi tutor praktisi.'],
+                    ['icon' => 'bi-patch-check-fill', 'color' => 'warning', 'title' => 'Review Tugas Praktik & Studi Kasus', 'desc' => 'Feedback terperinci pada setiap tugas asesmen dan studi kasus manajemen SDM.'],
+                    ['icon' => 'bi-award-fill', 'color' => 'primary', 'title' => 'Portofolio HR & Sertifikat Digital', 'desc' => 'Proyek Akhir berupa rancangan program rekrutmen/pelatihan lengkap dengan Sertifikat Kompetensi.'],
                 ],
             ],
             'DKV' => [
                 'category' => 'sosial',
-                'category_label' => 'Hukum, Psikologi & Kreatif',
+                'category_label' => 'Creative & UI/UX Design',
                 'icon' => 'bi-palette-fill',
                 'accent' => '#be185d',
                 'gradient' => 'linear-gradient(135deg, #500724 0%, #db2777 100%)',
                 'image' => 'dkv.jpg',
                 'overlay' => 'linear-gradient(180deg, rgba(80,7,36,0.16) 0%, rgba(80,7,36,0.44) 45%, rgba(80,7,36,0.94) 100%)',
-                'tagline' => 'Asah skill Tipografi, Branding, Desain UI/UX Figma, Prototyping & Motion Graphic.',
+                'tagline' => 'Asah skill Desain Grafis, Branding, UI/UX Figma, Prototyping & Konten Visual Kreatif.',
                 'highlights' => ['Review Portofolio 1-on-1', 'Design System & Figma', 'Brand Identity & Motion'],
-                'outcomes' => ['UI/UX Product Designer', 'Brand & Graphic Designer', 'Motion Designer', 'Creative Art Director'],
+                'outcomes' => ['UI/UX Product Designer', 'Brand & Graphic Designer', 'Motion Designer', 'Creative Content Creator'],
                 'benefits' => [
-                    ['icon' => 'bi-brush-fill', 'color' => 'danger', 'title' => 'Kritik Karya & Review Portofolio 1-on-1', 'desc' => 'Mentor desainer senior membedah layout, tipografi, warna & storytelling karyamu agar naik level seketika.'],
-                    ['icon' => 'bi-phone-fill', 'color' => 'primary', 'title' => 'Mastering Figma, UI/UX & Prototype', 'desc' => 'Belajar auto-layout, design system, komponen interaktif, dan usability testing untuk tugas studio & magang.'],
-                    ['icon' => 'bi-layers-fill', 'color' => 'warning', 'title' => 'Brand Guideline & Visual Identity', 'desc' => 'Panduan lengkap merancang logo system, kemasan, poster editorial, hingga presentasi konsep kreatif ke dosen.'],
-                    ['icon' => 'bi-laptop-fill', 'color' => 'info', 'title' => 'LMS 16 Sesi + Resource Kit Desain', 'desc' => 'Akses modul visual, grid template, video tutorial, forum critique session & upload tugas desain di LMS.'],
-                    ['icon' => 'bi-stars', 'color' => 'success', 'title' => 'Pendampingan Tugas Besar & Pameran', 'desc' => 'Siap kawal revisi tugas studio mingguan, konsep karya UTS/UAS, hingga persiapan pameran & sidang TA DKV.'],
-                    ['icon' => 'bi-globe2', 'color' => 'danger', 'title' => 'Portofolio Siap Behance & Industri', 'desc' => 'Setiap tugas kuliah diarahkan menjadi studi kasus portofolio Behance/Dribbble yang siap dilirik agensi.'],
+                    ['icon' => 'bi-brush-fill', 'color' => 'danger', 'title' => 'Kritik Karya & Review Portofolio 1-on-1', 'desc' => 'Tutor desainer senior membedah layout, tipografi, warna & storytelling karyamu agar naik level seketika.'],
+                    ['icon' => 'bi-phone-fill', 'color' => 'primary', 'title' => 'Mastering Figma, UI/UX & Prototype', 'desc' => 'Belajar auto-layout, design system, komponen interaktif, dan usability testing siap kerja.'],
+                    ['icon' => 'bi-layers-fill', 'color' => 'warning', 'title' => 'Brand Guideline & Visual Identity', 'desc' => 'Panduan lengkap merancang logo system, kemasan, konten media sosial, hingga presentasi ke klien.'],
+                    ['icon' => 'bi-laptop-fill', 'color' => 'info', 'title' => 'LMS 8–12 Sesi + Resource Kit Desain', 'desc' => 'Akses modul visual, grid template, rekaman tutorial, forum critique session & upload tugas desain di LMS.'],
+                    ['icon' => 'bi-stars', 'color' => 'success', 'title' => 'Pendampingan Proyek Akhir & Showcase', 'desc' => 'Kawal pengerjaan Proyek Akhir desain dari wireframe hingga hasil final berkualitas agensi.'],
+                    ['icon' => 'bi-globe2', 'color' => 'danger', 'title' => 'Portofolio Siap Behance & Freelance', 'desc' => 'Setiap tugas praktik diarahkan menjadi studi kasus portofolio Behance/Dribbble yang siap dilirik klien.'],
                 ],
             ],
         ];
@@ -222,12 +222,12 @@ class LandingController
             $code = strtoupper((string) $m['code']);
             $m['meta'] = $metaMap[$code] ?? [
                 'category' => 'teknologi',
-                'category_label' => 'Program Kuliah',
-                'icon' => 'bi-mortarboard-fill',
+                'category_label' => 'Program UP SKILLING Nonformal',
+                'icon' => 'bi-rocket-takeoff-fill',
                 'accent' => '#1d4ed8',
                 'gradient' => 'linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%)',
-                'tagline' => 'Bimbingan les privat kuliah terstruktur dengan mentor spesialis jurusan & LMS terintegrasi.',
-                'highlights' => ['Sesi Privat Fleksibel', 'Modul 16 Pertemuan', 'Pendampingan UTS & UAS'],
+                'tagline' => 'Kursus nonformal UP SKILLING berbasis praktik dengan tutor ahli, Proyek Akhir & Sertifikat Digital.',
+                'highlights' => ['Self-Paced & Live Webinar', 'Modul 8–12 Pertemuan', 'Tugas Mandiri → Sertifikat'],
             ];
             $m['courses'] = $coursesByProdi[(int) $m['id']] ?? [];
         }
@@ -523,7 +523,7 @@ class LandingController
         $gmail = strtolower(trim((string) ($_POST['gmail'] ?? '')));
         $phone = trim((string) ($_POST['phone'] ?? ''));
         $institution = trim((string) ($_POST['institution'] ?? ''));
-        $role = trim((string) ($_POST['participant_role'] ?? 'Pelajar / Mahasiswa'));
+        $role = trim((string) ($_POST['participant_role'] ?? 'Peserta Umum / Pelajar'));
         $returnTo = trim((string) ($_POST['return_to'] ?? ''));
 
         $pdo = Database::getConnection();
@@ -697,7 +697,7 @@ class LandingController
     }
 
     /**
-     * Halaman detail khusus per Jurusan (gaya showcase les privat dengan mentor, testimoni, langkah belajar & FAQ).
+     * Halaman detail khusus per Jalur UP SKILLING (showcase kursus nonformal dengan tutor, testimoni, langkah belajar & FAQ).
      */
     public function showMajor(string $code): string
     {
@@ -713,7 +713,7 @@ class LandingController
             }
         }
         if (!$major) {
-            redirect('/#jurusan');
+            redirect('/#upskilling');
         }
 
         $pdo = Database::getConnection();
@@ -743,7 +743,7 @@ class LandingController
         $majorArticles = $artStmt->fetchAll();
 
         return View::render('landing/major_detail', [
-            'title' => 'Les Privat ' . $major['degree_level'] . ' ' . $major['name'] . ' — Ruang Belajar',
+            'title' => 'Kursus UP SKILLING ' . $major['name'] . ' — Ruang Belajar',
             'major' => $major,
             'allMajors' => $majors,
             'packages' => $packages,
@@ -765,47 +765,47 @@ class LandingController
             $initials = strtoupper(substr($parts[0], 0, 1) . substr($parts[1] ?? $parts[0], 0, 1));
             $mentors[] = [
                 'name' => $name,
-                'role' => 'Mentor Senior ' . $majorName,
+                'role' => 'Lead Tutor ' . $majorName,
                 'initials' => $initials,
                 'avatar_bg' => $palette[$idx % 3],
-                'experience' => (7 + ($idx * 2)) . ' tahun pengalaman mengajar & membimbing mahasiswa',
-                'specialty' => (string) ($dm['specialization'] ?: 'Mata Kuliah Inti & Praktikum ' . $majorName),
-                'credential' => ($dm['academic_rank'] ?: 'Dosen & Praktisi') . ' • Pembimbing Tugas Akhir & Proyek',
+                'experience' => (7 + ($idx * 2)) . ' tahun pengalaman melatih & membimbing peserta kursus',
+                'specialty' => (string) ($dm['specialization'] ?: 'Praktik Inti & Proyek ' . $majorName),
+                'credential' => ($dm['academic_rank'] ?: 'Praktisi & Tutor') . ' • Pembimbing Proyek Akhir & Sertifikasi',
             ];
         }
 
         $fallbackPool = [
             'TI' => [
-                ['name' => 'Dimas Prakoso, S.Kom., M.T.', 'exp' => '8 tahun mengajar & Senior Software Engineer', 'spec' => 'Algoritma, Struktur Data, Web MVC & Cloud DevOps', 'cred' => 'Alumnus S2 Informatika ITB • Mentor Proyek Capstone'],
-                ['name' => 'Aulia Rahma, S.Kom., M.Cs.', 'exp' => '6 tahun membimbing mahasiswa IT & Data', 'spec' => 'Machine Learning, Python, Basis Data & AI', 'cred' => 'Alumnus S2 Ilmu Komputer UGM • Reviewer Skripsi'],
+                ['name' => 'Dimas Prakoso, S.Kom., M.T.', 'exp' => '8 tahun melatih & Senior Software Engineer', 'spec' => 'Algoritma, Web Fullstack, Laravel & Cloud DevOps', 'cred' => 'Praktisi Software Engineering • Lead Tutor Proyek Akhir'],
+                ['name' => 'Aulia Rahma, S.Kom., M.Cs.', 'exp' => '6 tahun membimbing peserta IT, Kids Coding & Data', 'spec' => 'Python, Scratch, Data Science & AI Praktis', 'cred' => 'Data & AI Practitioner • Reviewer Portofolio Tech'],
             ],
             'SI' => [
                 ['name' => 'Kevin Gunawan, S.SI., M.M.S.I.', 'exp' => '9 tahun praktisi System Analyst & ERP', 'spec' => 'UML, BPMN, Analisis Proses Bisnis & UI/UX', 'cred' => 'Lead Business Analyst • Pembimbing Proyek Enterprise'],
-                ['name' => 'Putri Andini, S.Kom., M.T.I.', 'exp' => '7 tahun mengajar Sistem Informasi & BI', 'spec' => 'Data Warehouse, ETL, Dashboard BI & Audit TI', 'cred' => 'Alumnus S2 MTI UI • Mentor Sertifikasi Analis'],
+                ['name' => 'Putri Andini, S.Kom., M.T.I.', 'exp' => '7 tahun mengajar Sistem Informasi & BI', 'spec' => 'Data Warehouse, ETL, Power BI & Audit TI', 'cred' => 'BI Consultant • Tutor Sertifikasi Analis Data'],
             ],
             'MI' => [
-                ['name' => 'Rizky Ramadhan, S.ST., M.Kom.', 'exp' => '7 tahun mentor Vokasi IT & Fullstack', 'spec' => 'PHP/MySQL Aplikasi Bisnis, API & Keamanan Web', 'cred' => 'Praktisi Developer & Pembimbing KKI / Tugas Akhir D3'],
-                ['name' => 'Taufik Hidayat, S.Kom., M.T.', 'exp' => '8 tahun praktisi Jaringan & Linux Server', 'spec' => 'Administrasi Server, Cisco/MikroTik & Cloud', 'cred' => 'Certified Network Engineer • Mentor Lab Praktikum'],
+                ['name' => 'Rizky Ramadhan, S.ST., M.Kom.', 'exp' => '7 tahun mentor IT Terapan & Fullstack', 'spec' => 'PHP/MySQL Aplikasi Bisnis, API & Keamanan Web', 'cred' => 'Praktisi Developer • Pembimbing Proyek Aplikasi Bisnis'],
+                ['name' => 'Taufik Hidayat, S.Kom., M.T.', 'exp' => '8 tahun praktisi Jaringan & Linux Server', 'spec' => 'Administrasi Server, Cisco/MikroTik & Cloud', 'cred' => 'Certified Network Engineer • Tutor Lab Praktik'],
             ],
             'AK' => [
-                ['name' => 'Hendra Kusuma, S.E., M.Ak., BKP.', 'exp' => '10 tahun praktisi Pajak & Akuntansi', 'spec' => 'Perpajakan PPh/PPN, SPT & Rekonsiliasi Fiskal', 'cred' => 'Konsultan Pajak Bersertifikat • Alumnus FEB UI'],
-                ['name' => 'Siti Nurhaliza, S.Ak., M.Ak., CPA.', 'exp' => '7 tahun auditor KAP & dosen privat', 'spec' => 'Pengantar Akuntansi, PSAK, Audit & Akuntansi Biaya', 'cred' => 'Senior Auditor • Mentor Persiapan Ujian & Skripsi'],
+                ['name' => 'Hendra Kusuma, S.E., M.Ak., BKP.', 'exp' => '10 tahun praktisi Pajak & Akuntansi', 'spec' => 'Perpajakan PPh/PPN, Coretax SPT & Rekonsiliasi Fiskal', 'cred' => 'Konsultan Pajak Bersertifikat (BKP) • Praktisi Keuangan'],
+                ['name' => 'Siti Nurhaliza, S.Ak., M.Ak., CPA.', 'exp' => '7 tahun auditor KAP & tutor akuntansi', 'spec' => 'Akuntansi Excel, Laporan Keuangan, Audit & Budgeting', 'cred' => 'Senior Auditor • Mentor Persiapan Sertifikasi Keuangan'],
             ],
             'MN' => [
-                ['name' => 'Farhan Alfarizi, S.E., M.M.', 'exp' => '9 tahun praktisi Corporate Finance', 'spec' => 'Manajemen Keuangan, Valuasi NPV/IRR & Investasi', 'cred' => 'Alumnus MM UGM • Pembimbing Case Study Bisnis'],
-                ['name' => 'Dewi Anggraini, S.M., M.B.A.', 'exp' => '6 tahun Digital Marketing Strategist', 'spec' => 'Pemasaran Digital, Riset Pasar & Manajemen Strategis', 'cred' => 'Alumnus SBM ITB • Coach Kompetisi Bisnis'],
+                ['name' => 'Farhan Alfarizi, S.E., M.M.', 'exp' => '9 tahun praktisi Corporate Finance', 'spec' => 'Manajemen Keuangan Bisnis, Valuasi & Investasi', 'cred' => 'Finance Practitioner • Pembimbing Case Study Bisnis'],
+                ['name' => 'Dewi Anggraini, S.M., M.B.A.', 'exp' => '6 tahun Digital Marketing Strategist', 'spec' => 'Digital Marketing, Meta/Google Ads & Strategi Brand', 'cred' => 'Growth Marketing Lead • Coach Bisnis & UMKM'],
             ],
             'HK' => [
-                ['name' => 'Radian Syahputra, S.H., M.H.', 'exp' => '9 tahun Corporate Legal & Advokat', 'spec' => 'Hukum Bisnis, Kontrak Komersial & Legal Drafting', 'cred' => 'Advokat PERADI • Alumnus FH Universitas Indonesia'],
-                ['name' => 'Melati Puspita, S.H., LL.M.', 'exp' => '7 tahun pengajar Hukum Perdata & Pidana', 'spec' => 'Analisis Putusan, Hukum Acara & Penelitian Hukum', 'cred' => 'Pembimbing Moot Court & Skripsi Ilmu Hukum'],
+                ['name' => 'Radian Syahputra, S.H., M.H.', 'exp' => '9 tahun Corporate Legal & Konsultan', 'spec' => 'Legalitas Usaha, Kontrak Komersial & Legal Drafting', 'cred' => 'Corporate Legal Practitioner • Pembimbing Kontrak Bisnis'],
+                ['name' => 'Melati Puspita, S.H., LL.M.', 'exp' => '7 tahun praktisi Kepatuhan & Regulasi', 'spec' => 'Perjanjian Kerja, Kepatuhan Bisnis & Mitigasi Risiko', 'cred' => 'Compliance Specialist • Tutor Legal Drafting Praktis'],
             ],
             'PS' => [
-                ['name' => 'Naufal Hakim, S.Psi., M.Si.', 'exp' => '8 tahun spesialis Statistika & Riset', 'spec' => 'Statistika Psikologi, SPSS, JASP & Konstruksi Skala', 'cred' => 'Peneliti Psikometri • Pembimbing Skripsi Kuantitatif'],
-                ['name' => 'Indah Permata, S.Psi., M.Psi.', 'exp' => '7 tahun Psikolog Industri & Klinis', 'spec' => 'Psikodiagnostika, Asesmen Wawancara & Observasi', 'cred' => 'Praktisi HR Assessment • Alumnus Psikologi Unpad'],
+                ['name' => 'Naufal Hakim, S.Psi., M.Si.', 'exp' => '8 tahun spesialis People Analytics & Riset', 'spec' => 'Survei Karyawan, Analitik SDM & Konstruksi Alat Ukur', 'cred' => 'People Analytics Lead • Mentor Proyek Riset SDM'],
+                ['name' => 'Indah Permata, S.Psi., M.Psi.', 'exp' => '7 tahun Praktisi HR & Psikolog Industri', 'spec' => 'Rekrutmen, Asesmen Wawancara & Coaching Tim', 'cred' => 'Praktisi HR Assessment • Talent Development Coach'],
             ],
             'DKV' => [
                 ['name' => 'Alvin Darmawan, S.Ds., M.Ds.', 'exp' => '8 tahun Lead UI/UX Product Designer', 'spec' => 'UI/UX Design, Design System & Prototyping Figma', 'cred' => 'Mentor Portofolio Behance & Dribbble • Praktisi Startup'],
-                ['name' => 'Kirana Larasati, S.Sn., M.Ds.', 'exp' => '7 tahun Art Director & Brand Designer', 'spec' => 'Tipografi, Branding Guideline, Editorial & Motion', 'cred' => 'Alumnus FSRD ITB • Pembimbing Tugas Besar Studio'],
+                ['name' => 'Kirana Larasati, S.Sn., M.Ds.', 'exp' => '7 tahun Art Director & Brand Designer', 'spec' => 'Tipografi, Branding Guideline, Konten Sosial & Motion', 'cred' => 'Creative Director • Pembimbing Proyek Akhir Desain'],
             ],
         ];
 
@@ -819,7 +819,7 @@ class LandingController
             $initials = strtoupper(substr($parts[0], 0, 1) . substr($parts[1] ?? $parts[0], 0, 1));
             $mentors[] = [
                 'name' => $ex['name'],
-                'role' => 'Mentor Privat ' . $majorName,
+                'role' => 'Tutor Praktisi ' . $majorName,
                 'initials' => $initials,
                 'avatar_bg' => $palette[$idx % 3],
                 'experience' => $ex['exp'],
@@ -834,25 +834,25 @@ class LandingController
 
     private function buildShowcaseTestimonials(string $code, string $majorName, array $mentors): array
     {
-        $m1 = $mentors[0]['name'] ?? 'Mentor Ruang Belajar';
+        $m1 = $mentors[0]['name'] ?? 'Tutor Ruang Belajar';
         $m2 = $mentors[1]['name'] ?? $m1;
         $m3 = $mentors[2]['name'] ?? $m1;
 
         $specific = match ($code) {
             'TI', 'SI', 'MI' => [
-                ['name' => 'Alvino Savier Nugraha', 'campus' => 'Semester 5 • Politeknik LP3I Jakarta', 'quote' => 'Awalnya selalu stuck saat praktikum Pemrograman Web dan Basis Data. Setelah ikut les privat di Ruang Belajar, mentor bantu live debugging sampai paham konsep MVC & ERD. Nilai UAS langsung tembus A!', 'mentor' => $m1, 'rating' => '4.9/5'],
-                ['name' => 'Ellsyara Gyara Zevyora', 'campus' => 'Semester 3 • Universitas Bina Nusantara', 'quote' => 'Mentornya menjelaskan algoritma, UML, dan studi kasus sistem dengan sangat detail tapi santai. Modul 16 pertemuan dan forum diskusi di Portal Mahasiswa sangat membantu belajar sebelum kuis!', 'mentor' => $m2, 'rating' => '5.0/5'],
-                ['name' => 'Florentina Aurelia', 'campus' => 'Semester 6 • Universitas Gunadarma', 'quote' => 'IPK semester ini naik drastis dari 3.21 jadi 3.84! Suka banget karena jadwal privat fleksibel dan semua tugas besar proyek aplikasi dikoreksi langsung dengan catatan perbaikan.', 'mentor' => $m3, 'rating' => '5.0/5'],
+                ['name' => 'Alvino Savier Nugraha', 'campus' => 'Peserta UP SKILLING • Junior Web Developer', 'quote' => 'Awalnya nol pengalaman coding web dan database. Setelah ikut kursus nonformal di Ruang Belajar, tutor bantu live debugging sampai bisa bangun aplikasi MVC sendiri dan langsung dapat Sertifikat Digital!', 'mentor' => $m1, 'rating' => '4.9/5'],
+                ['name' => 'Ellsyara Gyara Zevyora', 'campus' => 'Orang Tua Peserta Kids Coding (11 Tahun)', 'quote' => 'Anak saya semangat banget setiap ikut kelas Scratch & Roblox Studio! Tampilan ruang kelasnya interaktif ala Kodland, tugas mandiri langsung dinilai tutor dan hasil akhirnya masuk ke sertifikat.', 'mentor' => $m2, 'rating' => '5.0/5'],
+                ['name' => 'Florentina Aurelia', 'campus' => 'Career Switcher • Data & BI Analyst', 'quote' => 'Skor evaluasi Tugas Mandiri saya tembus 94/100! Suka banget karena jadwal live webinar fleksibel untuk pekerja dan Proyek Akhir portofolio langsung dikoreksi tutor praktisi.', 'mentor' => $m3, 'rating' => '5.0/5'],
             ],
             'AK', 'MN' => [
-                ['name' => 'Nadia Putri Rahmadani', 'campus' => 'Semester 4 • Universitas Trisakti', 'quote' => 'Dulu paling pusing kalau neraca lajur tidak balance dan hitung PPh 21. Bersama mentor Ruang Belajar, diajari step-by-step pakai template Excel sampai paham logikanya. UTS & UAS lancar jaya!', 'mentor' => $m1, 'rating' => '4.9/5'],
-                ['name' => 'Bagas Prakoso', 'campus' => 'Semester 5 • Universitas Indonesia', 'quote' => 'Bimbingan analisis rasio keuangan, NPV/IRR, dan studi kasus manajemen strategisnya super daging! Presentasi kelompok di kelas dapat pujian langsung dari dosen.', 'mentor' => $m2, 'rating' => '5.0/5'],
-                ['name' => 'Siti Aisyah Kartika', 'campus' => 'Semester 7 • Politeknik LP3I Jakarta', 'quote' => 'Sangat terbantu untuk persiapan skripsi & praktikum perpajakan. Portal Mahasiswanya rapi, semua materi dan latihan soal bisa diunduh kapan saja.', 'mentor' => $m3, 'rating' => '5.0/5'],
+                ['name' => 'Nadia Putri Rahmadani', 'campus' => 'Staf Keuangan • Perusahaan Retail Jakarta', 'quote' => 'Dulu sering bingung menyusun laporan keuangan dan hitung PPh 21. Bersama tutor Ruang Belajar, diajari step-by-step pakai template Excel siap pakai sampai lancar diterapkan di kantor!', 'mentor' => $m1, 'rating' => '4.9/5'],
+                ['name' => 'Bagas Prakoso', 'campus' => 'Pemilik UMKM Kuliner • Bandung', 'quote' => 'Pelatihan digital marketing, pembukuan kas, dan strategi bisnisnya super daging! Setelah ikut kelas Mentoring, penjualan online usaha saya naik signifikan dan rapi laporannya.', 'mentor' => $m2, 'rating' => '5.0/5'],
+                ['name' => 'Siti Aisyah Kartika', 'campus' => 'Fresh Graduate • Bidang Akuntansi & Pajak', 'quote' => 'Sangat terbantu untuk upgrade skill perpajakan & Coretax sebelum melamar kerja. Portal Pesertanya rapi, rekaman sesi bisa ditonton ulang, dan Sertifikat PDF-nya jadi nilai tambah di CV.', 'mentor' => $m3, 'rating' => '5.0/5'],
             ],
             default => [
-                ['name' => 'Rafiq Mahendra', 'campus' => 'Semester 4 • Universitas Padjadjaran', 'quote' => 'Mentornya sabar banget membimbing dari dasar sampai paham struktur analisis kasus dan tugas praktikum ' . $majorName . '. Cara penyampaiannya enak dan terarah.', 'mentor' => $m1, 'rating' => '4.9/5'],
-                ['name' => 'Tiara Kusumawardhani', 'campus' => 'Semester 5 • Universitas Brawijaya', 'quote' => 'Nilai tugas dan UTS meningkat jauh! Saya suka banget karena setelah daftar paket langsung dapat akun Portal Mahasiswa lengkap dengan modul 16 pertemuan dan feedback tugas.', 'mentor' => $m2, 'rating' => '5.0/5'],
-                ['name' => 'Farel Adriansyah', 'campus' => 'Semester 6 • Universitas Tarumanagara', 'quote' => 'Fleksibel banget buat jadwal kuliah yang padat. Bisa request bahas materi praktikum, revisi proyek studio/riset, sampai persiapan sidang tugas akhir.', 'mentor' => $m3, 'rating' => '5.0/5'],
+                ['name' => 'Rafiq Mahendra', 'campus' => 'Peserta UP SKILLING • Karyawan Swasta', 'quote' => 'Tutornya sabar banget membimbing dari dasar sampai paham praktik nyata di bidang ' . $majorName . '. Cara penyampaiannya enak, aplikatif, dan langsung bisa dipakai di pekerjaan.', 'mentor' => $m1, 'rating' => '4.9/5'],
+                ['name' => 'Tiara Kusumawardhani', 'campus' => 'Freelancer & Creative Designer', 'quote' => 'Portofolio saya naik kelas jauh! Setelah daftar kursus langsung dapat akses Portal Peserta lengkap dengan modul 8–12 pertemuan, Tugas Mandiri, dan feedback langsung dari tutor.', 'mentor' => $m2, 'rating' => '5.0/5'],
+                ['name' => 'Farel Adriansyah', 'campus' => 'Peserta Mentoring Kelas Kecil', 'quote' => 'Fleksibel banget untuk jadwal kerja yang padat. Bisa tanya-jawab langsung di sesi Live Webinar, review Proyek Akhir, dan langsung unduh Sertifikat Kompetensi Digital setelah lulus.', 'mentor' => $m3, 'rating' => '5.0/5'],
             ],
         };
 
@@ -863,28 +863,28 @@ class LandingController
     {
         return [
             [
-                'q' => "Apa saja yang dipelajari di Les Privat {$degree} {$majorName} Ruang Belajar?",
-                'a' => "Kamu akan mendapatkan pendampingan menyeluruh mulai dari mata kuliah dasar semester awal, praktikum/studi kasus inti {$majorName}, persiapan intensif UTS & UAS, hingga bimbingan proyek besar atau skripsi. Semua materi juga tersedia terstruktur per pertemuan 1–16 di Portal Mahasiswa.",
+                'q' => "Apa saja yang dipelajari di Kursus Nonformal {$majorName} Ruang Belajar?",
+                'a' => "Kamu akan mendapatkan pelatihan praktis berbasis 5 standar pembelajaran: Video Self-Paced, Live Webinar interaktif, Tugas Mandiri di setiap pertemuan (8–12 sesi), Proyek Akhir portofolio, dan Sertifikat Kompetensi Digital PDF.",
             ],
             [
-                'q' => 'Apakah setelah membeli paket belajar saya langsung mendapatkan akses Portal Mahasiswa & LMS?',
-                'a' => 'Ya! Begitu kamu menyelesaikan formulir Beli Paket Belajar & Registrasi Langganan, sistem langsung mengaktifkan akun mahasiswa, menerbitkan nomor Invoice, mendaftarkan kelas semester aktif sesuai jurusanmu, dan langsung mengarahkanmu ke halaman Login Mahasiswa.',
+                'q' => 'Apakah setelah mendaftar kursus saya langsung mendapatkan akses Portal Peserta & LMS?',
+                'a' => 'Ya! Begitu kamu menyelesaikan formulir pendaftaran kursus & memilih tier (Self-Paced, Standard + Live Webinar, atau Mentoring), sistem langsung mengaktifkan akun peserta, menerbitkan Kode Invoice & Penanda Pesanan unik, dan mengarahkanmu ke Login Peserta.',
             ],
             [
-                'q' => 'Apakah saya bisa request fokus ke materi kuliah atau tugas kampus tertentu?',
-                'a' => 'Tentu saja! Salah satu keunggulan utama les privat di Ruang Belajar adalah kurikulum fleksibel. Kamu bebas membawa silabus kampus, tugas mingguan, latihan soal UTS/UAS, proyek praktikum, atau revisi skripsi untuk dibedah langsung bersama mentor.',
+                'q' => 'Bagaimana sistem penilaian di Ruang Belajar? Apakah ada ujian formal?',
+                'a' => 'Sebagai lembaga pendidikan nonformal berbasis praktik, penilaian Ruang Belajar diambil langsung dari Tugas Mandiri di setiap pertemuan dan Proyek Akhir yang otomatis dirangkum ke dalam Sertifikat Kompetensi Digital PDF.',
             ],
             [
                 'q' => 'Apakah kelas tersedia secara Online, Tatap Muka, atau Hybrid?',
-                'a' => 'Semua tersedia! Saat mendaftar paket belajar, kamu bisa memilih mode Online Interaktif (via kelas virtual & LMS), Tatap Muka, atau Hybrid (kombinasi keduanya) menyesuaikan jadwal kuliah reguler maupun kelas karyawan.',
+                'a' => 'Semua tersedia! Saat mendaftar kursus, kamu bisa memilih mode Online Interaktif (via kelas virtual & LMS), Tatap Muka, atau Hybrid (kombinasi keduanya) menyesuaikan jadwal sekolah, kerja, maupun usaha.',
             ],
             [
-                'q' => 'Siapa saja mentor yang mengajar di jurusan ' . $majorName . '?',
-                'a' => "Mentor kami adalah dosen aktif, asisten ahli, dan praktisi industri terseleksi di bidang {$majorName} yang berpengalaman membimbing mahasiswa dari berbagai universitas dan politeknik di Indonesia.",
+                'q' => 'Siapa saja tutor yang mengajar di bidang ' . $majorName . '?',
+                'a' => "Tutor kami adalah praktisi industri, pengajar bersertifikat, dan spesialis berpengalaman di bidang {$majorName} yang terbiasa melatih peserta dari level pemula (Foundation) hingga mahir (Specialist).",
             ],
             [
-                'q' => 'Apakah ada jaminan puas atau ganti mentor jika gaya belajar belum cocok?',
-                'a' => 'Ada! Kami memberikan jaminan kenyamanan belajar. Jika kamu merasa perlu penyesuaian jadwal atau ingin berganti mentor yang lebih sesuai gaya belajarmu, tim akademik Ruang Belajar siap memfasilitasi tanpa biaya tambahan.',
+                'q' => 'Apakah ada jaminan kenyamanan belajar atau konsultasi jika kesulitan?',
+                'a' => 'Ada! Kamu bisa berdiskusi di forum kelas LMS, menonton ulang rekaman sesi 24/7, mengajukan reschedule jadwal, atau menghubungi tim konsultan Ruang Belajar kapan saja.',
             ],
         ];
     }
@@ -1076,7 +1076,7 @@ class LandingController
         $spStmt->execute([':id' => $studyProgramId]);
         $prodi = $spStmt->fetch();
         if (!$prodi) {
-            $errors['study_program_id'] = 'Jurusan kuliah wajib dipilih.';
+            $errors['study_program_id'] = 'Bidang UP SKILLING wajib dipilih.';
         }
 
         if (!$useExistingAccount) {
@@ -1408,9 +1408,9 @@ class LandingController
             'full_name' => 'Nama Lengkap',
             'email' => 'Email Aktif',
             'phone' => 'Nomor WhatsApp',
-            'campus_origin' => 'Asal Kampus',
-            'study_program_id' => 'Jurusan Kuliah',
-            'difficult_topic' => 'Mata Kuliah / Materi yang Ingin Dibahas',
+            'campus_origin' => 'Instansi / Sekolah / Profesi',
+            'study_program_id' => 'Bidang UP SKILLING',
+            'difficult_topic' => 'Topik Skill / Materi yang Ingin Dicoba',
             'preferred_date' => 'Tanggal Pilihan',
         ]);
 
@@ -1426,7 +1426,7 @@ class LandingController
         $spStmt->execute([':id' => $prodiId]);
         $prodi = $spStmt->fetch();
         if (!$prodi) {
-            $errors['study_program_id'] = 'Jurusan kuliah wajib dipilih.';
+            $errors['study_program_id'] = 'Bidang UP SKILLING wajib dipilih.';
         }
 
         if (!empty($errors)) {
@@ -1471,13 +1471,13 @@ class LandingController
             'booking_code' => $bookingCode,
             'full_name' => $fullName,
             'prodi_id' => $prodiId,
-            'prodi_name' => $prodi['degree_level'] . ' ' . $prodi['name'],
+            'prodi_name' => $prodi['name'],
             'difficult_topic' => $topic,
             'skill_level' => $level,
             'preferred_date' => $prefDate,
             'preferred_time' => $prefTime,
             'learning_mode' => $mode,
-            'mentor_name' => $mentor['full_name'] ?? 'Tim Mentor Senior Ruang Belajar',
+            'mentor_name' => $mentor['full_name'] ?? 'Tim Tutor Senior Ruang Belajar',
         ];
 
         Flash::set('success', 'Booking Kelas Percobaan Gratis (Free Trial 60 Menit) berhasil dibuat! Kode Booking: ' . $bookingCode);
@@ -1493,57 +1493,57 @@ class LandingController
         $faqGroups = [
             [
                 'key' => 'trial',
-                'label' => 'Kelas Trial Gratis',
+                'label' => 'Kelas Trial Gratis & Workshop',
                 'icon' => 'bi-gift-fill',
                 'color' => 'primary',
                 'items' => [
-                    ['q' => 'Apa yang saya dapatkan di Kelas Percobaan Gratis (Free Trial 60 Menit)?', 'a' => 'Kamu akan mengikuti sesi 1-on-1 gratis selama 60 menit bersama mentor spesialis jurusanmu. Mentor akan membedah 1 materi kuliah yang kamu anggap sulit, melakukan asesmen diagnostik level pemahamanmu, mengenalkan Portal Mahasiswa & LMS, serta merekomendasikan paket belajar yang paling pas.'],
-                    ['q' => 'Apakah saya harus membayar atau memasukkan kartu kredit untuk ikut Free Trial?', 'a' => 'Tidak sama sekali! Kelas Free Trial 100% gratis tanpa kewajiban berlangganan. Kamu cukup mengisi formulir di halaman Coba Gratis (/trial) dan memilih tanggal serta jam yang tersedia.'],
-                    ['q' => 'Apakah saya boleh membawa soal tugas kampus atau materi praktikum saat sesi Trial?', 'a' => 'Sangat boleh! Justru kami mendorong mahasiswa membawa 1 topik atau tugas yang sedang bikin bingung agar kamu langsung merasakan sendiri kualitas bimbingan mentor Ruang Belajar.'],
+                    ['q' => 'Apa yang saya dapatkan di Kelas Percobaan Gratis (Free Trial 60 Menit)?', 'a' => 'Kamu akan mengikuti sesi praktik 1-on-1 gratis selama 60 menit bersama tutor spesialis bidang UP SKILLING pilihanmu. Tutor akan membedah 1 topik pilihan (Kids Coding, IT, Bisnis, atau Akuntansi), memetakan level kompetensimu (L1–L4), mengenalkan Portal Peserta & LMS, serta merekomendasikan kursus yang paling pas.'],
+                    ['q' => 'Apakah saya harus membayar atau memasukkan kartu kredit untuk ikut Free Trial atau Workshop?', 'a' => 'Tidak sama sekali! Kelas Free Trial 100% gratis tanpa kewajiban berlangganan. Kamu juga bisa mengikuti 1. Seminar dan 2. Workshop praktik pengenalan sebelum mendaftar program kursus penuh.'],
+                    ['q' => 'Apakah saya boleh membawa studi kasus kerja atau proyek praktik saat sesi Trial?', 'a' => 'Sangat boleh! Justru kami mendorong peserta membawa 1 topik skill atau studi kasus nyata yang ingin dikuasai agar kamu langsung merasakan sendiri kualitas bimbingan tutor Ruang Belajar.'],
                 ],
             ],
             [
                 'key' => 'paket',
-                'label' => 'Paket, Saldo & Pembayaran',
+                'label' => '3 Tier Kursus, Penanda Pesanan & Pembayaran',
                 'icon' => 'bi-wallet2',
                 'color' => 'warning',
                 'items' => [
-                    ['q' => 'Bagaimana cara kerja Saldo Sesi (Session Balance) di Ruang Belajar?', 'a' => 'Setiap paket belajar memberikan kuota saldo pertemuan privat otomatis (Starter: 8 sesi, Skripsi: 24 sesi, Intensif IPK 3.8+: 48 sesi, Privat VIP: 64 sesi). Setiap kamu hadir pada sesi privat, saldo berkurang 1 secara transparan di Dashboard Mahasiswa. Saat sisa saldo <= 3 sesi, sistem menampilkan pengingat perpanjangan.'],
-                    ['q' => 'Metode pembayaran apa saja yang didukung?', 'a' => 'Kami menerima QRIS Instant, Transfer Virtual Account BCA, Transfer Virtual Account Mandiri, serta E-Wallet (GoPay, OVO, DANA). Aktivasi akun Portal Mahasiswa & kelas jurusan berjalan instan setelah konfirmasi.'],
-                    ['q' => 'Apakah ada jaminan kepuasan atau kebijakan refund jika saya tidak cocok?', 'a' => 'Ya! Kami menyediakan jaminan kepuasan 14 hari sejak sesi pertama. Kamu bebas mengajukan ganti mentor gratis tanpa biaya tambahan, atau mengajukan pengembalian dana proporsional sesuai sisa sesi yang belum terpakai.'],
+                    ['q' => 'Apa perbedaan 3 Tier di setiap kursus UP SKILLING (Self-Paced, Standard, Mentoring)?', 'a' => 'Setiap dari 40 kursus UP SKILLING memiliki 3 pilihan tier: (1) Self-Paced Learning untuk akses video HD 24/7, modul PDF, Tugas Mandiri & Sertifikat Digital; (2) Standard + Live Webinar dengan tambahan sesi tatap muka online rutin & review tugas; (3) Mentoring Kelas Kecil (maks. 8 peserta) dengan pendampingan intensif & bedah Proyek Akhir 1-on-1.'],
+                    ['q' => 'Bagaimana jika saya membeli kursus yang sama lebih dari sekali? Apakah pesanan bisa tertukar?', 'a' => 'Tidak akan tertukar! Sistem otomatis memberi Penanda Pesanan Anti-Tertukar yang menggabungkan kode kursus, kode tier, dan nomor urut pesanan (contoh: [IT-04 | T3-MENTORING #01], #02) serta kode invoice terstruktur (RB-IT04-T3-YYYYMMDD-XXXXX) yang tersimpan di database.'],
+                    ['q' => 'Metode pembayaran apa saja yang didukung?', 'a' => 'Kami menerima QRIS Instant, Transfer Virtual Account BCA, Transfer Virtual Account Mandiri, serta E-Wallet (GoPay, OVO, DANA). Aktivasi akun Portal Peserta & ruang kelas UP SKILLING berjalan instan setelah konfirmasi.'],
                 ],
             ],
             [
                 'key' => 'reschedule',
-                'label' => 'Reschedule & Ganti Mentor',
+                'label' => 'Reschedule & Ganti Tutor',
                 'icon' => 'bi-calendar2-event-fill',
                 'color' => 'success',
                 'items' => [
-                    ['q' => 'Bagaimana jika saya berhalangan hadir? Bisakah saya melakukan Reschedule?', 'a' => 'Untuk les privat 1-on-1 maupun jadwal fleksibel, kamu bisa mengajukan Reschedule langsung dari menu "Reschedule Jadwal" di Portal Mahasiswa minimal H-2 jam sebelum kelas dimulai. Mentor akan menyetujui jadwal pengganti secara real-time di sistem.'],
-                    ['q' => 'Apa yang terjadi jika saya melewatkan sesi tanpa pemberitahuan sebelumnya?', 'a' => 'Jika pembatalan dilakukan mendadak (< 2 jam sebelum sesi) atau tanpa konfirmasi, sesi tetap terhitung terpakai, namun kamu tetap mendapatkan akses penuh ke Rekaman Sesi (Session Replay) dan modul pertemuan di Portal LMS agar tidak tertinggal materi.'],
-                    ['q' => 'Bisakah saya mengganti mentor jika gaya mengajarnya dirasa kurang cocok?', 'a' => 'Tentu saja! Kenyamanan belajar adalah prioritas utama kami. Kamu dapat menghubungi konsultan akademik atau mengajukan pergantian mentor kapan saja tanpa dikenakan biaya tambahan.'],
+                    ['q' => 'Bagaimana jika saya berhalangan hadir Live Webinar atau Mentoring? Bisakah Reschedule?', 'a' => 'Tentu bisa! Kamu dapat mengajukan Reschedule langsung dari menu "Reschedule Sesi" di Portal Peserta minimal H-2 jam sebelum sesi dimulai. Tutor akan menyetujui jadwal pengganti secara real-time di sistem.'],
+                    ['q' => 'Apa yang terjadi jika saya melewatkan sesi live tanpa pemberitahuan sebelumnya?', 'a' => 'Kamu tidak akan tertinggal materi karena setiap pertemuan memiliki Rekaman Pelajaran (Session Replay) 24/7 beserta modul PDF dan Tugas Mandiri yang tetap bisa diakses kapan saja di Portal LMS.'],
+                    ['q' => 'Bisakah saya mengganti tutor jika gaya mengajarnya dirasa kurang cocok?', 'a' => 'Tentu saja! Kenyamanan belajar adalah prioritas utama kami. Kamu dapat menghubungi konsultan Ruang Belajar untuk penyesuaian kelas atau pergantian tutor tanpa biaya tambahan.'],
                 ],
             ],
             [
                 'key' => 'lms',
-                'label' => 'Portal LMS, Live Class & Rekaman',
+                'label' => 'Portal LMS, Kids Coding & Rekaman',
                 'icon' => 'bi-laptop-fill',
                 'color' => 'info',
                 'items' => [
-                    ['q' => 'Bagaimana cara bergabung ke Live Class Online?', 'a' => 'Masuk ke Portal Mahasiswa → pilih kelas di menu E-Learning (LMS) → pilih pertemuan aktif. Tombol "Gabung Kelas Live (Zoom / Google Meet)" tersedia langsung di atas halaman pertemuan dan siap diklik menjelang jam sesi.'],
-                    ['q' => 'Apakah setiap kelas memiliki Rekaman Sesi untuk ditonton ulang?', 'a' => 'Ya! Setiap pertemuan yang sudah selesai diunggah tautan rekaman videonya (Session Replay) langsung di halaman pertemuan LMS tersebut, lengkap dengan materi PDF, Word, Excel, dan catatan diskusi.'],
-                    ['q' => 'Perangkat dan koneksi internet apa yang dibutuhkan untuk belajar?', 'a' => 'Cukup laptop/PC atau tablet dengan browser modern (Chrome/Edge/Firefox), mikrofon/headset yang jelas, dan koneksi internet stabil minimal 5 Mbps. Untuk jurusan IT/DKV/Psikologi, mentor akan membantu instalasi tools seperti XAMPP, VS Code, Figma, atau SPSS.'],
+                    ['q' => 'Bagaimana cara bergabung ke Live Webinar atau Ruang Kelas Interaktif?', 'a' => 'Masuk ke Portal Peserta → pilih kelas di menu Ruang Kelas Saya → pilih modul pertemuan aktif (Modul 1–12). Tombol "Gabung Kelas Live (Zoom / Google Meet)" dan rekaman pelajaran tersedia langsung di halaman kelas.'],
+                    ['q' => 'Apakah program ini ramah untuk anak-anak (Kids Coding)?', 'a' => 'Ya! Kami menyediakan 4 program khusus Kids Coding & Creative Technology (Scratch, Roblox Studio, Python for Teens, Robotics & IoT) untuk usia 8–17 tahun dengan antarmuka ruang kelas visual interaktif yang ramah anak.'],
+                    ['q' => 'Perangkat dan koneksi internet apa yang dibutuhkan untuk belajar?', 'a' => 'Cukup laptop/PC atau tablet dengan browser modern (Chrome/Edge/Firefox), mikrofon/headset yang jelas, dan koneksi internet stabil minimal 5 Mbps. Tutor akan membantu instalasi tools praktik seperti Scratch, Roblox Studio, Python, VS Code, Figma, Excel, atau Power BI.'],
                 ],
             ],
             [
                 'key' => 'sertifikat',
-                'label' => 'Sertifikat, Portofolio & XP',
+                'label' => 'Penilaian Tugas Mandiri, Sertifikat & Portofolio',
                 'icon' => 'bi-award-fill',
                 'color' => 'danger',
                 'items' => [
-                    ['q' => 'Apakah mahasiswa mendapatkan Sertifikat Penyelesaian?', 'a' => 'Ya! Setiap mahasiswa aktif bisa mengunduh Sertifikat Penyelesaian Kelas Privat resmi berformat PDF resolusi tinggi langsung dari menu "Sertifikat & Portofolio" di Portal Mahasiswa, lengkap dengan nomor verifikasi unik (CERT-RB-...).'],
-                    ['q' => 'Apa fungsi fitur Etalase Portofolio Proyek di Portal Mahasiswa?', 'a' => 'Kami menerapkan Project-Based Learning. Tugas besar, aplikasi web, laporan keuangan, legal drafting, hingga desain UI/UX yang kamu selesaikan bersama mentor bisa dipublikasikan ke Portofolio Proyek dan mendapatkan lencana "Mentor Endorsed ★" sebagai bukti nyata untuk melamar magang atau kerja.'],
-                    ['q' => 'Bagaimana cara kerja XP Belajar, Level & Lencana (Gamifikasi)?', 'a' => 'Setiap aktivitas belajarmu dihargai secara otomatis: Hadir sesi (+50 XP), aktif diskusi (+75 XP), kumpul tugas (+120 XP), unggah portofolio (+150 XP), dan nilai A/A- (+200 XP). Kumpulkan XP untuk naik level dari Explorer hingga Dean\'s List Master!'],
+                    ['q' => 'Bagaimana sistem penilaian dan Sertifikat Kompetensi Digital di Ruang Belajar?', 'a' => 'Ruang Belajar adalah lembaga pendidikan nonformal (kursus), sehingga penilaian diambil langsung dari skor Tugas Mandiri per pertemuan dan Proyek Akhir. Setelah program selesai, seluruh skor dirangkum otomatis ke dalam Sertifikat Kompetensi Digital PDF bernomor unik (CERT-RB-...) yang dapat diunduh dari Portal Peserta.'],
+                    ['q' => 'Apa fungsi fitur Portofolio Proyek Akhir di Portal Peserta?', 'a' => 'Kami menerapkan Project-Based Learning. Game Scratch/Roblox, aplikasi web, dashboard bisnis, laporan keuangan & pajak, hingga desain UI/UX yang kamu selesaikan bersama tutor bisa dipublikasikan ke Portofolio Proyek dan mendapatkan lencana "Tutor Endorsed ★" sebagai bukti kompetensi untuk karier.'],
+                    ['q' => 'Bagaimana cara kerja XP Belajar, Level & Lencana (Gamifikasi)?', 'a' => 'Setiap aktivitas belajarmu dihargai secara otomatis: Hadir sesi (+50 XP), aktif diskusi (+75 XP), kumpul Tugas Mandiri (+120 XP), unggah Proyek Akhir (+150 XP), dan skor unggul (+200 XP). Kumpulkan XP untuk naik level dari Skill Explorer hingga Master Kompetensi!'],
                 ],
             ],
         ];

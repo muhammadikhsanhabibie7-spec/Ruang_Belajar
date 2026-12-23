@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 
 /**
- * SIAKAD Digital — Politeknik LP3I Jakarta (Kampus Pengembangan)
+ * Ruang Belajar — Nonformal UP SKILLING Online Academy & LMS
  *
  * @author    Muhammad Ikhsan Habibie
  * @copyright Copyright (c) 2026 Muhammad Ikhsan Habibie. All Rights Reserved.
- * @license   Proprietary — Hak Cipta Dilindungi Undang-Undang.
  */
 namespace App\Controllers;
 
@@ -70,7 +69,7 @@ class KrsValidationController
         $years = $pdo->query('SELECT id, code, name, is_active FROM academic_years ORDER BY start_date DESC')->fetchAll();
 
         return View::render('krs_validation/index', [
-            'title' => 'Validasi KRS Mahasiswa',
+            'title' => 'Verifikasi Pendaftaran Kelas Peserta',
             'krsList' => $stmt->fetchAll(),
             'years' => $years,
             'filters' => ['academic_year_id' => $yearFilter, 'status' => $statusFilter],
@@ -81,7 +80,7 @@ class KrsValidationController
     {
         $krs = $this->findAuthorizedKrs((int) $id);
         if (!$krs) {
-            Flash::set('danger', 'Data KRS tidak ditemukan atau berada di luar wewenang bimbingan Anda.');
+            Flash::set('danger', 'Data pendaftaran kelas tidak ditemukan atau berada di luar wewenang Anda.');
             redirect('/krs-validation');
         }
 
@@ -92,7 +91,7 @@ class KrsValidationController
         $maxCredits = $gradeService->maxCreditsFromIps($prevIps);
 
         return View::render('krs_validation/show', [
-            'title' => 'Detail Validasi KRS - ' . $krs['nim'],
+            'title' => 'Verifikasi Pendaftaran Kelas - ' . $krs['nim'],
             'krs' => $krs,
             'details' => $details,
             'prevIps' => $prevIps,
@@ -104,7 +103,7 @@ class KrsValidationController
     {
         $krs = $this->findAuthorizedKrs((int) $id);
         if (!$krs) {
-            Flash::set('danger', 'Data KRS tidak ditemukan atau di luar wewenang Anda.');
+            Flash::set('danger', 'Data pendaftaran kelas tidak ditemukan atau di luar wewenang Anda.');
             redirect('/krs-validation');
         }
 

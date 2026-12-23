@@ -1123,7 +1123,7 @@ $seminars = $seminars ?? [];
                 <span class="eyebrow" style="color:var(--brand-mid);">KONSULTASI GRATIS</span>
                 <h2 class="h3 fw-bold mt-2 mb-2">Bingung Pilih Program UP SKILLING, Workshop atau Kelas Anak?</h2>
                 <p class="text-muted small mx-auto mb-4" style="max-width:540px;">
-                    Tim konsultan Ruang Belajar siap membantu memilihkan kursus yang tepat — mulai dari Kids Coding (8–16 tahun), pelatihan kerja IT/Bisnis/Akuntansi, hingga pelatihan corporate &amp; workshop kampus.
+                    Tim konsultan Ruang Belajar siap membantu memilihkan kursus yang tepat — mulai dari Kids Coding (8–16 tahun), pelatihan kerja IT/Bisnis/Akuntansi, hingga pelatihan corporate &amp; workshop komunitas.
                 </p>
                 <div class="d-flex flex-wrap justify-content-center gap-3">
                     <a href="<?= e(url('/beli-paket')) ?>" class="btn btn-primary rounded-pill px-4 py-2 fw-bold" style="background:var(--brand);border-color:var(--brand);">

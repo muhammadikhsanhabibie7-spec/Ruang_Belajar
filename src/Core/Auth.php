@@ -74,7 +74,7 @@ class Auth
         }
 
         if ((int) $user['is_active'] !== 1) {
-            return ['ok' => false, 'message' => 'Akun Anda sedang dinonaktifkan. Hubungi Bagian Akademik.'];
+            return ['ok' => false, 'message' => 'Akun Anda sedang dinonaktifkan. Hubungi Administrator Ruang Belajar.'];
         }
 
         if (session_status() === PHP_SESSION_ACTIVE && !headers_sent()) {

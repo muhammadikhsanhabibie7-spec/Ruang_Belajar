@@ -146,7 +146,7 @@
                 <span class="badge bg-primary-subtle text-primary p-3 rounded-4 fs-5 rb-icon-bounce"><i class="bi bi-gift-fill"></i></span>
                 <div>
                     <div class="fw-bold">Free Trial 60 Menit 1-on-1</div>
-                    <div class="small text-muted">Coba dulu 1 sesi gratis bersama mentor spesialis jurusan sebelum berlangganan.</div>
+                    <div class="small text-muted">Coba dulu 1 sesi gratis bersama tutor spesialis UP SKILLING sebelum mendaftar kursus.</div>
                 </div>
             </div>
         </div>
@@ -155,7 +155,7 @@
                 <span class="badge bg-success-subtle text-success p-3 rounded-4 fs-5 rb-icon-bounce"><i class="bi bi-arrow-repeat"></i></span>
                 <div>
                     <div class="fw-bold">Reschedule H-2 Jam &amp; Rekaman</div>
-                    <div class="small text-muted">Jadwal bentrok praktikum? Ajukan reschedule di portal atau tonton rekaman sesi.</div>
+                    <div class="small text-muted">Berhalangan ikut sesi live? Ajukan reschedule di portal atau putar rekaman pelajaran 24/7.</div>
                 </div>
             </div>
         </div>
@@ -218,14 +218,14 @@
     <div class="p-4 p-lg-5 rounded-4 text-white text-center shadow-lg mt-4" style="background:linear-gradient(135deg,#070e33 0%,#0c1f5c 58%,#0f4c81 100%);" data-reveal="zoom">
         <h2 class="h3 fw-bold mb-2">Masih Ada Pertanyaan atau Ingin Langsung Mencoba?</h2>
         <p class="text-white-50 small mx-auto mb-4" style="max-width:540px;">
-            Jadwalkan kelas percobaan 1-on-1 gratis 60 menit bersama mentor jurusanmu, atau langsung pilih paket belajar untuk mengaktifkan Portal Mahasiswa &amp; LMS.
+            Jadwalkan kelas percobaan gratis 60 menit bersama tutor bidang UP SKILLING pilihanmu, atau langsung pilih 1 dari 40 kursus nonformal untuk mengaktifkan Portal Belajar &amp; LMS.
         </p>
         <div class="d-flex flex-wrap justify-content-center gap-3">
             <a href="<?= e(url('/trial')) ?>" class="btn btn-info fw-bold text-dark rounded-pill px-4 py-2 btn-shimmer">
                 <i class="bi bi-gift-fill me-2"></i>Coba Kelas Gratis 1 Sesi
             </a>
             <a href="<?= e(url('/beli-paket')) ?>" class="btn btn-warning fw-bold text-dark rounded-pill px-4 py-2">
-                <i class="bi bi-bag-check-fill me-2"></i>Beli Paket Belajar
+                <i class="bi bi-bag-check-fill me-2"></i>Daftar Kursus UP SKILLING
             </a>
             <a href="https://wa.me/<?= e($appConfig['whatsapp'] ?? '6281234567890') ?>" target="_blank" rel="noopener" class="btn btn-success fw-bold rounded-pill px-4 py-2">
                 <i class="bi bi-whatsapp me-2"></i>Chat Konsultan WA

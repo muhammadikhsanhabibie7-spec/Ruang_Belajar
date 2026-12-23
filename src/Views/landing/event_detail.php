@@ -218,15 +218,15 @@ $sisa = max(0, (int) $event['quota'] - (int) $event['registered_count']);
                     <div>
                         <label for="evRole" class="form-label fw-semibold small">Status Peserta</label>
                         <select id="evRole" name="participant_role" class="form-select">
-                            <?php foreach (['Pelajar / Siswa (SD-SMA)', 'Orang Tua Peserta Kids', 'Mahasiswa', 'Karyawan / Profesional', 'Pelaku UMKM / Wirausaha', 'Umum'] as $pr): ?>
+                            <?php foreach (['Pelajar / Anak & Remaja', 'Orang Tua Peserta Kids', 'Fresh Graduate / Pencari Kerja', 'Karyawan / Profesional', 'Pelaku UMKM / Wirausaha', 'Umum'] as $pr): ?>
                                 <option value="<?= e($pr) ?>" <?= old('participant_role') === $pr ? 'selected' : '' ?>><?= e($pr) ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
 
                     <div>
-                        <label for="evInst" class="form-label fw-semibold small">Sekolah / Kampus / Instansi / Usaha</label>
-                        <input type="text" id="evInst" name="institution" class="form-control" value="<?= e(old('institution')) ?>" placeholder="Contoh: SMA / Universitas / Nama Usaha">
+                        <label for="evInst" class="form-label fw-semibold small">Instansi / Sekolah / Usaha / Umum</label>
+                        <input type="text" id="evInst" name="institution" class="form-control" value="<?= e(old('institution')) ?>" placeholder="Contoh: Pelajar / Perusahaan / Nama Usaha / Umum">
                     </div>
 
                     <button type="submit" class="btn <?= $isWorkshop ? 'btn-success' : 'btn-primary' ?> fw-bold rounded-pill py-3 btn-shimmer mt-1">

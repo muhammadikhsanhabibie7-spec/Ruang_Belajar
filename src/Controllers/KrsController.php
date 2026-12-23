@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 
 /**
- * SIAKAD Digital — Politeknik LP3I Jakarta (Kampus Pengembangan)
+ * Ruang Belajar — Nonformal UP SKILLING Online Academy & LMS
  *
  * @author    Muhammad Ikhsan Habibie
  * @copyright Copyright (c) 2026 Muhammad Ikhsan Habibie. All Rights Reserved.
- * @license   Proprietary — Hak Cipta Dilindungi Undang-Undang.
  */
 namespace App\Controllers;
 
@@ -47,7 +46,7 @@ class KrsController
 
         if (!$student || !$activeYear) {
             return View::render('krs/index', [
-                'title' => 'Kartu Rencana Studi (KRS)',
+                'title' => 'Rencana Belajar & Pendaftaran Kelas',
                 'student' => $student,
                 'activeYear' => $activeYear,
                 'krs' => null,
@@ -70,7 +69,7 @@ class KrsController
         $maxCredits = $gradeService->maxCreditsFromIps($prevIps);
 
         return View::render('krs/index', [
-            'title' => 'Pengisian KRS Mahasiswa',
+            'title' => 'Rencana Belajar & Pendaftaran Kelas Peserta',
             'student' => $student,
             'activeYear' => $activeYear,
             'krs' => $krs,
@@ -91,7 +90,7 @@ class KrsController
         $dashService = new DashboardService();
         $activeYear = $dashService->getActiveAcademicYear();
         if (!$activeYear || $scheduleId <= 0) {
-            Flash::set('danger', 'Permintaan penambahan mata kuliah tidak valid.');
+            Flash::set('danger', 'Permintaan penambahan modul kursus tidak valid.');
             redirect('/krs');
         }
 
@@ -133,7 +132,7 @@ class KrsController
         $dashService = new DashboardService();
         $activeYear = $dashService->getActiveAcademicYear();
         if (!$activeYear) {
-            Flash::set('danger', 'Belum ada tahun akademik aktif.');
+            Flash::set('danger', 'Belum ada periode batch aktif.');
             redirect('/krs');
         }
 
@@ -161,6 +160,6 @@ class KrsController
             'details' => $details,
         ], null);
 
-        PdfExporter::download($html, 'KRS_' . $student['nim'] . '_' . str_replace('/', '-', $activeYear['code']) . '.pdf');
+        PdfExporter::download($html, 'Kartu_Kelas_' . $student['nim'] . '_' . str_replace('/', '-', $activeYear['code']) . '.pdf');
     }
 }

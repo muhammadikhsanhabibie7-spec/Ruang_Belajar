@@ -17,7 +17,7 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= e($title ?? 'Les Privat ' . $major['name']) ?></title>
+    <title><?= e($title ?? 'Kursus Nonformal UP SKILLING ' . $major['name']) ?></title>
     <link rel="icon" type="image/png" href="<?= e(asset('images/logo-lp3i.png')) ?>">
     <link rel="stylesheet" href="<?= e(asset('vendor/bootstrap/css/bootstrap.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('vendor/bootstrap-icons/font/bootstrap-icons.min.css')) ?>">
@@ -519,8 +519,8 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
         </button>
         <div class="collapse navbar-collapse" id="detailNav">
             <ul class="navbar-nav mx-auto gap-lg-2">
-                <li class="nav-item"><a class="nav-link fw-semibold" href="#benefit">Benefit &amp; Mata Kuliah</a></li>
-                <li class="nav-item"><a class="nav-link fw-semibold" href="#mentor">Mentor</a></li>
+                <li class="nav-item"><a class="nav-link fw-semibold" href="#benefit">Benefit &amp; Modul Kursus</a></li>
+                <li class="nav-item"><a class="nav-link fw-semibold" href="#mentor">Tutor &amp; Mentor</a></li>
                 <li class="nav-item"><a class="nav-link fw-semibold" href="#artikel-jurusan"><?= e(lang_t('nav_articles')) ?></a></li>
                 <li class="nav-item"><a class="nav-link fw-semibold" href="<?= e(url('/trial?prodi=' . $pid)) ?>"><?= e(lang_t('nav_trial')) ?></a></li>
                 <li class="nav-item"><a class="nav-link fw-semibold" href="<?= e(url('/faq')) ?>"><?= e(lang_t('nav_faq')) ?></a></li>
@@ -547,31 +547,31 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
             <div class="col-lg-7">
                 <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                     <span class="badge bg-warning text-dark fw-bold rounded-pill px-3 py-2">
-                        <i class="bi <?= e($meta['icon']) ?> me-1"></i>RUANG BELAJAR PRIVAT &bull; <?= e($major['degree_level']) ?> <?= e($major['code']) ?>
+                        <i class="bi <?= e($meta['icon']) ?> me-1"></i>KURSUS NONFORMAL UP SKILLING &bull; <?= e($major['code']) ?>
                     </span>
                     <span class="badge rounded-pill px-3 py-2 fw-semibold" style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.34);color:#ffffff;backdrop-filter:blur(8px);">
-                        Akreditasi <?= e($major['accreditation']) ?> &bull; <?= e($major['faculty']) ?>
+                        Berbasis Praktik &bull; <?= e($major['faculty']) ?>
                     </span>
                 </div>
 
                 <h1><?= e(lang_t('detail_hero_prefix')) ?> <?= e($major['name']) ?></h1>
                 <p class="text-white-50 mb-0" style="font-size:1.02rem;max-width:540px;">
-                    Tersedia untuk mahasiswa <?= e($major['degree_level']) ?> / S1 Semester 1&ndash;8 hingga Bimbingan Skripsi. <?= e($meta['tagline']) ?>
+                    Kursus nonformal terstruktur Level 1 (Foundation) hingga Level 4 (Specialist) lengkap dengan Proyek Akhir &amp; Sertifikat Digital. <?= e($meta['tagline']) ?>
                 </p>
 
-                <!-- 3-Bullet Trust Card (Ruangguru Privat Style!) -->
+                <!-- 3-Bullet Trust Card -->
                 <div class="hero-trust-box">
                     <div class="hero-trust-row">
                         <span class="hero-trust-icon"><i class="bi bi-person-check-fill"></i></span>
-                        <span>Privat langsung dengan mentor spesialis <?= e($major['name']) ?></span>
+                        <span>Dibimbing langsung oleh tutor &amp; praktisi bidang <?= e($major['name']) ?></span>
                     </div>
                     <div class="hero-trust-row">
                         <span class="hero-trust-icon"><i class="bi bi-sliders"></i></span>
-                        <span>Bebas atur jadwal, fokus praktikum, UTS/UAS &amp; tugas kampus</span>
+                        <span>Belajar fleksibel via Self-Paced, Live Webinar, hingga Mentoring Kelas Kecil</span>
                     </div>
                     <div class="hero-trust-row">
                         <span class="hero-trust-icon"><i class="bi bi-shield-check"></i></span>
-                        <span>Jaminan puas + langsung dapat akses penuh Portal Mahasiswa &amp; LMS</span>
+                        <span>Tugas Mandiri per pertemuan masuk ke Sertifikat Kompetensi Digital PDF</span>
                     </div>
                 </div>
 
@@ -605,7 +605,7 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
                     <div class="value-icon bg-warning-subtle text-warning-emphasis"><i class="bi bi-star-fill"></i></div>
                     <div>
                         <div class="fw-bold fs-5 text-dark">4.9 / 5 <i class="bi bi-star-fill text-warning fs-6"></i></div>
-                        <div class="small text-muted">Rata-rata kepuasan mahasiswa setelah berlangganan Ruang Belajar Privat &amp; Portal LMS.</div>
+                        <div class="small text-muted">Rata-rata kepuasan peserta setelah menyelesaikan kursus nonformal UP SKILLING &amp; Portal LMS.</div>
                     </div>
                 </div>
             </div>
@@ -613,8 +613,8 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
                 <div class="value-card">
                     <div class="value-icon bg-primary-subtle text-primary"><i class="bi bi-wallet2"></i></div>
                     <div>
-                        <div class="fw-bold fs-5 text-dark">Mulai <?= e($formatRupiah($minPrice)) ?> <span class="fs-6 fw-normal text-muted">/bulan</span></div>
-                        <div class="small text-muted">Biaya ramah kantong mahasiswa, sudah termasuk modul 16 pertemuan, diskusi &amp; koreksi tugas.</div>
+                        <div class="fw-bold fs-5 text-dark">Mulai <?= e($formatRupiah($minPrice)) ?> <span class="fs-6 fw-normal text-muted">/program</span></div>
+                        <div class="small text-muted">Biaya kursus terjangkau (3 pilihan tier), termasuk modul 8–12 sesi, Tugas Mandiri &amp; Sertifikat Digital.</div>
                     </div>
                 </div>
             </div>
@@ -623,7 +623,7 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
                     <div class="value-icon bg-success-subtle text-success"><i class="bi bi-laptop-fill"></i></div>
                     <div>
                         <div class="fw-bold fs-5 text-dark">Online, Tatap Muka &amp; Hybrid</div>
-                        <div class="small text-muted">Pilihan metode belajar fleksibel (90 menit/sesi) menyesuaikan jadwal kuliah &amp; praktikum.</div>
+                        <div class="small text-muted">Metode belajar fleksibel untuk pelajar, pencari kerja, karyawan &amp; umum — lengkap dengan rekaman sesi.</div>
                     </div>
                 </div>
             </div>
@@ -631,13 +631,13 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
     </div>
 </section>
 
-<!-- SECTION BENEFIT EKSKLUSIF & KURIKULUM MATA KULIAH -->
+<!-- SECTION BENEFIT EKSKLUSIF & KURIKULUM MODUL KURSUS -->
 <section class="sec-pad container" id="benefit">
     <div class="text-center mb-5">
-        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 fw-bold mb-2">BENEFIT &amp; KURIKULUM</span>
-        <h2 class="sec-title">Benefit Eksklusif untuk Mahasiswa <?= e($major['name']) ?></h2>
+        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 fw-bold mb-2">BENEFIT &amp; KURIKULUM NONFORMAL</span>
+        <h2 class="sec-title">Benefit Eksklusif untuk Peserta <?= e($major['name']) ?></h2>
         <p class="text-muted mx-auto" style="max-width:660px;">
-            Seluruh fasilitas di bawah langsung aktif begitu kamu berlangganan paket dan masuk melalui <strong>Login Mahasiswa Ruang Belajar</strong>.
+            Seluruh fasilitas di bawah langsung aktif begitu kamu mendaftar kursus dan masuk melalui <strong>Portal Peserta Ruang Belajar</strong>.
         </p>
     </div>
 
@@ -655,16 +655,16 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
         <?php endforeach; ?>
     </div>
 
-    <!-- Kurikulum Mata Kuliah & Prospek Karier -->
+    <!-- Kurikulum Modul Kursus & Prospek Karier -->
     <div class="p-4 p-lg-5 rounded-4 border" style="background:#f8fafc;">
         <div class="row g-4 align-items-start">
             <div class="col-lg-8">
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                     <div>
-                        <h3 class="h5 fw-bold text-dark mb-1"><i class="bi bi-journal-bookmark-fill text-primary me-2"></i>Daftar Mata Kuliah Privat <?= e($major['name']) ?></h3>
-                        <p class="small text-muted mb-0">Tersedia <?= count($courses) ?> mata kuliah inti &amp; pilihan lengkap dengan modul PDF/Word/Excel, video &amp; kuis.</p>
+                        <h3 class="h5 fw-bold text-dark mb-1"><i class="bi bi-journal-bookmark-fill text-primary me-2"></i>Daftar Modul Kursus <?= e($major['name']) ?></h3>
+                        <p class="small text-muted mb-0">Tersedia <?= count($courses) ?> modul praktik inti lengkap dengan panduan PDF/Excel, video, Tugas Mandiri &amp; Proyek Akhir.</p>
                     </div>
-                    <span class="badge bg-primary rounded-pill px-3 py-2"><?= count($courses) ?> Mata Kuliah</span>
+                    <span class="badge bg-primary rounded-pill px-3 py-2"><?= count($courses) ?> Modul Kursus</span>
                 </div>
                 <div class="d-grid gap-3">
                     <?php foreach ($courses as $idx => $c): ?>
@@ -682,14 +682,14 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
                                         </div>
                                         <div class="small text-muted mt-1"><?= e($c['description']) ?></div>
                                         <div class="d-flex flex-wrap gap-3 mt-2" style="font-size:0.76rem;">
-                                            <span class="text-primary fw-semibold"><i class="bi bi-file-earmark-pdf me-1"></i>16 Sesi LMS</span>
-                                            <span class="text-success fw-semibold"><i class="bi bi-chat-left-text me-1"></i>Diskusi Mentor</span>
-                                            <span class="text-warning-emphasis fw-semibold"><i class="bi bi-pencil-square me-1"></i>Bank Soal UTS/UAS</span>
+                                            <span class="text-primary fw-semibold"><i class="bi bi-file-earmark-pdf me-1"></i>8–12 Sesi LMS</span>
+                                            <span class="text-success fw-semibold"><i class="bi bi-chat-left-text me-1"></i>Diskusi Tutor</span>
+                                            <span class="text-warning-emphasis fw-semibold"><i class="bi bi-pencil-square me-1"></i>Tugas Mandiri &amp; Sertifikat</span>
                                         </div>
                                     </div>
                                 </div>
                                 <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle text-nowrap px-3 py-2">
-                                    <?= (int) $c['credits'] ?> SKS &bull; Smt <?= (int) $c['semester_recommended'] ?>
+                                    <?= max(8, (int) $c['credits'] * 4) ?> Jam &bull; Level <?= min(4, max(1, (int) ceil(((int) $c['semester_recommended']) / 2))) ?>
                                 </span>
                             </div>
                         </div>
@@ -702,7 +702,7 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
                     <div class="text-uppercase fw-bold text-primary mb-2" style="font-size:0.72rem;letter-spacing:0.9px;">
                         <i class="bi bi-compass-fill me-1"></i>Prospek Karier &amp; Portofolio
                     </div>
-                    <p class="small text-muted mb-3">Selain mendongkrak IPK, bimbingan privat di jurusan ini menyiapkan portofolio nyata untuk karier:</p>
+                    <p class="small text-muted mb-3">Setiap Proyek Akhir di jalur UP SKILLING ini membangun portofolio nyata yang siap digunakan untuk karier:</p>
                     <div class="d-grid gap-2 mb-4">
                         <?php foreach ($outcomes as $oc): ?>
                             <div class="p-2 px-3 rounded-3 bg-primary-subtle text-primary fw-bold small">
@@ -711,7 +711,7 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
                         <?php endforeach; ?>
                     </div>
                     <a href="<?= e(url('/beli-paket?prodi=' . $pid)) ?>" class="btn btn-cta-orange w-100 py-2">
-                        Beli Paket <?= e($major['code']) ?> Sekarang <i class="bi bi-arrow-right ms-1"></i>
+                        Daftar Kursus <?= e($major['code']) ?> Sekarang <i class="bi bi-arrow-right ms-1"></i>
                     </a>
                 </div>
             </div>
@@ -719,13 +719,13 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
     </div>
 </section>
 
-<!-- SECTION 3 MENTOR TERBAIK (Signature Ruangguru Privat Style!) -->
+<!-- SECTION 3 TUTOR & MENTOR TERBAIK -->
 <section class="sec-pad" id="mentor" style="background:#f8fafc;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
     <div class="container">
         <div class="text-center mb-5">
-            <span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-2 fw-bold mb-2">PENGAJAR TERSELEKSI</span>
-            <h2 class="sec-title">Les Privat <?= e($major['name']) ?> dengan Pengajar Terbaik</h2>
-            <p class="text-muted mx-auto" style="max-width:620px;">Dibimbing langsung oleh dosen aktif dan praktisi industri yang sabar, komunikatif, dan ahli membedah mata kuliah <?= e($major['name']) ?>.</p>
+            <span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-2 fw-bold mb-2">TUTOR &amp; PRAKTISI TERSELEKSI</span>
+            <h2 class="sec-title">Kursus <?= e($major['name']) ?> Bersama Pengajar Praktisi Terbaik</h2>
+            <p class="text-muted mx-auto" style="max-width:620px;">Dibimbing langsung oleh tutor bersertifikat dan praktisi industri yang sabar, komunikatif, dan berpengalaman melatih skill <?= e($major['name']) ?>.</p>
         </div>
 
         <div class="row g-4">
@@ -754,12 +754,12 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
     </div>
 </section>
 
-<!-- SECTION TESTIMONI MAHASISWA -->
+<!-- SECTION TESTIMONI PESERTA -->
 <section class="sec-pad container" id="testimoni">
     <div class="text-center mb-5">
-        <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2 fw-bold mb-2">CERITA SUKSES MAHASISWA</span>
-        <h2 class="sec-title">Pengalaman Mereka Belajar di Ruang Belajar Privat</h2>
-        <p class="text-muted">Ribuan mahasiswa dari berbagai kampus sudah merasakan kenaikan nilai tugas, UTS, UAS, hingga lulus skripsi dengan percaya diri.</p>
+        <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2 fw-bold mb-2">CERITA SUKSES PESERTA</span>
+        <h2 class="sec-title">Pengalaman Mereka Belajar di Akademi UP SKILLING Ruang Belajar</h2>
+        <p class="text-muted">Ribuan peserta dari berbagai kalangan (pelajar, pencari kerja, karyawan &amp; pemilik usaha) sudah berhasil menguasai skill baru dan meraih Sertifikat Digital.</p>
     </div>
 
     <div class="row g-4 mb-5">
@@ -778,7 +778,7 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
                         <p class="small text-secondary flex-grow-1 mb-4">&ldquo;<?= e($ts['quote']) ?>&rdquo;</p>
                         <div class="pt-3 border-top d-flex justify-content-between align-items-center gap-2">
                             <div class="small text-muted lh-sm">
-                                <span class="d-block">Les privat <?= e($major['name']) ?></span>
+                                <span class="d-block">Kursus <?= e($major['name']) ?></span>
                                 <strong class="text-dark">dengan <?= e($ts['mentor']) ?></strong>
                             </div>
                             <span class="badge bg-warning-subtle text-warning-emphasis fw-bold px-2 py-2 text-nowrap">
@@ -793,27 +793,27 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
 
     <div class="text-center">
         <a href="<?= e(url('/beli-paket?prodi=' . $pid)) ?>" class="btn btn-cta-orange px-5 py-3 fs-6">
-            <i class="bi bi-bag-check-fill me-2"></i>Pesan Paket <?= e($major['name']) ?> Sekarang
+            <i class="bi bi-bag-check-fill me-2"></i>Daftar Kursus <?= e($major['name']) ?> Sekarang
         </a>
     </div>
 </section>
 
-<!-- SECTION 6 LANGKAH MUDAH BELAJAR (Signature Ruangguru Privat 2x3 Grid!) -->
+<!-- SECTION 6 LANGKAH MUDAH BELAJAR -->
 <section class="sec-pad" style="background:linear-gradient(180deg,#f0f9ff 0%,#ffffff 100%);border-top:1px solid #e0f2fe;">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="sec-title">Langkah Mudah Belajar di Ruang Belajar Privat</h2>
-            <p class="text-muted">Proses instan dari pilih paket hingga langsung masuk Portal Mahasiswa &amp; LMS E-Learning.</p>
+            <h2 class="sec-title">Langkah Mudah Belajar di Ruang Belajar Nonformal</h2>
+            <p class="text-muted">Proses instan dari pilih kursus &amp; tier hingga langsung masuk Portal Peserta &amp; Ruang Kelas Interaktif.</p>
         </div>
 
         <?php
         $steps6 = [
-            ['num' => '1', 'icon' => 'bi-ui-checks-grid', 'title' => 'Pilih Jurusan & Paket', 'desc' => 'Pilih jurusan ' . $major['name'] . ' dan tentukan paket belajar (Starter, Intensif IPK 3.8+, VIP, atau Skripsi).'],
-            ['num' => '2', 'icon' => 'bi-person-vcard-fill', 'title' => 'Lengkapi Formulir Registrasi', 'desc' => 'Isi nama lengkap, asal kampus, username, email, dan kata sandi akun mahasiswa Anda.'],
+            ['num' => '1', 'icon' => 'bi-ui-checks-grid', 'title' => 'Pilih Kursus & Tier', 'desc' => 'Pilih program ' . $major['name'] . ' dan tentukan tier belajar (Self-Paced, Standard + Live Webinar, atau Mentoring Kelas Kecil).'],
+            ['num' => '2', 'icon' => 'bi-person-vcard-fill', 'title' => 'Lengkapi Formulir Peserta', 'desc' => 'Isi nama lengkap (untuk Sertifikat Digital), instansi/profesi, username, Gmail aktif, dan kata sandi.'],
             ['num' => '3', 'icon' => 'bi-credit-card-2-front-fill', 'title' => 'Pilih Mode & Pembayaran', 'desc' => 'Tentukan mode belajar (Online/Tatap Muka/Hybrid) serta metode bayar QRIS, VA BCA/Mandiri, atau E-Wallet.'],
-            ['num' => '4', 'icon' => 'bi-patch-check-fill', 'title' => 'Aktivasi & Invoice Instan', 'desc' => 'Langganan paket langsung aktif otomatis dengan Invoice resmi serta kelas semester aktif terdaftar.'],
-            ['num' => '5', 'icon' => 'bi-box-arrow-in-right', 'title' => 'Langsung ke Login Mahasiswa', 'desc' => 'Sistem otomatis mengarahkan Anda ke halaman Login Mahasiswa dengan username yang sudah siap pakai.'],
-            ['num' => '6', 'icon' => 'bi-laptop-fill', 'title' => 'Sesi Privat & LMS Dimulai!', 'desc' => 'Akses jadwal privat, unduh materi 16 pertemuan, forum diskusi mentor, tugas/formatif, hingga pantau KHS.'],
+            ['num' => '4', 'icon' => 'bi-patch-check-fill', 'title' => 'Aktivasi & Penanda Unik', 'desc' => 'Pesanan langsung aktif otomatis dengan Kode Invoice, Penanda Tier anti-tertukar & akses ruang kelas.'],
+            ['num' => '5', 'icon' => 'bi-box-arrow-in-right', 'title' => 'Langsung ke Login Peserta', 'desc' => 'Sistem otomatis mengarahkan Anda ke halaman Login Peserta dengan username yang siap digunakan.'],
+            ['num' => '6', 'icon' => 'bi-laptop-fill', 'title' => 'Belajar & Raih Sertifikat!', 'desc' => 'Akses modul 8–12 pertemuan, rekaman sesi, selesaikan Tugas Mandiri & Proyek Akhir lalu unduh Sertifikat Digital PDF.'],
         ];
         ?>
         <div class="row g-4 mb-5">
@@ -833,13 +833,13 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
 
         <div class="text-center">
             <a href="<?= e(url('/beli-paket?prodi=' . $pid)) ?>" class="btn btn-cta-orange px-5 py-3">
-                Pesan Sekarang <i class="bi bi-arrow-right ms-1"></i>
+                Daftar Sekarang <i class="bi bi-arrow-right ms-1"></i>
             </a>
         </div>
     </div>
 </section>
 
-<!-- SECTION ARTIKEL & PANDUAN BELAJAR KHUSUS JURUSAN INI -->
+<!-- SECTION ARTIKEL & PANDUAN BELAJAR KHUSUS JALUR INI -->
 <?php if (!empty($majorArticles)): ?>
 <section class="sec-pad container" id="artikel-jurusan">
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
@@ -848,7 +848,7 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
                 <i class="bi bi-journal-richtext me-1"></i>RUANG BELAJAR JOURNAL &bull; <?= e($major['code']) ?>
             </span>
             <h2 class="sec-title mb-1"><?= e(lang_t('detail_articles_title')) ?> <?= e($major['name']) ?></h2>
-            <p class="text-muted mb-0">Panduan belajar praktis, bedah studi kasus, dan strategi kuliah langsung dari mentor spesialis <?= e($major['name']) ?>.</p>
+            <p class="text-muted mb-0">Panduan belajar praktis, bedah studi kasus, dan strategi upgrade skill langsung dari tutor spesialis <?= e($major['name']) ?>.</p>
         </div>
         <a href="<?= e(url('/articles?jurusan=' . $codeLower)) ?>" class="btn btn-outline-primary rounded-pill px-4 fw-bold">
             <?= e(lang_t('btn_all_articles')) ?> <i class="bi bi-arrow-right ms-1"></i>
@@ -883,7 +883,7 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
                         </h3>
                         <p class="small text-muted mb-4 flex-grow-1"><?= e($aExcerpt) ?></p>
                         <div class="d-flex justify-content-between align-items-center pt-3 border-top">
-                            <span class="small text-secondary fw-semibold">Mentor Spesialis <?= e($major['name']) ?></span>
+                            <span class="small text-secondary fw-semibold">Tutor Spesialis <?= e($major['name']) ?></span>
                             <a href="<?= e(url('/articles/' . $art['slug'])) ?>" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold" style="background:var(--brand);border-color:var(--brand);">
                                 <?= e(lang_t('btn_read_article')) ?> &rarr;
                             </a>
@@ -913,7 +913,7 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
 <section class="sec-pad container" id="faq">
     <div class="text-center mb-4">
         <h2 class="sec-title">Paling Sering Ditanyakan</h2>
-        <p class="text-muted">Jawaban cepat seputar sistem les privat, mentor, dan akses Portal Mahasiswa Ruang Belajar.</p>
+        <p class="text-muted">Jawaban cepat seputar kursus nonformal UP SKILLING, tutor, Tugas Mandiri, dan Sertifikat Digital Ruang Belajar.</p>
     </div>
 
     <div class="row justify-content-center">
@@ -938,24 +938,24 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
     </div>
 </section>
 
-<!-- SECTION PILIHAN JURUSAN LAINNYA -->
+<!-- SECTION PILIHAN JALUR UP SKILLING LAINNYA -->
 <section class="py-5" style="background:#f8fafc;border-top:1px solid var(--line);">
     <div class="container">
-        <h2 class="h4 fw-bold text-center mb-4">Pilihan Jurusan Kuliah di Ruang Belajar Privat</h2>
+        <h2 class="h4 fw-bold text-center mb-4">Pilihan Jalur UP SKILLING Nonformal Lainnya</h2>
         <div class="row g-3 mb-4">
             <?php foreach ($allMajors as $om): ?>
                 <?php $isCurr = ((int) $om['id'] === $pid); ?>
                 <div class="col-sm-6 col-md-4 col-lg-3">
                     <a href="<?= e(url('/jurusan/' . strtolower((string) $om['code']))) ?>" class="other-major-link <?= $isCurr ? 'current' : '' ?>">
                         <i class="bi <?= e($om['meta']['icon']) ?>" style="color:<?= e($om['meta']['accent']) ?>;font-size:1.15rem;"></i>
-                        <span><?= e($om['degree_level'] . ' ' . $om['name']) ?></span>
+                        <span><?= e($om['name']) ?></span>
                     </a>
                 </div>
             <?php endforeach; ?>
         </div>
         <div class="text-center">
-            <a href="<?= e(url('/')) ?>#jurusan" class="btn btn-cta-orange px-4">
-                <i class="bi bi-grid-fill me-2"></i>Lihat Semua <?= count($allMajors) ?> Jurusan &amp; Paket Belajar
+            <a href="<?= e(url('/up-skilling')) ?>" class="btn btn-cta-orange px-4">
+                <i class="bi bi-grid-fill me-2"></i>Lihat Semua 40 Kursus UP SKILLING Nonformal
             </a>
         </div>
     </div>
@@ -967,16 +967,16 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
         <span>&copy; <?= date('Y') ?> <strong class="text-white">Ruang Belajar</strong> &mdash; <?= e($appConfig['author'] ?? 'Muhammad Ikhsan Habibie') ?>. All Rights Reserved.</span>
         <div class="d-flex gap-3">
             <a href="<?= e(url('/')) ?>" class="text-white-50">Beranda</a>
-            <a href="<?= e(url('/beli-paket?prodi=' . $pid)) ?>" class="text-warning fw-bold">Beli Paket</a>
-            <a href="<?= e(url('/login/mahasiswa')) ?>" class="text-white-50">Login Mahasiswa</a>
-            <a href="<?= e(url('/login/dosen')) ?>" class="text-white-50">Portal Mentor</a>
+            <a href="<?= e(url('/beli-paket?prodi=' . $pid)) ?>" class="text-warning fw-bold">Daftar Kursus</a>
+            <a href="<?= e(url('/login/mahasiswa')) ?>" class="text-white-50">Login Peserta</a>
+            <a href="<?= e(url('/login/dosen')) ?>" class="text-white-50">Portal Tutor</a>
             <a href="<?= e(url('/login/admin')) ?>" class="text-white-50">Admin</a>
         </div>
     </div>
 </footer>
 
 <!-- FLOATING TANYA KONSULTAN -->
-<a href="https://wa.me/<?= e($appConfig['whatsapp'] ?? '6281234567890') ?>?text=Halo%20Ruang%20Belajar%2C%20saya%20tertarik%20les%20privat%20jurusan%20<?= urlencode((string) $major['name']) ?>"
+<a href="https://wa.me/<?= e($appConfig['whatsapp'] ?? '6281234567890') ?>?text=Halo%20Ruang%20Belajar%2C%20saya%20tertarik%20kursus%20UP%20SKILLING%20<?= urlencode((string) $major['name']) ?>"
    target="_blank" rel="noopener" class="floating-consultant">
     <i class="bi bi-headset fs-5"></i>
     <span><?= e(lang_t('float_consult')) ?></span>

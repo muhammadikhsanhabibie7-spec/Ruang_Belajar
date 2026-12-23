@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 
 /**
- * SIAKAD Digital — Politeknik LP3I Jakarta (Kampus Pengembangan)
+ * Ruang Belajar — Nonformal UP SKILLING Online Academy & LMS
  *
  * @author    Muhammad Ikhsan Habibie
  * @copyright Copyright (c) 2026 Muhammad Ikhsan Habibie. All Rights Reserved.
- * @license   Proprietary — Hak Cipta Dilindungi Undang-Undang.
  */
 namespace App\Controllers;
 
@@ -35,7 +34,7 @@ class ReportController
         }
 
         return View::render('reports/khs', [
-            'title' => 'Kartu Hasil Studi (KHS)',
+            'title' => 'Rekap Evaluasi Tugas Mandiri per Batch',
             'student' => $student,
             'students' => $students,
             'years' => $years,
@@ -50,7 +49,7 @@ class ReportController
     {
         [$student, , , $selectedYearId, $selectedYear] = $this->resolveStudentAndYear();
         if (!$student || !$selectedYear) {
-            Flash::set('danger', 'Data mahasiswa atau tahun akademik tidak valid.');
+            Flash::set('danger', 'Data peserta atau periode batch tidak valid.');
             redirect('/reports/khs');
         }
 
@@ -65,19 +64,20 @@ class ReportController
             'transcript' => $transcript,
         ], null);
 
-        PdfExporter::download($html, 'KHS_' . $student['nim'] . '_' . str_replace('/', '-', $selectedYear['code']) . '.pdf');
+        PdfExporter::download($html, 'Evaluasi_Batch_' . $student['nim'] . '_' . str_replace('/', '-', $selectedYear['code']) . '.pdf');
     }
 
     public function khsExcel(): void
     {
         [$student, , , $selectedYearId, $selectedYear] = $this->resolveStudentAndYear();
         if (!$student || !$selectedYear) {
-            Flash::set('danger', 'Data mahasiswa atau tahun akademik tidak valid.');
+            Flash::set('danger', 'Data peserta atau periode batch tidak valid.');
             redirect('/reports/khs');
         }
 
         $gradeService = new AcademicGradeService();
         $khs = $gradeService->getKhsData((int) $student['id'], $selectedYearId);
+        $batchScore100 = min(100, round(((float) ($khs['ips'] ?? 0)) * 25, 1));
 
         $rows = [];
         $no = 1;
@@ -93,17 +93,17 @@ class ReportController
                 $item['quality_points'] !== null ? (float) $item['quality_points'] : 0,
             ];
         }
-        $rows[] = ['', '', 'TOTAL / IPS SEMESTER', $khs['total_credits'], '', '', 'IPS:', $khs['ips']];
+        $rows[] = ['', '', 'TOTAL UNIT / RATA-RATA SKOR BATCH', $khs['total_credits'], '', '', 'SKOR (/100):', $batchScore100];
 
         ExcelExporter::download(
-            'KHS_' . $student['nim'] . '_' . str_replace('/', '-', $selectedYear['code']) . '.xlsx',
-            'KHS Mahasiswa',
-            ['No', 'Kode MK', 'Nama Mata Kuliah', 'SKS', 'Nilai Akhir', 'Huruf Mutu', 'Bobot', 'Mutu (SKS x Bobot)'],
+            'Evaluasi_Batch_' . $student['nim'] . '_' . str_replace('/', '-', $selectedYear['code']) . '.xlsx',
+            'Evaluasi Tugas Peserta',
+            ['No', 'Kode Modul', 'Nama Modul Kursus', 'Unit', 'Skor Akhir', 'Predikat', 'Indeks', 'Poin'],
             $rows,
             [
-                'KARTU HASIL STUDI (KHS) - POLITEKNIK LP3I JAKARTA',
-                "Mahasiswa: {$student['nim']} - {$student['full_name']} | Prodi: {$student['prodi_name']}",
-                "Tahun Akademik: {$selectedYear['name']} | IPS: {$khs['ips']} | Maks SKS Berikutnya: {$khs['max_next_credits']}",
+                'REKAP EVALUASI TUGAS MANDIRI PER BATCH - RUANG BELAJAR UP SKILLING',
+                "Peserta: {$student['nim']} - {$student['full_name']} | Jalur Skill: {$student['prodi_name']}",
+                "Periode Batch: {$selectedYear['name']} | Rata-rata Skor: {$batchScore100}/100",
             ]
         );
     }
@@ -119,7 +119,7 @@ class ReportController
         }
 
         return View::render('reports/transcript', [
-            'title' => 'Transkrip Nilai Akademik',
+            'title' => 'Ringkasan Kompetensi & Evaluasi Sertifikat',
             'student' => $student,
             'students' => $students,
             'transcript' => $transcript,
@@ -130,7 +130,7 @@ class ReportController
     {
         [$student] = $this->resolveStudentAndYear();
         if (!$student) {
-            Flash::set('danger', 'Data mahasiswa tidak valid.');
+            Flash::set('danger', 'Data peserta tidak valid.');
             redirect('/reports/transcript');
         }
 
@@ -142,19 +142,20 @@ class ReportController
             'transcript' => $transcript,
         ], null);
 
-        PdfExporter::download($html, 'Transkrip_' . $student['nim'] . '.pdf');
+        PdfExporter::download($html, 'Ringkasan_Kompetensi_' . $student['nim'] . '.pdf');
     }
 
     public function transcriptExcel(): void
     {
         [$student] = $this->resolveStudentAndYear();
         if (!$student) {
-            Flash::set('danger', 'Data mahasiswa tidak valid.');
+            Flash::set('danger', 'Data peserta tidak valid.');
             redirect('/reports/transcript');
         }
 
         $gradeService = new AcademicGradeService();
         $transcript = $gradeService->getTranscriptData((int) $student['id']);
+        $cumScore100 = min(100, round(((float) ($transcript['ipk'] ?? 0)) * 25, 1));
 
         $rows = [];
         $no = 1;
@@ -163,7 +164,7 @@ class ReportController
                 $no++,
                 $c['course_code'],
                 $c['course_name'],
-                (int) $c['semester_recommended'],
+                'L' . min(4, max(1, (int) ceil(((int) $c['semester_recommended']) / 2))),
                 (int) $c['credits'],
                 (float) $c['final_numeric_score'],
                 $c['grade_letter'],
@@ -171,17 +172,17 @@ class ReportController
                 (float) $c['quality_points'],
             ];
         }
-        $rows[] = ['', '', 'TOTAL KUMULATIF', '', $transcript['total_credits'], '', 'IPK:', $transcript['ipk'], $transcript['total_quality_points']];
+        $rows[] = ['', '', 'TOTAL KUMULATIF', '', $transcript['total_credits'], '', 'SKOR (/100):', $cumScore100, $transcript['total_quality_points']];
 
         ExcelExporter::download(
-            'Transkrip_' . $student['nim'] . '.xlsx',
-            'Transkrip Akademik',
-            ['No', 'Kode MK', 'Mata Kuliah', 'Semester', 'SKS', 'Nilai Akhir', 'Huruf', 'Bobot', 'Mutu'],
+            'Ringkasan_Kompetensi_' . $student['nim'] . '.xlsx',
+            'Ringkasan Kompetensi',
+            ['No', 'Kode Modul', 'Modul Kursus', 'Level', 'Unit', 'Skor Akhir', 'Predikat', 'Indeks', 'Poin'],
             $rows,
             [
-                'TRANSKRIP NILAI AKADEMIK - POLITEKNIK LP3I JAKARTA',
-                "Mahasiswa: {$student['nim']} - {$student['full_name']} | Program Studi: {$student['degree_level']} {$student['prodi_name']}",
-                "Total SKS Tempuh: {$transcript['total_credits']} | IPK Kumulatif: {$transcript['ipk']} | Predikat: {$transcript['predicate']}",
+                'RINGKASAN KOMPETENSI & EVALUASI SERTIFIKAT - RUANG BELAJAR UP SKILLING',
+                "Peserta: {$student['nim']} - {$student['full_name']} | Jalur Skill: {$student['prodi_name']}",
+                "Total Unit Modul: {$transcript['total_credits']} | Skor Kompetensi: {$cumScore100}/100 | Predikat: {$transcript['predicate']}",
             ]
         );
     }
@@ -190,7 +191,7 @@ class ReportController
     {
         $rows = $this->getAcademicSummaryRows();
         return View::render('reports/academic_summary', [
-            'title' => 'Laporan Rekapitulasi Akademik Mahasiswa',
+            'title' => 'Laporan Rekapitulasi Kompetensi Peserta',
             'rows' => $rows,
         ]);
     }
@@ -209,18 +210,18 @@ class ReportController
                 (int) $r['entry_year'],
                 (int) $r['current_semester'],
                 $r['total_credits'],
-                $r['ipk'],
+                min(100, round(((float) $r['ipk']) * 25, 1)),
                 $r['predicate'],
                 strtoupper($r['status']),
             ];
         }
 
         ExcelExporter::download(
-            'Rekap_Akademik_Mahasiswa_' . date('Ymd') . '.xlsx',
-            'Rekap Akademik',
-            ['No', 'NIM', 'Nama Mahasiswa', 'Program Studi', 'Angkatan', 'Semester', 'SKS Lulus', 'IPK', 'Predikat', 'Status'],
+            'Rekap_Kompetensi_Peserta_' . date('Ymd') . '.xlsx',
+            'Rekap Kompetensi',
+            ['No', 'ID Peserta', 'Nama Peserta', 'Akademi / Jalur Skill', 'Tahun Gabung', 'Tahap', 'Unit Lulus', 'Skor (/100)', 'Predikat Sertifikat', 'Status'],
             $rows,
-            ['REKAPITULASI PRESTASI AKADEMIK MAHASISWA - SIAKAD DIGITAL', 'Tanggal Cetak: ' . format_date_id(date('Y-m-d'))]
+            ['REKAPITULASI KOMPETENSI & SERTIFIKASI PESERTA - RUANG BELAJAR UP SKILLING', 'Tanggal Cetak: ' . format_date_id(date('Y-m-d'))]
         );
     }
 

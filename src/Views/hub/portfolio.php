@@ -7,8 +7,8 @@ $canEndorse = in_array($role, ['dosen', 'kaprodi', 'admin_akademik'], true);
 
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
     <div>
-        <h2 class="h5 fw-bold mb-1">Etalase Portofolio Proyek Mahasiswa (Project-Based Learning)</h2>
-        <p class="small text-muted mb-0">Publikasikan karya aplikasi, analisis sistem, laporan keuangan, legal drafting, riset SPSS, maupun desain UI/UX untuk mendapatkan <strong>+150 XP</strong> &amp; lencana <strong>Mentor Endorsed ★</strong>.</p>
+        <h2 class="h5 fw-bold mb-1">Etalase Portofolio Proyek Akhir Peserta (Project-Based Learning)</h2>
+        <p class="small text-muted mb-0">Publikasikan karya aplikasi, game Kids Coding, analisis bisnis, laporan keuangan &amp; pajak, maupun desain UI/UX untuk mendapatkan <strong>+150 XP</strong> &amp; lencana <strong>Tutor Endorsed ★</strong>.</p>
     </div>
     <?php if ($isMhs): ?>
         <button type="button" class="btn btn-primary fw-semibold rounded-pill px-4" data-bs-toggle="collapse" data-bs-target="#addPortfolioBox">
@@ -33,13 +33,13 @@ $canEndorse = in_array($role, ['dosen', 'kaprodi', 'admin_akademik'], true);
                     <div class="col-md-3">
                         <label class="form-label small fw-semibold">Kategori *</label>
                         <select name="category" class="form-select">
-                            <?php foreach (['Aplikasi Web', 'Analisis Sistem', 'Kecerdasan Buatan', 'Laporan Keuangan & Pajak', 'Legal Drafting', 'Riset & SPSS', 'Desain UI/UX', 'Proyek Akademik'] as $cat): ?>
+                            <?php foreach (['Kids Coding & Game', 'Aplikasi Web & Mobile', 'Data Science & AI', 'Bisnis & Digital Marketing', 'Laporan Keuangan & Pajak', 'Desain UI/UX & Kreatif', 'Proyek Akhir UP SKILLING'] as $cat): ?>
                                 <option value="<?= e($cat) ?>"><?= e($cat) ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
                     <div class="col-md-3">
-                        <label class="form-label small fw-semibold">Terkait Mata Kuliah</label>
+                        <label class="form-label small fw-semibold">Terkait Modul Kursus</label>
                         <select name="course_id" class="form-select">
                             <option value="0">-- Umum / Mandiri --</option>
                             <?php foreach ($courses as $c): ?>
@@ -49,7 +49,7 @@ $canEndorse = in_array($role, ['dosen', 'kaprodi', 'admin_akademik'], true);
                     </div>
                     <div class="col-md-6">
                         <label class="form-label small fw-semibold">Tools / Teknologi Digunakan</label>
-                        <input type="text" name="tech_stack" class="form-control" placeholder="Contoh: PHP 8, MySQL, Figma, Excel, SPSS, Draw.io">
+                        <input type="text" name="tech_stack" class="form-control" placeholder="Contoh: Scratch, Roblox Studio, Python, Laravel, Figma, Excel, Power BI">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label small fw-semibold">Tautan Demo / GitHub / Figma / Drive</label>

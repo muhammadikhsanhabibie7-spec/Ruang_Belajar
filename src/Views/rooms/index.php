@@ -1,7 +1,7 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <p class="text-muted mb-0">Kelola ruang teori, laboratorium, dan kapasitas kelas perkuliahan.</p>
+    <p class="text-muted mb-0">Kelola ruang kelas virtual, studio live webinar, lab praktik, dan kapasitas ruang workshop.</p>
     <?php if ($currentUser['role_name'] === 'admin_akademik'): ?>
-        <a href="<?= e(url('/rooms/create')) ?>" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Tambah Ruang</a>
+        <a href="<?= e(url('/rooms/create')) ?>" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Tambah Ruang Kelas</a>
     <?php endif; ?>
 </div>
 
@@ -9,7 +9,7 @@
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
             <thead>
-            <tr><th>Kode</th><th>Nama Ruang</th><th>Gedung / Lantai</th><th>Tipe</th><th>Kapasitas</th><th>Fasilitas</th><th>Status</th>
+            <tr><th>Kode</th><th>Nama Ruang / Studio</th><th>Lokasi / Platform</th><th>Tipe</th><th>Kapasitas</th><th>Fasilitas</th><th>Status</th>
                 <?php if ($currentUser['role_name'] === 'admin_akademik'): ?><th class="text-end">Aksi</th><?php endif; ?>
             </tr>
             </thead>

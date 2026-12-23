@@ -20,25 +20,25 @@
     </div>
     <div class="card-body">
         <?php if (empty($students)): ?>
-            <div class="alert alert-warning mb-0">Belum ada mahasiswa dengan KRS berstatus <strong>Disetujui (Approved)</strong> pada kelas ini.</div>
+            <div class="alert alert-warning mb-0">Belum ada peserta kursus aktif yang terdaftar pada kelas ini.</div>
         <?php else: ?>
             <form method="POST" action="<?= e(url('/attendance/class/' . $schedule['id'])) ?>">
                 <?= csrf_field() ?>
                 <input type="hidden" name="meeting_number" value="<?= $meeting ?>">
                 <div class="row g-3 mb-4">
                     <div class="col-md-3">
-                        <label class="form-label fw-semibold">Tanggal Pertemuan</label>
+                        <label class="form-label fw-semibold">Tanggal Sesi</label>
                         <input type="date" name="meeting_date" class="form-control" value="<?= e($meetingDate) ?>" required>
                     </div>
                     <div class="col-md-9">
-                        <label class="form-label fw-semibold">Materi / Topik Perkuliahan</label>
-                        <input type="text" name="topic" class="form-control" value="<?= e($topic) ?>" placeholder="Contoh: Pengenalan Desain Basis Data & Normalisasi">
+                        <label class="form-label fw-semibold">Materi / Topik Sesi Belajar</label>
+                        <input type="text" name="topic" class="form-control" value="<?= e($topic) ?>" placeholder="Contoh: Praktik Coding Interaktif & Review Tugas Mandiri">
                     </div>
                 </div>
 
                 <div class="table-responsive">
                     <table class="table table-hover align-middle">
-                        <thead><tr><th width="5%">No</th><th width="14%">NIM</th><th width="30%">Nama Mahasiswa</th><th width="20%">Status Kehadiran</th><th>Keterangan</th></tr></thead>
+                        <thead><tr><th width="5%">No</th><th width="14%">ID Peserta</th><th width="30%">Nama Peserta</th><th width="20%">Status Kehadiran</th><th>Keterangan</th></tr></thead>
                         <tbody>
                         <?php $no = 1; foreach ($students as $st): ?>
                             <?php $curStatus = $st['att_status'] ?? 'present'; ?>

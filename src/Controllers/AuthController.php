@@ -32,7 +32,7 @@ class AuthController
                 'form_title' => 'Masuk Portal Tutor & Mentor',
                 'form_sub' => 'Gunakan ID Tutor, Username, atau Email terdaftar Anda.',
                 'id_label' => 'ID Tutor / Username / Email',
-                'id_placeholder' => 'Contoh: dosen1 / mentor_ak / budi.santoso@lp3ijakarta.ac.id',
+                'id_placeholder' => 'Contoh: dosen1 / mentor_ak / budi.santoso@ruangbelajar.id',
                 'action' => '/login/dosen',
                 'gradient' => 'linear-gradient(155deg,#064e3b 0%,#0f766e 58%,#0f172a 100%)',
                 'accent_border' => '#0f766e',
@@ -202,7 +202,7 @@ class AuthController
         $reqRole = ($_GET['role'] ?? 'mahasiswa') === 'dosen' ? 'dosen' : 'mahasiswa';
 
         return View::render('auth/register', [
-            'title' => 'Registrasi Akun Baru - SIAKAD LP3I Jakarta',
+            'title' => 'Registrasi Akun Baru - Ruang Belajar UP SKILLING',
             'studyPrograms' => $studyPrograms,
             'defaultRole' => $reqRole,
         ], 'auth');
@@ -237,33 +237,33 @@ class AuthController
         ], [
             'role_type' => 'Peran Akun',
             'full_name' => 'Nama Lengkap',
-            'identity_number' => $roleType === 'dosen' ? 'NIDN' : 'NIM',
+            'identity_number' => $roleType === 'dosen' ? 'ID Tutor' : 'ID Peserta',
             'username' => 'Username',
-            'email' => 'Email Kampus',
-            'study_program_id' => 'Program Studi',
+            'email' => 'Email Aktif',
+            'study_program_id' => 'Akademi / Jalur Skill',
             'password' => 'Kata Sandi',
             'confirm_password' => 'Konfirmasi Kata Sandi',
         ]);
 
         if (!in_array($roleType, ['mahasiswa', 'dosen'], true)) {
-            $errors['role_type'] = 'Peran pendaftaran hanya tersedia untuk Mahasiswa atau Dosen.';
+            $errors['role_type'] = 'Peran pendaftaran hanya tersedia untuk Peserta atau Tutor.';
         }
         if ($password !== $confirmPassword) {
             $errors['confirm_password'] = 'Konfirmasi kata sandi tidak sama.';
         }
         if ($roleType === 'mahasiswa' && ($entryYear < 2015 || $entryYear > ((int) date('Y') + 1))) {
-            $errors['entry_year'] = 'Tahun angkatan tidak valid.';
+            $errors['entry_year'] = 'Tahun bergabung tidak valid.';
         }
 
         $pdo = Database::getConnection();
 
         if ($studyProgramId <= 0) {
-            $errors['study_program_id'] = 'Program Studi wajib dipilih.';
+            $errors['study_program_id'] = 'Akademi / Jalur Skill wajib dipilih.';
         } else {
             $spStmt = $pdo->prepare('SELECT id FROM study_programs WHERE id = :id LIMIT 1');
             $spStmt->execute([':id' => $studyProgramId]);
             if (!$spStmt->fetch()) {
-                $errors['study_program_id'] = 'Program Studi tidak ditemukan.';
+                $errors['study_program_id'] = 'Akademi / Jalur Skill tidak ditemukan.';
             }
         }
 
@@ -288,13 +288,13 @@ class AuthController
                 $idStmt = $pdo->prepare('SELECT id FROM students WHERE nim = :nim LIMIT 1');
                 $idStmt->execute([':nim' => $identityNumber]);
                 if ($idStmt->fetch()) {
-                    $errors['identity_number'] = 'NIM sudah terdaftar pada sistem.';
+                    $errors['identity_number'] = 'ID Peserta sudah terdaftar pada sistem.';
                 }
             } elseif ($roleType === 'dosen') {
                 $idStmt = $pdo->prepare('SELECT id FROM lecturers WHERE nidn = :nidn LIMIT 1');
                 $idStmt->execute([':nidn' => $identityNumber]);
                 if ($idStmt->fetch()) {
-                    $errors['identity_number'] = 'NIDN sudah terdaftar pada sistem.';
+                    $errors['identity_number'] = 'ID Tutor sudah terdaftar pada sistem.';
                 }
             }
         }
@@ -356,7 +356,7 @@ class AuthController
                     ':user_id' => $newUserId,
                     ':nidn' => $identityNumber,
                     ':sp_id' => $studyProgramId,
-                    ':rank' => 'Dosen Tetap',
+                    ':rank' => 'Tutor Praktisi',
                 ]);
             }
 

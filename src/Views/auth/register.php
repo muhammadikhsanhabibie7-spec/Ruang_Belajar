@@ -16,7 +16,7 @@
 
         <div class="border-top border-white border-opacity-10 pt-3 small text-white-50 position-relative" style="z-index:3;">
             <div class="mb-1"><i class="bi bi-shield-check text-success me-2"></i>Kata sandi terenkripsi Bcrypt &amp; proteksi CSRF</div>
-            <div class="mb-1"><i class="bi bi-database-check text-success me-2"></i>Terintegrasi otomatis ke tabel <code>users</code> &amp; <code>students/lecturers</code></div>
+            <div class="mb-1"><i class="bi bi-database-check text-success me-2"></i>Terintegrasi otomatis dengan Portal Belajar &amp; Sertifikat Digital</div>
             <div><i class="bi bi-person-check text-success me-2"></i>Langsung dapat digunakan untuk login portal</div>
         </div>
     </div>
@@ -25,7 +25,7 @@
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
             <div>
                 <h3 class="h4 fw-bold text-dark mb-1">Buat Akun Baru</h3>
-                <p class="text-muted small mb-0">Lengkapi data akademik Anda di bawah ini.</p>
+                <p class="text-muted small mb-0">Lengkapi data akun peserta atau tutor UP SKILLING di bawah ini.</p>
             </div>
             <div class="d-flex align-items-center gap-2">
                 <?= rb_lang_switcher(false) ?>
@@ -54,18 +54,18 @@
             <div class="col-md-6">
                 <label for="regRoleType" class="form-label fw-semibold">Daftar Sebagai <span class="text-danger">*</span></label>
                 <select class="form-select" id="regRoleType" name="role_type" required>
-                    <option value="mahasiswa" <?= $selectedRole === 'mahasiswa' ? 'selected' : '' ?>>Mahasiswa</option>
-                    <option value="dosen" <?= $selectedRole === 'dosen' ? 'selected' : '' ?>>Dosen</option>
+                    <option value="mahasiswa" <?= $selectedRole === 'mahasiswa' ? 'selected' : '' ?>>Peserta Kursus UP SKILLING</option>
+                    <option value="dosen" <?= $selectedRole === 'dosen' ? 'selected' : '' ?>>Tutor / Mentor</option>
                 </select>
             </div>
 
             <div class="col-md-6">
-                <label for="regProdi" class="form-label fw-semibold">Program Studi <span class="text-danger">*</span></label>
+                <label for="regProdi" class="form-label fw-semibold">Akademi / Jalur Skill <span class="text-danger">*</span></label>
                 <select class="form-select" id="regProdi" name="study_program_id" required>
-                    <option value="">-- Pilih Program Studi --</option>
+                    <option value="">-- Pilih Akademi / Jalur UP SKILLING --</option>
                     <?php foreach ($studyPrograms as $sp): ?>
                         <option value="<?= (int) $sp['id'] ?>" <?= (string) old('study_program_id') === (string) $sp['id'] ? 'selected' : '' ?>>
-                            <?= e($sp['degree_level'] . ' ' . $sp['name'] . ' (' . $sp['code'] . ')') ?>
+                            <?= e($sp['name'] . ' (' . $sp['code'] . ')') ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -73,33 +73,33 @@
 
             <div class="col-md-6">
                 <label for="regIdentity" id="regIdentityLabel" class="form-label fw-semibold">
-                    <?= $selectedRole === 'dosen' ? 'NIDN' : 'NIM' ?> <span class="text-danger">*</span>
+                    <?= $selectedRole === 'dosen' ? 'ID Tutor' : 'ID Peserta' ?> <span class="text-danger">*</span>
                 </label>
                 <input type="text" class="form-control" id="regIdentity" name="identity_number"
                        value="<?= e(old('identity_number')) ?>"
-                       placeholder="<?= $selectedRole === 'dosen' ? 'Contoh: 0520089101' : 'Contoh: 202601099' ?>" required>
+                       placeholder="<?= $selectedRole === 'dosen' ? 'Contoh: TUTOR-202601' : 'Contoh: RB202601099' ?>" required>
             </div>
 
             <div class="col-md-6">
                 <label for="regUsername" class="form-label fw-semibold">Username Login <span class="text-danger">*</span></label>
                 <input type="text" class="form-control" id="regUsername" name="username"
-                       value="<?= e(old('username')) ?>" placeholder="Contoh: 202601099 atau nama.anda" required>
+                       value="<?= e(old('username')) ?>" placeholder="Contoh: nama.peserta (tanpa spasi)" required>
             </div>
 
             <div class="col-12">
-                <label for="regFullName" class="form-label fw-semibold">Nama Lengkap &amp; Gelar (jika ada) <span class="text-danger">*</span></label>
+                <label for="regFullName" class="form-label fw-semibold">Nama Lengkap <span class="text-danger">*</span></label>
                 <input type="text" class="form-control" id="regFullName" name="full_name"
-                       value="<?= e(old('full_name')) ?>" placeholder="Masukkan nama lengkap sesuai KTM / SK" required>
+                       value="<?= e(old('full_name')) ?>" placeholder="Nama lengkap (akan dicetak resmi pada Sertifikat Digital)" required>
             </div>
 
             <div class="col-md-8">
-                <label for="regEmail" class="form-label fw-semibold">Email Kampus / Aktif <span class="text-danger">*</span></label>
+                <label for="regEmail" class="form-label fw-semibold">Email Aktif (Disarankan Gmail) <span class="text-danger">*</span></label>
                 <input type="email" class="form-control" id="regEmail" name="email"
-                       value="<?= e(old('email')) ?>" placeholder="nama@lp3ijakarta.ac.id" required>
+                       value="<?= e(old('email')) ?>" placeholder="namaanda@gmail.com" required>
             </div>
 
             <div class="col-md-4" id="regEntryYearGroup" <?= $selectedRole === 'dosen' ? 'style="display:none;"' : '' ?>>
-                <label for="regEntryYear" class="form-label fw-semibold">Tahun Angkatan</label>
+                <label for="regEntryYear" class="form-label fw-semibold">Tahun Bergabung</label>
                 <input type="number" class="form-control" id="regEntryYear" name="entry_year"
                        min="2015" max="<?= (int) date('Y') + 1 ?>"
                        value="<?= e(old('entry_year', date('Y'))) ?>">

@@ -20,24 +20,28 @@
 </style>
 </head>
 <body>
+    <?php
+        $batchScore100 = min(100, round(((float) ($khs['ips'] ?? 0)) * 25, 1));
+        $cumScore100 = min(100, round(((float) ($transcript['ipk'] ?? 0)) * 25, 1));
+    ?>
     <div class="header">
         <?php $logoUri = lp3i_logo_data_uri(true); if ($logoUri !== ''): ?>
-            <img src="<?= $logoUri ?>" alt="Politeknik LP3I Jakarta" style="height:44px;margin-bottom:4px;">
+            <img src="<?= $logoUri ?>" alt="Ruang Belajar Academy" style="height:44px;margin-bottom:4px;">
         <?php endif; ?>
-        <h2>POLITEKNIK LP3I JAKARTA</h2>
-        <p><?= e($student['faculty']) ?> &bull; Jl. Kramat Raya No. 7–9, Jakarta Pusat</p>
+        <h2>RUANG BELAJAR &mdash; NONFORMAL UP SKILLING ACADEMY</h2>
+        <p><?= e($student['faculty']) ?> &bull; Jl. Kramat Raya No. 7–9, Jakarta Pusat &bull; halo@ruangbelajar.id</p>
     </div>
-    <div class="title">KARTU HASIL STUDI (KHS)</div>
+    <div class="title">REKAP EVALUASI TUGAS MANDIRI PER BATCH</div>
 
     <table class="meta">
-        <tr><td width="18%"><strong>NIM</strong></td><td width="32%">: <?= e($student['nim']) ?></td><td width="22%"><strong>Tahun Akademik</strong></td><td width="28%">: <?= e($selectedYear['name']) ?></td></tr>
-        <tr><td><strong>Nama Mahasiswa</strong></td><td>: <?= e($student['full_name']) ?></td><td><strong>Dosen Wali</strong></td><td>: <?= e($student['advisor_name'] ?: '-') ?></td></tr>
-        <tr><td><strong>Program Studi</strong></td><td>: <?= e($student['degree_level'] . ' ' . $student['prodi_name']) ?></td><td><strong>IPK Kumulatif</strong></td><td>: <?= number_format($transcript['ipk'], 2) ?></td></tr>
+        <tr><td width="18%"><strong>ID Peserta</strong></td><td width="32%">: <?= e($student['nim']) ?></td><td width="22%"><strong>Periode Batch</strong></td><td width="28%">: <?= e($selectedYear['name']) ?></td></tr>
+        <tr><td><strong>Nama Peserta</strong></td><td>: <?= e($student['full_name']) ?></td><td><strong>Mentor Pembimbing</strong></td><td>: <?= e($student['advisor_name'] ?: '-') ?></td></tr>
+        <tr><td><strong>Akademi / Jalur</strong></td><td>: <?= e($student['prodi_name']) ?></td><td><strong>Skor Kompetensi</strong></td><td>: <?= number_format($cumScore100, 1) ?> / 100</td></tr>
     </table>
 
     <table class="data">
         <thead>
-        <tr><th class="text-center" width="5%">No</th><th width="13%">Kode MK</th><th width="38%">Mata Kuliah</th><th class="text-center" width="7%">SKS</th><th class="text-center" width="11%">Nilai</th><th class="text-center" width="8%">Huruf</th><th class="text-center" width="8%">Bobot</th><th class="text-center" width="10%">Mutu</th></tr>
+        <tr><th class="text-center" width="5%">No</th><th width="13%">Kode Modul</th><th width="38%">Modul Kursus</th><th class="text-center" width="7%">Unit</th><th class="text-center" width="11%">Skor</th><th class="text-center" width="8%">Predikat</th><th class="text-center" width="8%">Indeks</th><th class="text-center" width="10%">Poin</th></tr>
         </thead>
         <tbody>
         <?php $no = 1; foreach ($khs['items'] as $it): ?>
@@ -53,20 +57,20 @@
             </tr>
         <?php endforeach; ?>
         <tr>
-            <td colspan="3" class="text-right"><strong>Total SKS / Total Mutu</strong></td>
+            <td colspan="3" class="text-right"><strong>Total Unit Modul / Total Poin</strong></td>
             <td class="text-center"><strong><?= $khs['total_credits'] ?></strong></td>
-            <td colspan="3" class="text-right"><strong>IPS Semester: <?= number_format($khs['ips'], 2) ?></strong></td>
+            <td colspan="3" class="text-right"><strong>Rata-rata Skor Batch: <?= number_format($batchScore100, 1) ?> / 100</strong></td>
             <td class="text-center"><strong><?= number_format($khs['total_quality_points'], 2) ?></strong></td>
         </tr>
         </tbody>
     </table>
 
-    <p><strong>Maksimal Pengambilan SKS Semester Berikutnya:</strong> <?= $khs['max_next_credits'] ?> SKS.</p>
+    <p><strong>Keterangan:</strong> Nilai evaluasi Tugas Mandiri &amp; Proyek Akhir ini merupakan dasar penerbitan Sertifikat Kompetensi Digital Ruang Belajar.</p>
 
     <table class="sign">
         <tr>
-            <td>Mengetahui,<br>Ketua Program Studi<br><br><br><br><u><?= e($student['kaprodi_name'] ?: '....................') ?></u></td>
-            <td>Jakarta, <?= e(format_date_id(date('Y-m-d'))) ?><br>Dosen Wali<br><br><br><br><u><?= e($student['advisor_name'] ?: '....................') ?></u><br>NIDN. <?= e($student['advisor_nidn'] ?: '-') ?></td>
+            <td>Mengetahui,<br>Kepala Akademi<br><br><br><br><u><?= e($student['kaprodi_name'] ?: '....................') ?></u></td>
+            <td>Jakarta, <?= e(format_date_id(date('Y-m-d'))) ?><br>Mentor Pembimbing<br><br><br><br><u><?= e($student['advisor_name'] ?: '....................') ?></u><br>ID Tutor: <?= e($student['advisor_nidn'] ?: '-') ?></td>
         </tr>
     </table>
 </body>

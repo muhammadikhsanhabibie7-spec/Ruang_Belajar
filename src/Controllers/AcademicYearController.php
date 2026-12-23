@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 
 /**
- * SIAKAD Digital — Politeknik LP3I Jakarta (Kampus Pengembangan)
+ * Ruang Belajar — Nonformal UP SKILLING Online Academy & LMS
  *
  * @author    Muhammad Ikhsan Habibie
  * @copyright Copyright (c) 2026 Muhammad Ikhsan Habibie. All Rights Reserved.
- * @license   Proprietary — Hak Cipta Dilindungi Undang-Undang.
  */
 namespace App\Controllers;
 
@@ -32,7 +31,7 @@ class AcademicYearController
         )->fetchAll();
 
         return View::render('academic_years/index', [
-            'title' => 'Manajemen Tahun Akademik',
+            'title' => 'Manajemen Periode Batch',
             'years' => $years,
         ]);
     }
@@ -40,7 +39,7 @@ class AcademicYearController
     public function create(): string
     {
         return View::render('academic_years/form', [
-            'title' => 'Tambah Tahun Akademik',
+            'title' => 'Tambah Periode Batch',
             'year' => null,
         ]);
     }
@@ -49,11 +48,11 @@ class AcademicYearController
     {
         $year = $this->find((int) $id);
         if (!$year) {
-            Flash::set('danger', 'Tahun akademik tidak ditemukan.');
+            Flash::set('danger', 'Periode batch tidak ditemukan.');
             redirect('/academic-years');
         }
         return View::render('academic_years/form', [
-            'title' => 'Edit Tahun Akademik',
+            'title' => 'Edit Periode Batch',
             'year' => $year,
         ]);
     }
@@ -72,7 +71,7 @@ class AcademicYearController
     {
         $year = $this->find((int) $id);
         if (!$year) {
-            Flash::set('danger', 'Tahun akademik tidak ditemukan.');
+            Flash::set('danger', 'Periode batch tidak ditemukan.');
             redirect('/academic-years');
         }
 
@@ -81,7 +80,7 @@ class AcademicYearController
             $pdo->prepare('UPDATE academic_years SET is_active = 1 WHERE id = :id')->execute([':id' => (int) $id]);
         });
 
-        Flash::set('success', "{$year['name']} sekarang menjadi Tahun Akademik Aktif.");
+        Flash::set('success', "{$year['name']} sekarang menjadi Periode Batch Aktif.");
         redirect('/academic-years');
     }
 
@@ -89,20 +88,20 @@ class AcademicYearController
     {
         $year = $this->find((int) $id);
         if (!$year) {
-            Flash::set('danger', 'Tahun akademik tidak ditemukan.');
+            Flash::set('danger', 'Periode batch tidak ditemukan.');
             redirect('/academic-years');
         }
         if ((int) $year['is_active'] === 1) {
-            Flash::set('danger', 'Tahun akademik yang sedang aktif tidak dapat dihapus.');
+            Flash::set('danger', 'Periode batch yang sedang aktif tidak dapat dihapus.');
             redirect('/academic-years');
         }
 
         try {
             $pdo = Database::getConnection();
             $pdo->prepare('DELETE FROM academic_years WHERE id = :id')->execute([':id' => (int) $id]);
-            Flash::set('success', 'Tahun akademik berhasil dihapus.');
+            Flash::set('success', 'Periode batch berhasil dihapus.');
         } catch (\Throwable $e) {
-            Flash::set('danger', 'Tahun akademik tidak dapat dihapus karena sudah memiliki jadwal atau data KRS.');
+            Flash::set('danger', 'Periode batch tidak dapat dihapus karena sudah memiliki jadwal kelas atau peserta.');
         }
         redirect('/academic-years');
     }
@@ -120,21 +119,21 @@ class AcademicYearController
             'krs_start_date' => 'required|date',
             'krs_end_date' => 'required|date',
         ], [
-            'code' => 'Kode Tahun Akademik',
-            'name' => 'Nama Tahun Akademik',
-            'semester_type' => 'Jenis Semester',
+            'code' => 'Kode Batch',
+            'name' => 'Nama Periode Batch',
+            'semester_type' => 'Gelombang Batch',
             'start_date' => 'Tanggal Mulai',
             'end_date' => 'Tanggal Selesai',
-            'krs_start_date' => 'Mulai Pengisian KRS',
-            'krs_end_date' => 'Batas Akhir Pengisian KRS',
+            'krs_start_date' => 'Mulai Pendaftaran Batch',
+            'krs_end_date' => 'Batas Akhir Pendaftaran Batch',
         ]);
 
         if (empty($errors)) {
             if ($_POST['end_date'] <= $_POST['start_date']) {
-                $errors['end_date'] = 'Tanggal selesai perkuliahan harus setelah tanggal mulai.';
+                $errors['end_date'] = 'Tanggal selesai program harus setelah tanggal mulai.';
             }
             if ($_POST['krs_end_date'] < $_POST['krs_start_date']) {
-                $errors['krs_end_date'] = 'Batas akhir KRS tidak boleh lebih awal dari tanggal mulai KRS.';
+                $errors['krs_end_date'] = 'Batas akhir pendaftaran tidak boleh lebih awal dari tanggal mulai.';
             }
         }
 
@@ -146,7 +145,7 @@ class AcademicYearController
         }
         $stmtDup->execute($paramsDup);
         if ($stmtDup->fetch()) {
-            $errors['code'] = 'Kode tahun akademik sudah terdaftar.';
+            $errors['code'] = 'Kode periode batch sudah terdaftar.';
         }
 
         if (!empty($errors)) {
@@ -194,7 +193,7 @@ class AcademicYearController
             }
         });
 
-        Flash::set('success', $id ? 'Tahun akademik berhasil diperbarui.' : 'Tahun akademik baru berhasil ditambahkan.');
+        Flash::set('success', $id ? 'Periode batch berhasil diperbarui.' : 'Periode batch baru berhasil ditambahkan.');
         redirect('/academic-years');
     }
 

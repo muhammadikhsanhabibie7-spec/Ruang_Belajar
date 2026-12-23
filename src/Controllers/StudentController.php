@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 
 /**
- * SIAKAD Digital — Politeknik LP3I Jakarta (Kampus Pengembangan)
+ * Ruang Belajar — Nonformal UP SKILLING Online Academy & LMS
  *
  * @author    Muhammad Ikhsan Habibie
  * @copyright Copyright (c) 2026 Muhammad Ikhsan Habibie. All Rights Reserved.
- * @license   Proprietary — Hak Cipta Dilindungi Undang-Undang.
  */
 namespace App\Controllers;
 
@@ -70,7 +69,7 @@ class StudentController
         $prodis = $pdo->query('SELECT id, code, name FROM study_programs ORDER BY name')->fetchAll();
 
         return View::render('students/index', [
-            'title' => 'Manajemen Data Mahasiswa',
+            'title' => 'Manajemen Peserta Kursus',
             'students' => $students,
             'prodis' => $prodis,
             'filters' => [
@@ -119,11 +118,11 @@ class StudentController
         }
 
         ExcelExporter::download(
-            'Data_Mahasiswa_' . date('Ymd') . '.xlsx',
-            'Data Mahasiswa',
-            ['No', 'NIM', 'Nama Lengkap', 'Program Studi', 'Angkatan', 'Semester', 'Status', 'Dosen Wali', 'Email', 'Telepon'],
+            'Data_Peserta_Kursus_' . date('Ymd') . '.xlsx',
+            'Data Peserta',
+            ['No', 'ID Peserta', 'Nama Lengkap', 'Akademi / Jalur Skill', 'Tahun Gabung', 'Tahap', 'Status', 'Mentor Pembimbing', 'Email', 'WhatsApp'],
             $rows,
-            ['LAPORAN DATA MAHASISWA - SIAKAD DIGITAL', 'Tanggal Cetak: ' . format_date_id(date('Y-m-d'))]
+            ['LAPORAN DATA PESERTA KURSUS - RUANG BELAJAR UP SKILLING', 'Tanggal Cetak: ' . format_date_id(date('Y-m-d'))]
         );
     }
 
@@ -136,7 +135,7 @@ class StudentController
     {
         $student = $this->findStudent((int) $id);
         if (!$student) {
-            Flash::set('danger', 'Data mahasiswa tidak ditemukan.');
+            Flash::set('danger', 'Data peserta tidak ditemukan.');
             redirect('/students');
         }
         return $this->renderForm($student);
@@ -146,7 +145,7 @@ class StudentController
     {
         $student = $this->findStudent((int) $id);
         if (!$student) {
-            Flash::set('danger', 'Data mahasiswa tidak ditemukan.');
+            Flash::set('danger', 'Data peserta tidak ditemukan.');
             redirect('/students');
         }
 
@@ -154,7 +153,7 @@ class StudentController
         $transcript = $gradeService->getTranscriptData((int) $id);
 
         return View::render('students/show', [
-            'title' => 'Detail Mahasiswa - ' . $student['nim'],
+            'title' => 'Profil Peserta - ' . $student['nim'],
             'student' => $student,
             'transcript' => $transcript,
         ]);
@@ -174,16 +173,16 @@ class StudentController
     {
         $student = $this->findStudent((int) $id);
         if (!$student) {
-            Flash::set('danger', 'Data mahasiswa tidak ditemukan.');
+            Flash::set('danger', 'Data peserta tidak ditemukan.');
             redirect('/students');
         }
 
         try {
             $pdo = Database::getConnection();
             $pdo->prepare('DELETE FROM users WHERE id = :id')->execute([':id' => $student['user_id']]);
-            Flash::set('success', "Data mahasiswa {$student['nim']} ({$student['full_name']}) berhasil dihapus.");
+            Flash::set('success', "Data peserta {$student['nim']} ({$student['full_name']}) berhasil dihapus.");
         } catch (\Throwable $e) {
-            Flash::set('danger', 'Mahasiswa tidak dapat dihapus karena masih memiliki riwayat transaksi akademik. Ubah status ke nonaktif.');
+            Flash::set('danger', 'Peserta tidak dapat dihapus karena masih memiliki riwayat kursus/evaluasi. Ubah status ke nonaktif.');
         }
         redirect('/students');
     }
@@ -193,7 +192,7 @@ class StudentController
         $pdo = Database::getConnection();
         $existing = $id ? $this->findStudent($id) : null;
         if ($id && !$existing) {
-            Flash::set('danger', 'Data mahasiswa tidak ditemukan.');
+            Flash::set('danger', 'Data peserta tidak ditemukan.');
             redirect('/students');
         }
 
@@ -215,12 +214,12 @@ class StudentController
 
         $validator = new Validator();
         $errors = $validator->validate($_POST, $rules, [
-            'nim' => 'NIM',
+            'nim' => 'ID Peserta',
             'full_name' => 'Nama Lengkap',
             'email' => 'Email',
-            'study_program_id' => 'Program Studi',
-            'entry_year' => 'Tahun Masuk',
-            'current_semester' => 'Semester Saat Ini',
+            'study_program_id' => 'Akademi / Jalur Skill',
+            'entry_year' => 'Tahun Gabung',
+            'current_semester' => 'Tahap / Level',
             'status' => 'Status',
             'gender' => 'Jenis Kelamin',
             'password' => 'Kata Sandi',
@@ -229,7 +228,7 @@ class StudentController
         $nim = trim((string) ($_POST['nim'] ?? ''));
         $email = trim((string) ($_POST['email'] ?? ''));
 
-        // Cek keunikan NIM, Username (=NIM), dan Email
+        // Cek keunikan ID Peserta, Username, dan Email
         $stmtDupNim = $pdo->prepare('SELECT id FROM students WHERE nim = :nim' . ($id ? ' AND id <> :id' : ''));
         $paramsNim = [':nim' => $nim];
         if ($id) {
@@ -237,7 +236,7 @@ class StudentController
         }
         $stmtDupNim->execute($paramsNim);
         if ($stmtDupNim->fetch()) {
-            $errors['nim'] = 'NIM sudah terdaftar pada mahasiswa lain.';
+            $errors['nim'] = 'ID Peserta sudah terdaftar pada peserta lain.';
         }
 
         $userId = $existing ? (int) $existing['user_id'] : null;
@@ -248,7 +247,7 @@ class StudentController
         }
         $stmtDupUser->execute($paramsUser);
         if ($stmtDupUser->fetch()) {
-            $errors['email'] = 'Email atau username NIM sudah digunakan oleh akun lain.';
+            $errors['email'] = 'Email atau username ID Peserta sudah digunakan oleh akun lain.';
         }
 
         if (!empty($errors)) {
@@ -332,7 +331,7 @@ class StudentController
             }
         });
 
-        Flash::set('success', $id ? 'Data mahasiswa berhasil diperbarui.' : 'Data mahasiswa dan akun berhasil ditambahkan.');
+        Flash::set('success', $id ? 'Data peserta berhasil diperbarui.' : 'Data peserta dan akun berhasil ditambahkan.');
         redirect('/students');
     }
 
@@ -368,7 +367,7 @@ class StudentController
         )->fetchAll();
 
         return View::render('students/form', [
-            'title' => $student ? 'Edit Data Mahasiswa' : 'Tambah Mahasiswa Baru',
+            'title' => $student ? 'Edit Data Peserta' : 'Tambah Peserta Baru',
             'student' => $student,
             'prodis' => $prodis,
             'lecturers' => $lecturers,

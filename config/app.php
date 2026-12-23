@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Ruang Belajar — Platform Les Privat Kuliah & Portal Pembelajaran Mahasiswa
+ * Ruang Belajar — Platform Pendidikan Nonformal UP SKILLING Online Academy & LMS
  *
  * @author    Muhammad Ikhsan Habibie
  * @copyright Copyright (c) 2026 Muhammad Ikhsan Habibie. All Rights Reserved.
