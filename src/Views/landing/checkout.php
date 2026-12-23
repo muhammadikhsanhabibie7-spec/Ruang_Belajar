@@ -327,10 +327,10 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
                             <?php endif; ?>
                         </div>
 
-                        <!-- PENANDA PESANAN ANTI-TERTUKAR (COURSE + TIER + URUTAN) -->
+                        <!-- KODE REFERENSI PESANAN (COURSE + TIER + NOMOR SERI) -->
                         <div class="mt-3 p-3 rounded-4" style="background:rgba(255,255,255,0.10);border:1px dashed rgba(251,191,36,0.65);">
                             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
-                                <span class="small fw-bold text-warning"><i class="bi bi-tag-fill me-1"></i>PENANDA PESANAN ANTI-TERTUKAR</span>
+                                <span class="small fw-bold text-warning"><i class="bi bi-tag-fill me-1"></i>KODE REFERENSI PESANAN</span>
                                 <span id="sumTierPill" class="badge rounded-pill fw-bold" style="background:#fef3c7;color:#92400e;">T2 &bull; Standard + Live</span>
                             </div>
                             <div class="font-monospace fw-bold text-white" style="font-size:0.9rem;" id="sumOrderMarker">
@@ -338,7 +338,7 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
                             </div>
                             <div class="small text-white-50 mt-1" style="font-size:0.74rem;">
                                 Kode Invoice: <code class="text-info" id="sumInvoicePreview">RB-<?= e(preg_replace('/[^A-Z0-9]/', '', strtoupper((string) ($activeCourse['code'] ?? 'IT01')))) ?>-T2-<?= date('Ymd') ?>-XXXXX</code><br>
-                                Meski membeli kursus yang sama berkali-kali, setiap pesanan diberi <strong>kode Tier + nomor urut (#01, #02, ...)</strong> agar tidak pernah tertukar di sistem.
+                                Tercatat otomatis pada riwayat pendaftaran &amp; akun peserta Anda.
                             </div>
                         </div>
                     </div>
@@ -373,7 +373,7 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
                             <i class="bi bi-bag-plus-fill text-primary me-2"></i>2. Tambah Pesanan Kursus ke Akun Anda
                         </h2>
                         <p class="text-muted small mb-3">
-                            Pesanan baru ini akan dicatat terpisah dengan <strong>Penanda Pesanan &amp; Kode Tier unik</strong> pada akun aktif Anda, sehingga pesanan kursus lama dan baru tidak akan tertukar.
+                            Pesanan baru ini akan dicatat terpisah dengan <strong>Kode Referensi Pesanan &amp; Kode Tier unik</strong> pada akun aktif Anda, sehingga riwayat kelas lama dan baru tetap tersusun rapi.
                         </p>
 
                         <div class="alert alert-primary border-primary-subtle rounded-4 d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
@@ -409,10 +409,10 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
                             <div class="col-12 pt-2">
                                 <div class="alert alert-success bg-success-subtle border-success-subtle small mb-3">
                                     <i class="bi bi-tag-fill me-1"></i>
-                                    Pesanan baru akan langsung diterbitkan dengan <strong>Penanda Pesanan unik (Kursus + Tier + Nomor Urut)</strong> dan langsung muncul di <strong>Daftar Pesanan Aktif</strong> pada Beranda Belajar Anda.
+                                    Pesanan baru akan langsung diterbitkan dengan <strong>Kode Referensi Pesanan unik (Kursus + Tier + Nomor Seri)</strong> dan otomatis tampil di <strong>Daftar Pesanan Saya</strong> pada Beranda Belajar Anda.
                                 </div>
                                 <button type="submit" class="btn btn-activate w-100">
-                                    <i class="bi bi-shield-check me-2"></i>Konfirmasi &amp; Tambahkan Pesanan Bertanda ke Akun Saya <i class="bi bi-arrow-right ms-1"></i>
+                                    <i class="bi bi-shield-check me-2"></i>Konfirmasi &amp; Tambahkan Pesanan ke Akun Saya <i class="bi bi-arrow-right ms-1"></i>
                                 </button>
                             </div>
                         </div>
@@ -496,7 +496,7 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
                         <div class="col-12 pt-2">
                             <div class="alert alert-success bg-success-subtle border-success-subtle small mb-3">
                                 <i class="bi bi-info-circle-fill me-1"></i>
-                                Begitu pendaftaran dikonfirmasi, akun peserta UP SKILLING langsung diaktifkan dengan <strong>Penanda Pesanan &amp; Kode Tier unik</strong> lalu diarahkan ke Halaman Login.
+                                Begitu pendaftaran dikonfirmasi, akun peserta UP SKILLING langsung diaktifkan dengan <strong>Kode Referensi Pesanan &amp; Kode Invoice resmi</strong> lalu diarahkan ke Halaman Login.
                             </div>
                             <button type="submit" class="btn btn-activate w-100">
                                 <i class="bi bi-shield-check me-2"></i>Konfirmasi Pembayaran &amp; Daftar UP SKILLING <i class="bi bi-arrow-right ms-1"></i>

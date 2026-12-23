@@ -868,7 +868,7 @@ class LandingController
             ],
             [
                 'q' => 'Apakah setelah mendaftar kursus saya langsung mendapatkan akses Portal Peserta & LMS?',
-                'a' => 'Ya! Begitu kamu menyelesaikan formulir pendaftaran kursus & memilih tier (Self-Paced, Standard + Live Webinar, atau Mentoring), sistem langsung mengaktifkan akun peserta, menerbitkan Kode Invoice & Penanda Pesanan unik, dan mengarahkanmu ke Login Peserta.',
+                'a' => 'Ya! Begitu kamu menyelesaikan formulir pendaftaran kursus & memilih tier (Self-Paced, Standard + Live Webinar, atau Mentoring), sistem langsung mengaktifkan akun peserta, menerbitkan Kode Invoice & Kode Referensi Pesanan unik, dan mengarahkanmu ke Login Peserta.',
             ],
             [
                 'q' => 'Bagaimana sistem penilaian di Ruang Belajar? Apakah ada ujian formal?',
@@ -1334,7 +1334,7 @@ class LandingController
         if ($useExistingAccount) {
             Flash::set(
                 'success',
-                'Pesanan baru berhasil ditambahkan! Penanda Pesanan: ' . $orderMarker
+                'Pesanan baru berhasil ditambahkan! Kode Referensi: ' . $orderMarker
                 . ' • Kode Invoice: ' . $invoiceCode
                 . ' • Program: ' . $courseSummary
                 . ' • Kuota: ' . $totalSessions . ' Sesi.'
@@ -1351,7 +1351,7 @@ class LandingController
         Flash::setOld(['identifier' => $username]);
         Flash::set(
             'success',
-            'Pendaftaran UP SKILLING berhasil diaktifkan! Penanda Pesanan: ' . $orderMarker
+            'Pendaftaran UP SKILLING berhasil diaktifkan! Kode Referensi: ' . $orderMarker
             . ' • Kode Invoice: ' . $invoiceCode
             . ' • Program: ' . $courseSummary
             . ' • ID Peserta: ' . $nim
@@ -1504,12 +1504,12 @@ class LandingController
             ],
             [
                 'key' => 'paket',
-                'label' => '3 Tier Kursus, Penanda Pesanan & Pembayaran',
+                'label' => '3 Tier Kursus, Kode Referensi & Pembayaran',
                 'icon' => 'bi-wallet2',
                 'color' => 'warning',
                 'items' => [
                     ['q' => 'Apa perbedaan 3 Tier di setiap kursus UP SKILLING (Self-Paced, Standard, Mentoring)?', 'a' => 'Setiap dari 40 kursus UP SKILLING memiliki 3 pilihan tier: (1) Self-Paced Learning untuk akses video HD 24/7, modul PDF, Tugas Mandiri & Sertifikat Digital; (2) Standard + Live Webinar dengan tambahan sesi tatap muka online rutin & review tugas; (3) Mentoring Kelas Kecil (maks. 8 peserta) dengan pendampingan intensif & bedah Proyek Akhir 1-on-1.'],
-                    ['q' => 'Bagaimana jika saya membeli kursus yang sama lebih dari sekali? Apakah pesanan bisa tertukar?', 'a' => 'Tidak akan tertukar! Sistem otomatis memberi Penanda Pesanan Anti-Tertukar yang menggabungkan kode kursus, kode tier, dan nomor urut pesanan (contoh: [IT-04 | T3-MENTORING #01], #02) serta kode invoice terstruktur (RB-IT04-T3-YYYYMMDD-XXXXX) yang tersimpan di database.'],
+                    ['q' => 'Bagaimana jika saya membeli kursus yang sama lebih dari sekali?', 'a' => 'Setiap transaksi otomatis mendapatkan Kode Referensi Pesanan unik yang menggabungkan kode kursus, kode tier, dan nomor seri (contoh: [IT-04 | T3-MENTORING #01], #02) beserta kode invoice terstruktur (RB-IT04-T3-YYYYMMDD-XXXXX) yang tersimpan di database, sehingga seluruh riwayat kelas tercatat terpisah dan rapi.'],
                     ['q' => 'Metode pembayaran apa saja yang didukung?', 'a' => 'Kami menerima QRIS Instant, Transfer Virtual Account BCA, Transfer Virtual Account Mandiri, serta E-Wallet (GoPay, OVO, DANA). Aktivasi akun Portal Peserta & ruang kelas UP SKILLING berjalan instan setelah konfirmasi.'],
                 ],
             ],

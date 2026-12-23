@@ -102,7 +102,7 @@ $activeYear = $data['activeYear'] ?? null;
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead>
-                <tr><th>Penanda &amp; Kode Pesanan</th><th>Peserta</th><th>Kursus UP SKILLING &amp; Tier</th><th>Mode &amp; Bayar</th><th>Kuota &amp; Nominal</th><th>Status</th></tr>
+                <tr><th>Kode Referensi &amp; Invoice</th><th>Peserta</th><th>Kursus UP SKILLING &amp; Tier</th><th>Mode &amp; Bayar</th><th>Kuota &amp; Nominal</th><th>Status</th></tr>
                 </thead>
                 <tbody>
                 <?php if (empty($data['recentSubscriptions'])): ?>
@@ -394,10 +394,10 @@ $activeYear = $data['activeYear'] ?? null;
     <?php endif; ?>
 
     <?php if (!empty($allSubs)): ?>
-        <!-- DAFTAR PESANAN & PENANDA PAKET AKTIF (ANTI-TERTUKAR MESKI KURSUS SAMA) -->
+        <!-- DAFTAR PESANAN & KODE REFERENSI PAKET AKTIF -->
         <div class="card card-modern mb-4">
             <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <span><i class="bi bi-tags-fill text-primary me-2"></i>Daftar Pesanan &amp; Penanda Paket Saya (<?= count($allSubs) ?> Pesanan)</span>
+                <span><i class="bi bi-tags-fill text-primary me-2"></i>Daftar Pesanan &amp; Kode Referensi Saya (<?= count($allSubs) ?> Pesanan)</span>
                 <a href="<?= e(url('/beli-paket')) ?>" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold">
                     <i class="bi bi-plus-circle me-1"></i>Beli Kursus / Tier Baru
                 </a>
@@ -405,7 +405,7 @@ $activeYear = $data['activeYear'] ?? null;
             <div class="table-responsive">
                 <table class="table table-sm table-hover align-middle mb-0">
                     <thead class="table-light">
-                        <tr><th>Penanda Pesanan</th><th>Kode Invoice</th><th>Kursus UP SKILLING</th><th>Tier Layanan</th><th>Sisa Sesi</th><th>Nominal</th></tr>
+                        <tr><th>Kode Referensi</th><th>Kode Invoice</th><th>Kursus UP SKILLING</th><th>Tier Layanan</th><th>Sisa Sesi</th><th>Nominal</th></tr>
                     </thead>
                     <tbody>
                     <?php foreach ($allSubs as $idxOrder => $os): ?>

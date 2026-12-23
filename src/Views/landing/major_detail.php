@@ -811,7 +811,7 @@ $videoFile = in_array(strtoupper((string) $major['code']), ['TI', 'SI', 'MI', 'D
             ['num' => '1', 'icon' => 'bi-ui-checks-grid', 'title' => 'Pilih Kursus & Tier', 'desc' => 'Pilih program ' . $major['name'] . ' dan tentukan tier belajar (Self-Paced, Standard + Live Webinar, atau Mentoring Kelas Kecil).'],
             ['num' => '2', 'icon' => 'bi-person-vcard-fill', 'title' => 'Lengkapi Formulir Peserta', 'desc' => 'Isi nama lengkap (untuk Sertifikat Digital), instansi/profesi, username, Gmail aktif, dan kata sandi.'],
             ['num' => '3', 'icon' => 'bi-credit-card-2-front-fill', 'title' => 'Pilih Mode & Pembayaran', 'desc' => 'Tentukan mode belajar (Online/Tatap Muka/Hybrid) serta metode bayar QRIS, VA BCA/Mandiri, atau E-Wallet.'],
-            ['num' => '4', 'icon' => 'bi-patch-check-fill', 'title' => 'Aktivasi & Penanda Unik', 'desc' => 'Pesanan langsung aktif otomatis dengan Kode Invoice, Penanda Tier anti-tertukar & akses ruang kelas.'],
+            ['num' => '4', 'icon' => 'bi-patch-check-fill', 'title' => 'Aktivasi & Kode Referensi', 'desc' => 'Pesanan langsung aktif otomatis dengan Kode Invoice, Kode Referensi Pesanan unik & akses ruang kelas.'],
             ['num' => '5', 'icon' => 'bi-box-arrow-in-right', 'title' => 'Langsung ke Login Peserta', 'desc' => 'Sistem otomatis mengarahkan Anda ke halaman Login Peserta dengan username yang siap digunakan.'],
             ['num' => '6', 'icon' => 'bi-laptop-fill', 'title' => 'Belajar & Raih Sertifikat!', 'desc' => 'Akses modul 8–12 pertemuan, rekaman sesi, selesaikan Tugas Mandiri & Proyek Akhir lalu unduh Sertifikat Digital PDF.'],
         ];
