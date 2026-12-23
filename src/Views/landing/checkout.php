@@ -239,22 +239,28 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
                                 <?php if (empty($group['items'])) continue; ?>
                                 <optgroup label="<?= e($group['label']) ?>">
                                     <?php foreach ($group['items'] as $uc): ?>
-                                        <?php $isSel = $activeCourse && (int) $activeCourse['id'] === (int) $uc['id']; ?>
+                                        <?php
+                                            $isSel = $activeCourse && (int) $activeCourse['id'] === (int) $uc['id'];
+                                            $lvText = trim((string) ($uc['level'] ?? 'Level ' . (int) ($uc['level_num'] ?? 1)));
+                                            $lvShort = 'L' . max(1, (int) ($uc['level_num'] ?? 1));
+                                            $hoursText = trim((string) ($uc['total_hours'] ?? '24 jam'));
+                                            $accessText = trim((string) ($uc['access_days'] ?? '90–180 hari'));
+                                        ?>
                                         <option value="<?= (int) $uc['id'] ?>"
                                                 <?= $isSel ? 'selected' : '' ?>
-                                                data-code="<?= e($uc['code']) ?>"
-                                                data-title="<?= e($uc['title']) ?>"
-                                                data-academy="<?= e($uc['academy_short'] ?? $acCode) ?>"
-                                                data-dept="<?= e($uc['department']) ?>"
-                                                data-level="<?= e($uc['level_code'] . ' ' . $uc['level_name']) ?>"
-                                                data-hours="<?= (int) $uc['duration_hours'] ?>"
-                                                data-sessions="<?= (int) $uc['duration_sessions'] ?>"
-                                                data-access="<?= (int) $uc['access_days'] ?>"
-                                                data-kids="<?= (int) $uc['is_kids'] ?>"
-                                                data-p-self="<?= (int) $uc['price_self_paced'] ?>"
-                                                data-p-std="<?= (int) $uc['price_standard'] ?>"
-                                                data-p-ment="<?= (int) $uc['price_mentoring'] ?>">
-                                            [<?= e($uc['code']) ?>] <?= e($uc['title']) ?> (<?= e($uc['level_code']) ?> &bull; <?= (int) $uc['duration_sessions'] ?> Sesi)
+                                                data-code="<?= e((string) $uc['code']) ?>"
+                                                data-title="<?= e((string) $uc['title']) ?>"
+                                                data-academy="<?= e((string) ($uc['academy_short'] ?? $acCode)) ?>"
+                                                data-dept="<?= e((string) ($uc['department'] ?? '')) ?>"
+                                                data-level="<?= e($lvText) ?>"
+                                                data-hours="<?= e($hoursText) ?>"
+                                                data-sessions="<?= (int) ($uc['duration_sessions'] ?? 8) ?>"
+                                                data-access="<?= e($accessText) ?>"
+                                                data-kids="<?= (int) ($uc['is_kids'] ?? 0) ?>"
+                                                data-p-self="<?= (int) ($uc['price_self_paced'] ?? 0) ?>"
+                                                data-p-std="<?= (int) ($uc['price_standard'] ?? 0) ?>"
+                                                data-p-ment="<?= (int) ($uc['price_mentoring'] ?? 0) ?>">
+                                            [<?= e((string) $uc['code']) ?>] <?= e((string) $uc['title']) ?> (<?= e($lvShort) ?> &bull; <?= (int) ($uc['duration_sessions'] ?? 8) ?> Sesi)
                                         </option>
                                     <?php endforeach; ?>
                                 </optgroup>
@@ -262,9 +268,9 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
                         </select>
                         <?php if ($activeCourse): ?>
                             <div class="d-flex flex-wrap gap-1 mt-2" id="courseMetaPills">
-                                <span class="course-meta-pill"><i class="bi bi-layers"></i><span id="metaLevel"><?= e($activeCourse['level_code'] . ' ' . $activeCourse['level_name']) ?></span></span>
-                                <span class="course-meta-pill"><i class="bi bi-clock"></i><span id="metaDur"><?= (int) $activeCourse['duration_hours'] ?> Jam &bull; <?= (int) $activeCourse['duration_sessions'] ?> Sesi</span></span>
-                                <span class="course-meta-pill"><i class="bi bi-calendar-range"></i><span id="metaAccess">Akses <?= (int) $activeCourse['access_days'] ?> Hari</span></span>
+                                <span class="course-meta-pill"><i class="bi bi-layers"></i><span id="metaLevel"><?= e((string) ($activeCourse['level'] ?? 'Level ' . (int) ($activeCourse['level_num'] ?? 1))) ?></span></span>
+                                <span class="course-meta-pill"><i class="bi bi-clock"></i><span id="metaDur"><?= e((string) ($activeCourse['total_hours'] ?? '24 jam')) ?> &bull; <?= (int) ($activeCourse['duration_sessions'] ?? 8) ?> Sesi</span></span>
+                                <span class="course-meta-pill"><i class="bi bi-calendar-range"></i><span id="metaAccess">Akses <?= e((string) ($activeCourse['access_days'] ?? '90–180 hari')) ?></span></span>
                             </div>
                         <?php endif; ?>
                     </div>
@@ -317,7 +323,7 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
                         <div class="small text-info mt-1" id="sumTierMeta">
                             <?= e($tierMeta[$activeTier]['name'] ?? 'Standard + Live Webinar') ?>
                             <?php if ($activeCourse): ?>
-                                &bull; <?= (int) $activeCourse['duration_sessions'] ?> Sesi (<?= (int) $activeCourse['duration_hours'] ?> Jam)
+                                &bull; <?= (int) ($activeCourse['duration_sessions'] ?? 8) ?> Sesi (<?= e((string) ($activeCourse['total_hours'] ?? '24 jam')) ?>)
                             <?php endif; ?>
                         </div>
 
@@ -339,7 +345,7 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
 
                     <div class="d-flex justify-content-between small mb-2">
                         <span class="text-white-50">Masa Akses Portal &amp; Rekaman</span>
-                        <span class="text-white fw-semibold" id="sumAccessDays"><?= (int) ($activeCourse['access_days'] ?? 120) ?> Hari</span>
+                        <span class="text-white fw-semibold" id="sumAccessDays"><?= e((string) ($activeCourse['access_days'] ?? '90–180 hari')) ?></span>
                     </div>
                     <div class="d-flex justify-content-between small mb-2">
                         <span class="text-white-50">Evaluasi &amp; Sertifikasi</span>
@@ -425,9 +431,9 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
                         </div>
 
                         <div class="col-md-6">
-                            <label for="campusOrigin" class="form-label fw-semibold">Sekolah / Kampus / Instansi / Umum <span class="text-danger">*</span></label>
+                            <label for="campusOrigin" class="form-label fw-semibold">Asal Sekolah / Instansi / Profesi <span class="text-danger">*</span></label>
                             <input type="text" class="form-control" id="campusOrigin" name="campus_origin"
-                                   value="<?= e(old('campus_origin')) ?>" placeholder="Contoh: Pelajar SMP / Politeknik LP3I / Umum" required>
+                                   value="<?= e(old('campus_origin')) ?>" placeholder="Contoh: Pelajar SMP/SMA / Fresh Graduate / Karyawan / UMKM" required>
                         </div>
 
                         <div class="col-md-6">
@@ -531,9 +537,11 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
         const elLv = document.getElementById('metaLevel');
         const elDu = document.getElementById('metaDur');
         const elAc = document.getElementById('metaAccess');
+        const hoursStr = opt.dataset.hours || '24 jam';
+        const accessStr = opt.dataset.access || '90–180 hari';
         if (elLv) elLv.textContent = opt.dataset.level || '';
-        if (elDu) elDu.textContent = (opt.dataset.hours || '24') + ' Jam • ' + (opt.dataset.sessions || '8') + ' Sesi';
-        if (elAc) elAc.textContent = 'Akses ' + (opt.dataset.access || '120') + ' Hari';
+        if (elDu) elDu.textContent = hoursStr + ' • ' + (opt.dataset.sessions || '8') + ' Sesi';
+        if (elAc) elAc.textContent = 'Akses ' + accessStr;
 
         let activeTier = 'standard';
         let activeTierName = 'Standard + Live Webinar';
@@ -559,8 +567,8 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
         }[activeTier] || { short: 'T2', marker: 'T2-STANDARD', label: 'T2 • Standard + Live', bg: '#fef3c7', fg: '#92400e' };
 
         document.getElementById('sumCourseTitle').textContent = cCode + ' — ' + (opt.dataset.title || '');
-        document.getElementById('sumTierMeta').textContent = activeTierName + ' • ' + (opt.dataset.sessions || '8') + ' Sesi (' + (opt.dataset.hours || '24') + ' Jam)';
-        document.getElementById('sumAccessDays').textContent = (opt.dataset.access || '120') + ' Hari';
+        document.getElementById('sumTierMeta').textContent = activeTierName + ' • ' + (opt.dataset.sessions || '8') + ' Sesi (' + hoursStr + ')';
+        document.getElementById('sumAccessDays').textContent = accessStr;
         document.getElementById('sumTotal').textContent = fmtRp(total);
 
         const pillEl = document.getElementById('sumTierPill');
