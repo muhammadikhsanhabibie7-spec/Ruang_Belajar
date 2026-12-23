@@ -742,6 +742,12 @@ $curStat = $mStats[$meeting] ?? [
                                                     <td>
                                                         <div class="fw-semibold"><?= e($sub['student_name']) ?></div>
                                                         <code><?= e($sub['nim']) ?></code>
+                                                        <?php if (!empty($sub['tier_code']) || !empty($sub['selected_tier'])): ?>
+                                                            <div class="mt-1"><?= rb_tier_badge($sub['tier_code'] ?? '', $sub['selected_tier'] ?? '') ?></div>
+                                                        <?php endif; ?>
+                                                        <?php if (!empty($sub['order_marker'])): ?>
+                                                            <div class="mt-1"><span class="badge bg-dark font-monospace" style="font-size:0.68rem;"><?= e($sub['order_marker']) ?></span></div>
+                                                        <?php endif; ?>
                                                     </td>
                                                     <td class="small">
                                                         <a href="<?= e(url('/elearning/submissions/' . $sub['id'] . '/download')) ?>" class="btn btn-sm btn-outline-primary mb-1">

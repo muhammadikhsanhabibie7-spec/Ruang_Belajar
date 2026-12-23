@@ -83,45 +83,56 @@ $activeYear = $data['activeYear'] ?? null;
         </div>
     </div>
 
+    <?php $admTierFilter = (string) ($data['tierFilter'] ?? ''); ?>
     <div class="card card-modern mb-4">
         <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <span><i class="bi bi-bag-check-fill text-success me-2"></i>Pendaftaran Kursus UP SKILLING Terbaru (<?= (int) ($c['subscriptions_active'] ?? 0) ?> Aktif)</span>
-            <div class="d-flex flex-wrap gap-2">
-                <a href="<?= e(url('/admin/events')) ?>" class="btn btn-sm btn-primary">
+            <div>
+                <i class="bi bi-bag-check-fill text-success me-2"></i>Pendaftaran Kursus UP SKILLING Terbaru (<?= (int) ($c['subscriptions_active'] ?? 0) ?> Aktif)
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-1">
+                <a href="<?= e(url('/dashboard')) ?>" class="btn btn-sm rounded-pill <?= $admTierFilter === '' ? 'btn-dark' : 'btn-outline-secondary' ?>">Semua Tier</a>
+                <a href="<?= e(url('/dashboard?tier=T1-SP')) ?>" class="btn btn-sm rounded-pill <?= $admTierFilter === 'T1-SP' ? 'btn-info text-dark fw-bold' : 'btn-outline-secondary' ?>">T1 Self-Paced</a>
+                <a href="<?= e(url('/dashboard?tier=T2-STD')) ?>" class="btn btn-sm rounded-pill <?= $admTierFilter === 'T2-STD' ? 'btn-warning text-dark fw-bold' : 'btn-outline-secondary' ?>">T2 Standard</a>
+                <a href="<?= e(url('/dashboard?tier=T3-MNT')) ?>" class="btn btn-sm rounded-pill <?= $admTierFilter === 'T3-MNT' ? 'text-white fw-bold' : 'btn-outline-secondary' ?>" style="<?= $admTierFilter === 'T3-MNT' ? 'background:#7c3aed;border-color:#7c3aed;' : '' ?>">T3 Mentoring</a>
+                <a href="<?= e(url('/admin/events')) ?>" class="btn btn-sm btn-primary ms-1">
                     <i class="bi bi-calendar2-check me-1"></i>Workshop &amp; Seminar
-                </a>
-                <a href="<?= e(url('/trials')) ?>" class="btn btn-sm btn-outline-primary">
-                    <i class="bi bi-gift me-1"></i>Free Trial Pending <span class="badge bg-primary"><?= (int) ($c['trials_pending'] ?? 0) ?></span>
-                </a>
-                <a href="<?= e(url('/reschedule')) ?>" class="btn btn-sm btn-outline-warning text-dark">
-                    <i class="bi bi-calendar2-event me-1"></i>Reschedule Pending <span class="badge bg-warning text-dark"><?= (int) ($c['reschedules_pending'] ?? 0) ?></span>
                 </a>
             </div>
         </div>
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead>
-                <tr><th>Invoice</th><th>Peserta</th><th>Akademi / Jalur</th><th>Program &amp; Tier</th><th>Mode &amp; Bayar</th><th>Nominal</th><th>Status</th></tr>
+                <tr><th>Penanda &amp; Kode Pesanan</th><th>Peserta</th><th>Kursus UP SKILLING &amp; Tier</th><th>Mode &amp; Bayar</th><th>Kuota &amp; Nominal</th><th>Status</th></tr>
                 </thead>
                 <tbody>
                 <?php if (empty($data['recentSubscriptions'])): ?>
-                    <tr><td colspan="7" class="text-center text-muted py-3">Belum ada transaksi pendaftaran kursus UP SKILLING.</td></tr>
+                    <tr><td colspan="6" class="text-center text-muted py-4">Belum ada transaksi pendaftaran pada filter Tier ini.</td></tr>
                 <?php else: foreach ($data['recentSubscriptions'] as $sub): ?>
+                    <?php
+                        $cDisp = !empty($sub['upskilling_title'])
+                            ? '[' . $sub['upskilling_code'] . '] ' . $sub['upskilling_title']
+                            : $sub['prodi_name'];
+                    ?>
                     <tr>
-                        <td><code><?= e($sub['invoice_code']) ?></code></td>
+                        <td>
+                            <?php if (!empty($sub['order_marker'])): ?>
+                                <div class="mb-1"><span class="badge bg-dark font-monospace" style="font-size:0.74rem;"><?= e($sub['order_marker']) ?></span></div>
+                            <?php endif; ?>
+                            <code style="font-size:0.78rem;"><?= e($sub['invoice_code']) ?></code>
+                        </td>
                         <td>
                             <div class="fw-semibold"><?= e($sub['student_name']) ?></div>
                             <small class="text-muted"><?= e($sub['nim']) ?><?= !empty($sub['campus_origin']) ? ' • ' . e($sub['campus_origin']) : '' ?></small>
                         </td>
-                        <td><span class="badge bg-primary-subtle text-primary border border-primary-subtle"><?= e($sub['prodi_code']) ?></span> <small><?= e($sub['prodi_name']) ?></small></td>
-                        <td class="fw-semibold">
-                            <?= e($sub['package_name']) ?>
-                            <?php if (!empty($sub['selected_tier'])): ?>
-                                <div><span class="badge bg-light text-primary border" style="font-size:0.7rem;"><?= e($sub['selected_tier']) ?></span></div>
-                            <?php endif; ?>
+                        <td>
+                            <div class="fw-semibold text-dark small mb-1"><?= e($cDisp) ?></div>
+                            <?= rb_tier_badge($sub['tier_code'] ?? '', $sub['selected_tier'] ?? '') ?>
                         </td>
                         <td><small><?= e($sub['learning_mode']) ?><br><span class="text-muted"><?= e($sub['payment_method']) ?></span></small></td>
-                        <td class="fw-bold text-success">Rp <?= number_format((int) $sub['amount_paid'], 0, ',', '.') ?></td>
+                        <td>
+                            <div class="fw-bold text-success">Rp <?= number_format((int) $sub['amount_paid'], 0, ',', '.') ?></div>
+                            <small class="text-muted"><?= (int) ($sub['remaining_sessions'] ?? 0) ?> / <?= (int) ($sub['total_sessions'] ?? 0) ?> sesi</small>
+                        </td>
                         <td><span class="badge bg-success-subtle text-success-emphasis border border-success-subtle">Aktif s.d. <?= e(format_date_id(substr((string) $sub['expires_at'], 0, 10))) ?></span></td>
                     </tr>
                 <?php endforeach; endif; ?>
@@ -304,6 +315,7 @@ $activeYear = $data['activeYear'] ?? null;
     <?php
         $tr = $data['transcript'];
         $sub = $data['subscription'] ?? null;
+        $allSubs = $data['subscriptions'] ?? ($sub ? [$sub] : []);
         $gam = $data['gamification'] ?? null;
         $evalScore = min(100, round(((float) ($tr['ipk'] ?? 0)) * 25, 1));
         $activeClassesCount = count($data['currentSchedules'] ?? []);
@@ -319,9 +331,12 @@ $activeYear = $data['activeYear'] ?? null;
                 <div class="row g-3 align-items-center">
                     <div class="col-lg-7">
                         <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                            <span class="badge bg-warning text-dark fw-bold rounded-pill px-3">
-                                <i class="bi bi-patch-check-fill me-1"></i>PROGRAM UP SKILLING AKTIF &bull; <?= e($sub['selected_tier'] ?: $sub['package_tier']) ?>
-                            </span>
+                            <?= rb_tier_badge($sub['tier_code'] ?? '', $sub['selected_tier'] ?: $sub['package_tier']) ?>
+                            <?php if (!empty($sub['order_marker'])): ?>
+                                <span class="badge bg-dark border border-warning text-warning font-monospace rounded-pill px-3">
+                                    <i class="bi bi-tag-fill me-1"></i><?= e($sub['order_marker']) ?>
+                                </span>
+                            <?php endif; ?>
                             <span class="badge rounded-pill px-3" style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.32);color:#ffffff;">
                                 Invoice: <?= e($sub['invoice_code']) ?>
                             </span>
@@ -342,6 +357,9 @@ $activeYear = $data['activeYear'] ?? null;
                         <div class="d-flex flex-wrap gap-2">
                             <a href="<?= e(url('/elearning')) ?>" class="btn btn-warning fw-bold text-dark rounded-pill px-4 btn-shimmer">
                                 <i class="bi bi-play-circle-fill me-1"></i>Masuk Ruang Kelas Saya
+                            </a>
+                            <a href="<?= e(url('/beli-paket')) ?>" class="btn btn-outline-warning btn-sm rounded-pill px-3 d-inline-flex align-items-center fw-semibold">
+                                <i class="bi bi-bag-plus-fill me-1"></i>Tambah Kursus / Upgrade Tier
                             </a>
                             <a href="<?= e(url('/certificates')) ?>" class="btn btn-outline-light btn-sm rounded-pill px-3 d-inline-flex align-items-center">
                                 <i class="bi bi-award me-1"></i>Nilai &amp; Sertifikat Digital
@@ -371,6 +389,47 @@ $activeYear = $data['activeYear'] ?? null;
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <?php if (!empty($allSubs)): ?>
+        <!-- DAFTAR PESANAN & PENANDA PAKET AKTIF (ANTI-TERTUKAR MESKI KURSUS SAMA) -->
+        <div class="card card-modern mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span><i class="bi bi-tags-fill text-primary me-2"></i>Daftar Pesanan &amp; Penanda Paket Saya (<?= count($allSubs) ?> Pesanan)</span>
+                <a href="<?= e(url('/beli-paket')) ?>" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold">
+                    <i class="bi bi-plus-circle me-1"></i>Beli Kursus / Tier Baru
+                </a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr><th>Penanda Pesanan</th><th>Kode Invoice</th><th>Kursus UP SKILLING</th><th>Tier Layanan</th><th>Sisa Sesi</th><th>Nominal</th></tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($allSubs as $idxOrder => $os): ?>
+                        <?php
+                            $osTitle = !empty($os['upskilling_title'])
+                                ? '[' . $os['upskilling_code'] . '] ' . $os['upskilling_title']
+                                : 'Program UP SKILLING — ' . $os['prodi_name'];
+                        ?>
+                        <tr>
+                            <td>
+                                <span class="badge bg-dark font-monospace" style="font-size:0.74rem;"><?= e($os['order_marker'] ?: ('#ORDER-' . (int) $os['id'])) ?></span>
+                                <?php if ($idxOrder === 0): ?>
+                                    <span class="badge bg-success-subtle text-success ms-1" style="font-size:0.66rem;">Terbaru</span>
+                                <?php endif; ?>
+                            </td>
+                            <td><code style="font-size:0.78rem;"><?= e($os['invoice_code']) ?></code></td>
+                            <td class="fw-semibold small text-dark"><?= e($osTitle) ?></td>
+                            <td><?= rb_tier_badge($os['tier_code'] ?? '', $os['selected_tier'] ?? '') ?></td>
+                            <td class="small fw-semibold"><?= (int) $os['remaining_sessions'] ?> / <?= (int) $os['total_sessions'] ?> sesi</td>
+                            <td class="fw-bold text-success small">Rp <?= number_format((int) $os['amount_paid'], 0, ',', '.') ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
             </div>
         </div>
     <?php endif; ?>

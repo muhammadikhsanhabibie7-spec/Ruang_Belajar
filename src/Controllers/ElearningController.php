@@ -205,7 +205,10 @@ class ElearningController
             $asg['time_status'] = $this->service->getAssignmentTimeStatus($asg);
             if ($canManage) {
                 $subStmt = $pdo->prepare(
-                    "SELECT sub.*, s.nim, u.full_name AS student_name, ug.full_name AS grader_name
+                    "SELECT sub.*, s.nim, u.full_name AS student_name, ug.full_name AS grader_name,
+                            (SELECT ss.tier_code FROM student_subscriptions ss WHERE ss.student_id = s.id ORDER BY ss.id DESC LIMIT 1) AS tier_code,
+                            (SELECT ss.selected_tier FROM student_subscriptions ss WHERE ss.student_id = s.id ORDER BY ss.id DESC LIMIT 1) AS selected_tier,
+                            (SELECT ss.order_marker FROM student_subscriptions ss WHERE ss.student_id = s.id ORDER BY ss.id DESC LIMIT 1) AS order_marker
                      FROM elearning_submissions sub
                      INNER JOIN students s ON s.id = sub.student_id
                      INNER JOIN users u ON u.id = s.user_id

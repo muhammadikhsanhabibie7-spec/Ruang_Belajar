@@ -938,6 +938,11 @@ class LandingController
             $selectedProdiId = (int) $majors[0]['id'];
         }
 
+        $loggedInStudent = null;
+        if (Auth::check() && (Auth::user()['role_name'] ?? '') === 'mahasiswa' && (int) (Auth::user()['student_id'] ?? 0) > 0) {
+            $loggedInStudent = Auth::user();
+        }
+
         return View::render('landing/checkout', [
             'title' => 'Pendaftaran Kursus UP SKILLING — Ruang Belajar',
             'majors' => $majors,
@@ -947,6 +952,7 @@ class LandingController
             'packages' => $packages,
             'selectedPackageId' => $selectedPackageId,
             'selectedProdiId' => $selectedProdiId,
+            'loggedInStudent' => $loggedInStudent,
         ], null);
     }
 
@@ -955,6 +961,9 @@ class LandingController
         $packageId = (int) ($_POST['package_id'] ?? 0);
         $upskillingCourseId = (int) ($_POST['upskilling_course_id'] ?? 0);
         $selectedTier = strtolower(trim((string) ($_POST['selected_tier'] ?? 'standard')));
+        if (!in_array($selectedTier, ['self_paced', 'standard', 'mentoring'], true)) {
+            $selectedTier = 'standard';
+        }
         $studyProgramId = (int) ($_POST['study_program_id'] ?? 0);
         $fullName = trim((string) ($_POST['full_name'] ?? ''));
         $campusOrigin = trim((string) ($_POST['campus_origin'] ?? 'Umum / Nonformal'));
@@ -966,6 +975,14 @@ class LandingController
         $paymentMethod = trim((string) ($_POST['payment_method'] ?? 'QRIS Instant'));
         $password = (string) ($_POST['password'] ?? '');
         $confirmPassword = (string) ($_POST['confirm_password'] ?? '');
+
+        $loggedUser = Auth::check() ? Auth::user() : null;
+        $useExistingAccount = (
+            ($_POST['existing_account'] ?? '') === '1'
+            && $loggedUser !== null
+            && ($loggedUser['role_name'] ?? '') === 'mahasiswa'
+            && (int) ($loggedUser['student_id'] ?? 0) > 0
+        );
 
         $pdo = Database::getConnection();
 
@@ -999,34 +1016,37 @@ class LandingController
             $_POST['campus_origin'] = $campusOrigin;
         }
 
-        $validator = new Validator();
-        $errors = $validator->validate($_POST, [
-            'package_id' => 'required',
-            'study_program_id' => 'required',
-            'full_name' => 'required|min:3|max:150',
-            'campus_origin' => 'required|min:2|max:150',
-            'phone' => 'required|min:8|max:30',
-            'username' => 'required|min:4|max:60',
-            'email' => 'required|email|max:120',
-            'password' => 'required|min:6|max:100',
-            'confirm_password' => 'required',
-        ], [
-            'package_id' => 'Paket Belajar',
-            'study_program_id' => 'Program UP SKILLING',
-            'full_name' => 'Nama Lengkap',
-            'campus_origin' => 'Instansi / Sekolah / Umum',
-            'phone' => 'Nomor WhatsApp',
-            'username' => 'Username Login',
-            'email' => 'Email Aktif',
-            'password' => 'Kata Sandi',
-            'confirm_password' => 'Konfirmasi Kata Sandi',
-        ]);
+        $errors = [];
+        if (!$useExistingAccount) {
+            $validator = new Validator();
+            $errors = $validator->validate($_POST, [
+                'package_id' => 'required',
+                'study_program_id' => 'required',
+                'full_name' => 'required|min:3|max:150',
+                'campus_origin' => 'required|min:2|max:150',
+                'phone' => 'required|min:8|max:30',
+                'username' => 'required|min:4|max:60',
+                'email' => 'required|email|max:120',
+                'password' => 'required|min:6|max:100',
+                'confirm_password' => 'required',
+            ], [
+                'package_id' => 'Paket Belajar',
+                'study_program_id' => 'Program UP SKILLING',
+                'full_name' => 'Nama Lengkap',
+                'campus_origin' => 'Instansi / Sekolah / Umum',
+                'phone' => 'Nomor WhatsApp',
+                'username' => 'Username Login',
+                'email' => 'Email Aktif',
+                'password' => 'Kata Sandi',
+                'confirm_password' => 'Konfirmasi Kata Sandi',
+            ]);
 
-        if ($username !== '' && !preg_match('/^[a-zA-Z0-9._-]{4,60}$/', $username)) {
-            $errors['username'] = 'Username hanya boleh huruf, angka, titik, garis bawah, atau tanda hubung (tanpa spasi).';
-        }
-        if ($password !== $confirmPassword) {
-            $errors['confirm_password'] = 'Konfirmasi kata sandi tidak sama.';
+            if ($username !== '' && !preg_match('/^[a-zA-Z0-9._-]{4,60}$/', $username)) {
+                $errors['username'] = 'Username hanya boleh huruf, angka, titik, garis bawah, atau tanda hubung (tanpa spasi).';
+            }
+            if ($password !== $confirmPassword) {
+                $errors['confirm_password'] = 'Konfirmasi kata sandi tidak sama.';
+            }
         }
 
         $allowedModes = ['Online Interaktif', 'Tatap Muka', 'Hybrid'];
@@ -1059,30 +1079,32 @@ class LandingController
             $errors['study_program_id'] = 'Jurusan kuliah wajib dipilih.';
         }
 
-        if ($username !== '') {
-            $uStmt = $pdo->prepare('SELECT id FROM users WHERE username = :u LIMIT 1');
-            $uStmt->execute([':u' => $username]);
-            if ($uStmt->fetch()) {
-                $errors['username'] = 'Username sudah terdaftar. Silakan pilih username lain atau login jika sudah punya akun.';
+        if (!$useExistingAccount) {
+            if ($username !== '') {
+                $uStmt = $pdo->prepare('SELECT id FROM users WHERE username = :u LIMIT 1');
+                $uStmt->execute([':u' => $username]);
+                if ($uStmt->fetch()) {
+                    $errors['username'] = 'Username sudah terdaftar. Silakan pilih username lain atau login jika sudah punya akun.';
+                }
             }
-        }
 
-        if ($email !== '') {
-            $eStmt = $pdo->prepare('SELECT id FROM users WHERE email = :e LIMIT 1');
-            $eStmt->execute([':e' => $email]);
-            if ($eStmt->fetch()) {
-                $errors['email'] = 'Email sudah digunakan oleh akun lain.';
+            if ($email !== '') {
+                $eStmt = $pdo->prepare('SELECT id FROM users WHERE email = :e LIMIT 1');
+                $eStmt->execute([':e' => $email]);
+                if ($eStmt->fetch()) {
+                    $errors['email'] = 'Email sudah digunakan oleh akun lain.';
+                }
             }
-        }
 
-        if ($nimInput !== '') {
-            if (strlen($nimInput) < 5 || strlen($nimInput) > 30) {
-                $errors['nim'] = 'NIM / ID Siswa minimal 5 dan maksimal 30 karakter.';
-            } else {
-                $nStmt = $pdo->prepare('SELECT id FROM students WHERE nim = :nim LIMIT 1');
-                $nStmt->execute([':nim' => $nimInput]);
-                if ($nStmt->fetch()) {
-                    $errors['nim'] = 'NIM tersebut sudah terdaftar pada sistem.';
+            if ($nimInput !== '') {
+                if (strlen($nimInput) < 5 || strlen($nimInput) > 30) {
+                    $errors['nim'] = 'ID Peserta minimal 5 dan maksimal 30 karakter.';
+                } else {
+                    $nStmt = $pdo->prepare('SELECT id FROM students WHERE nim = :nim LIMIT 1');
+                    $nStmt->execute([':nim' => $nimInput]);
+                    if ($nStmt->fetch()) {
+                        $errors['nim'] = 'ID Peserta tersebut sudah terdaftar pada sistem.';
+                    }
                 }
             }
         }
@@ -1091,11 +1113,16 @@ class LandingController
             Flash::setOld($_POST);
             Flash::setErrors($errors);
             $qs = [];
-            if ($package && !empty($package['slug'])) {
-                $qs[] = 'paket=' . urlencode((string) $package['slug']);
-            }
-            if ($studyProgramId > 0) {
-                $qs[] = 'prodi=' . $studyProgramId;
+            if ($upskillingCourse && !empty($upskillingCourse['code'])) {
+                $qs[] = 'kursus=' . urlencode((string) $upskillingCourse['code']);
+                $qs[] = 'tier=' . urlencode($selectedTier);
+            } else {
+                if ($package && !empty($package['slug'])) {
+                    $qs[] = 'paket=' . urlencode((string) $package['slug']);
+                }
+                if ($studyProgramId > 0) {
+                    $qs[] = 'prodi=' . $studyProgramId;
+                }
             }
             redirect('/beli-paket' . (!empty($qs) ? '?' . implode('&', $qs) : ''));
         }
@@ -1104,13 +1131,38 @@ class LandingController
         $roleStmt->execute();
         $roleId = (int) $roleStmt->fetchColumn();
         if ($roleId <= 0) {
-            Flash::set('danger', 'Role mahasiswa tidak ditemukan pada database.');
+            Flash::set('danger', 'Role peserta tidak ditemukan pada database.');
             redirect('/beli-paket');
         }
 
-        // Auto-generate unique NIM if student left it blank
+        // Bangun kode penanda tier & kode invoice terstruktur agar pesanan kursus sama (mis. IT-04 T1 vs IT-04 T3) tidak pernah tertukar!
+        $tierMap = [
+            'self_paced' => ['code' => 'T1-SP',  'short' => 'T1', 'marker' => 'T1-SELF-PACED', 'label' => 'Self-Paced Learning'],
+            'standard'   => ['code' => 'T2-STD', 'short' => 'T2', 'marker' => 'T2-STANDARD',   'label' => 'Standard + Live Webinar'],
+            'mentoring'  => ['code' => 'T3-MNT', 'short' => 'T3', 'marker' => 'T3-MENTORING',  'label' => 'Mentoring Kelas Kecil'],
+        ];
+        $tierInfo  = $tierMap[$selectedTier] ?? $tierMap['standard'];
+        $tierCode  = $tierInfo['code'];
+        $tierLabel = $tierInfo['label'];
+
+        $courseCodeDisp  = $upskillingCourse ? strtoupper((string) $upskillingCourse['code']) : strtoupper((string) ($prodi['code'] ?? 'UP'));
+        $courseCodeClean = preg_replace('/[^A-Z0-9]/', '', $courseCodeDisp) ?: 'UP';
+
+        // Hitung nomor urut pesanan khusus untuk kombinasi (Kursus + Tier) ini agar pembelian identik pun tetap bertanda #01, #02, #03...
+        if ($upskillingCourse) {
+            $seqStmt = $pdo->prepare('SELECT COUNT(*) FROM student_subscriptions WHERE upskilling_course_id = :uc AND tier_code = :tc');
+            $seqStmt->execute([':uc' => (int) $upskillingCourse['id'], ':tc' => $tierCode]);
+        } else {
+            $seqStmt = $pdo->prepare('SELECT COUNT(*) FROM student_subscriptions WHERE study_program_id = :sp AND tier_code = :tc');
+            $seqStmt->execute([':sp' => $studyProgramId, ':tc' => $tierCode]);
+        }
+        $orderSeq    = ((int) $seqStmt->fetchColumn()) + 1;
+        $orderMarker = sprintf('[%s | %s #%02d]', $courseCodeDisp, $tierInfo['marker'], $orderSeq);
+        $invoiceCode = sprintf('RB-%s-%s-%s-%s', $courseCodeClean, $tierInfo['short'], date('Ymd'), strtoupper(substr(bin2hex(random_bytes(3)), 0, 5)));
+
+        // Auto-generate unique ID Peserta for new accounts
         $nim = $nimInput;
-        if ($nim === '') {
+        if (!$useExistingAccount && $nim === '') {
             $yearPrefix = date('Y') . str_pad((string) $studyProgramId, 2, '0', STR_PAD_LEFT);
             for ($attempt = 0; $attempt < 15; $attempt++) {
                 $candidate = 'RB' . $yearPrefix . str_pad((string) random_int(100, 9999), 4, '0', STR_PAD_LEFT);
@@ -1126,60 +1178,62 @@ class LandingController
             }
         }
 
-        $invoiceCode = 'RB-' . date('Ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
         $now = new DateTimeImmutable('now');
         $expires = $now->modify('+' . max(1, (int) $package['duration_months']) . ' months');
 
         try {
             $pdo->beginTransaction();
 
-            // 1. Create Mahasiswa user account
-            $insUser = $pdo->prepare(
-                'INSERT INTO users (role_id, username, email, password_hash, full_name, is_active)
-                 VALUES (:role_id, :username, :email, :password_hash, :full_name, 1)'
-            );
-            $insUser->execute([
-                ':role_id' => $roleId,
-                ':username' => $username,
-                ':email' => $email,
-                ':password_hash' => password_hash($password, PASSWORD_BCRYPT),
-                ':full_name' => $fullName,
-            ]);
-            $newUserId = (int) $pdo->lastInsertId();
+            if ($useExistingAccount) {
+                $newUserId = (int) $loggedUser['id'];
+                $newStudentId = (int) $loggedUser['student_id'];
+                $stNim = $pdo->prepare('SELECT nim FROM students WHERE id = :sid LIMIT 1');
+                $stNim->execute([':sid' => $newStudentId]);
+                $nim = (string) ($stNim->fetchColumn() ?: ('RB' . $newStudentId));
+                $username = (string) ($loggedUser['username'] ?? '');
+            } else {
+                // 1. Create Mahasiswa/Peserta user account
+                $insUser = $pdo->prepare(
+                    'INSERT INTO users (role_id, username, email, password_hash, full_name, is_active)
+                     VALUES (:role_id, :username, :email, :password_hash, :full_name, 1)'
+                );
+                $insUser->execute([
+                    ':role_id' => $roleId,
+                    ':username' => $username,
+                    ':email' => $email,
+                    ':password_hash' => password_hash($password, PASSWORD_BCRYPT),
+                    ':full_name' => $fullName,
+                ]);
+                $newUserId = (int) $pdo->lastInsertId();
 
-            // 2. Pick mentor / dosen wali matching chosen study program
-            $advStmt = $pdo->prepare(
-                "SELECT id FROM lecturers WHERE study_program_id = :sp AND status = 'aktif' ORDER BY id ASC LIMIT 1"
-            );
-            $advStmt->execute([':sp' => $studyProgramId]);
-            $advisorId = $advStmt->fetchColumn();
-            if ($advisorId === false) {
-                $advisorId = $pdo->query("SELECT id FROM lecturers WHERE status = 'aktif' ORDER BY id ASC LIMIT 1")->fetchColumn();
+                // 2. Pick mentor matching chosen academy
+                $advStmt = $pdo->prepare(
+                    "SELECT id FROM lecturers WHERE study_program_id = :sp AND status = 'aktif' ORDER BY id ASC LIMIT 1"
+                );
+                $advStmt->execute([':sp' => $studyProgramId]);
+                $advisorId = $advStmt->fetchColumn();
+                if ($advisorId === false) {
+                    $advisorId = $pdo->query("SELECT id FROM lecturers WHERE status = 'aktif' ORDER BY id ASC LIMIT 1")->fetchColumn();
+                }
+
+                // 3. Create student record
+                $insStu = $pdo->prepare(
+                    'INSERT INTO students (user_id, nim, study_program_id, advisor_lecturer_id, entry_year, current_semester, status, phone, address)
+                     VALUES (:user_id, :nim, :sp_id, :advisor_id, :entry_year, 1, "aktif", :phone, :address)'
+                );
+                $insStu->execute([
+                    ':user_id' => $newUserId,
+                    ':nim' => $nim,
+                    ':sp_id' => $studyProgramId,
+                    ':advisor_id' => $advisorId !== false ? (int) $advisorId : null,
+                    ':entry_year' => (int) date('Y'),
+                    ':phone' => $phone,
+                    ':address' => 'Instansi: ' . $campusOrigin,
+                ]);
+                $newStudentId = (int) $pdo->lastInsertId();
             }
 
-            // 3. Create student record
-            $insStu = $pdo->prepare(
-                'INSERT INTO students (user_id, nim, study_program_id, advisor_lecturer_id, entry_year, current_semester, status, phone, address)
-                 VALUES (:user_id, :nim, :sp_id, :advisor_id, :entry_year, 1, "aktif", :phone, :address)'
-            );
-            $insStu->execute([
-                ':user_id' => $newUserId,
-                ':nim' => $nim,
-                ':sp_id' => $studyProgramId,
-                ':advisor_id' => $advisorId !== false ? (int) $advisorId : null,
-                ':entry_year' => (int) date('Y'),
-                ':phone' => $phone,
-                ':address' => 'Asal Kampus: ' . $campusOrigin,
-            ]);
-            $newStudentId = (int) $pdo->lastInsertId();
-
-            // 4. Create active learning package / UP SKILLING subscription (with Session Balance!)
-            $tierLabelMap = [
-                'self_paced' => 'Self-Paced Learning',
-                'standard'   => 'Standard + Live Webinar',
-                'mentoring'  => 'Mentoring Kelas Kecil',
-            ];
-            $tierLabel = $tierLabelMap[$selectedTier] ?? 'Standard + Live Webinar';
+            // 4. Create active UP SKILLING subscription with unique Course+Tier Invoice & Order Marker!
             $amountPaid = (int) $package['price_discount'];
             $totalSessions = max(4, (int) $package['duration_months'] * 4 * (int) $package['sessions_per_week']);
             if ($upskillingCourse) {
@@ -1193,9 +1247,9 @@ class LandingController
 
             $insSub = $pdo->prepare(
                 'INSERT INTO student_subscriptions
-                    (invoice_code, student_id, user_id, package_id, study_program_id, upskilling_course_id, selected_tier, campus_origin, learning_mode, payment_method, amount_paid, total_sessions, remaining_sessions, status, started_at, expires_at)
+                    (invoice_code, student_id, user_id, package_id, study_program_id, upskilling_course_id, selected_tier, tier_code, order_marker, campus_origin, learning_mode, payment_method, amount_paid, total_sessions, remaining_sessions, status, started_at, expires_at)
                  VALUES
-                    (:invoice, :sid, :uid, :pid, :sp_id, :uc_id, :tier, :campus, :mode, :pay, :amount, :tot_ses, :rem_ses, "active", :started, :expires)'
+                    (:invoice, :sid, :uid, :pid, :sp_id, :uc_id, :tier, :tcode, :marker, :campus, :mode, :pay, :amount, :tot_ses, :rem_ses, "active", :started, :expires)'
             );
             $insSub->execute([
                 ':invoice' => $invoiceCode,
@@ -1205,6 +1259,8 @@ class LandingController
                 ':sp_id' => $studyProgramId,
                 ':uc_id' => $upskillingCourse ? (int) $upskillingCourse['id'] : null,
                 ':tier' => $tierLabel,
+                ':tcode' => $tierCode,
+                ':marker' => $orderMarker,
                 ':campus' => $campusOrigin,
                 ':mode' => $learningMode,
                 ':pay' => $paymentMethod,
@@ -1215,7 +1271,7 @@ class LandingController
                 ':expires' => $expires->format('Y-m-d 23:59:59'),
             ]);
 
-            // 5. Auto-enroll student in active semester classes for their chosen major so Portal Mahasiswa & LMS are immediately ready!
+            // 5. Auto-enroll student in active batch classes (safe for existing accounts too!)
             $ayId = (int) $pdo->query('SELECT id FROM academic_years WHERE is_active = 1 ORDER BY id DESC LIMIT 1')->fetchColumn();
             if ($ayId > 0) {
                 $schedStmt = $pdo->prepare(
@@ -1230,24 +1286,32 @@ class LandingController
                 $starterSchedules = $schedStmt->fetchAll();
 
                 if (!empty($starterSchedules)) {
-                    $totalCredits = array_sum(array_map(static fn ($s) => (int) $s['credits'], $starterSchedules));
-                    $insKrs = $pdo->prepare(
-                        'INSERT INTO krs (student_id, academic_year_id, total_credits, status, submitted_at, validated_at, validation_notes)
-                         VALUES (:sid, :ay, :credits, "approved", NOW(), NOW(), :notes)'
-                    );
-                    $insKrs->execute([
-                        ':sid' => $newStudentId,
-                        ':ay' => $ayId,
-                        ':credits' => $totalCredits,
-                        ':notes' => 'Kelas privat otomatis aktif melalui langganan ' . $package['name'] . ' (Invoice ' . $invoiceCode . ').',
-                    ]);
-                    $krsId = (int) $pdo->lastInsertId();
+                    $chkKrs = $pdo->prepare('SELECT id FROM krs WHERE student_id = :sid AND academic_year_id = :ay LIMIT 1');
+                    $chkKrs->execute([':sid' => $newStudentId, ':ay' => $ayId]);
+                    $krsId = (int) $chkKrs->fetchColumn();
 
-                    $insDet = $pdo->prepare(
-                        'INSERT INTO krs_details (krs_id, class_schedule_id, status) VALUES (:kid, :csid, "active")'
-                    );
+                    if ($krsId <= 0) {
+                        $totalCredits = array_sum(array_map(static fn ($s) => (int) $s['credits'], $starterSchedules));
+                        $insKrs = $pdo->prepare(
+                            'INSERT INTO krs (student_id, academic_year_id, total_credits, status, submitted_at, validated_at, validation_notes)
+                             VALUES (:sid, :ay, :credits, "approved", NOW(), NOW(), :notes)'
+                        );
+                        $insKrs->execute([
+                            ':sid' => $newStudentId,
+                            ':ay' => $ayId,
+                            ':credits' => $totalCredits,
+                            ':notes' => 'Auto-enroll UP SKILLING ' . $orderMarker . ' (Invoice ' . $invoiceCode . ').',
+                        ]);
+                        $krsId = (int) $pdo->lastInsertId();
+                    }
+
+                    $chkDet = $pdo->prepare('SELECT id FROM krs_details WHERE krs_id = :kid AND class_schedule_id = :csid LIMIT 1');
+                    $insDet = $pdo->prepare('INSERT INTO krs_details (krs_id, class_schedule_id, status) VALUES (:kid, :csid, "active")');
                     foreach ($starterSchedules as $sc) {
-                        $insDet->execute([':kid' => $krsId, ':csid' => (int) $sc['id']]);
+                        $chkDet->execute([':kid' => $krsId, ':csid' => (int) $sc['id']]);
+                        if (!$chkDet->fetch()) {
+                            $insDet->execute([':kid' => $krsId, ':csid' => (int) $sc['id']]);
+                        }
                     }
                 }
             }
@@ -1258,26 +1322,40 @@ class LandingController
                 $pdo->rollBack();
             }
             Flash::setOld($_POST);
-            Flash::set('danger', 'Gagal memproses langganan: ' . $e->getMessage());
-            redirect('/beli-paket?paket=' . urlencode((string) $package['slug']) . '&prodi=' . $studyProgramId);
-        }
-
-        // Pastikan jika sebelumnya ada sesi login aktif, keluar terlebih dahulu agar langsung diarahkan ke Login Mahasiswa
-        if (Auth::check()) {
-            Auth::logout();
-            Auth::startSession();
+            Flash::set('danger', 'Gagal memproses pendaftaran: ' . $e->getMessage());
+            $errQs = $upskillingCourse ? ('kursus=' . urlencode((string) $upskillingCourse['code']) . '&tier=' . urlencode($selectedTier)) : '';
+            redirect('/beli-paket' . ($errQs !== '' ? '?' . $errQs : ''));
         }
 
         $courseSummary = $upskillingCourse
             ? ($upskillingCourse['code'] . ': ' . $upskillingCourse['title'] . ' (' . $tierLabel . ')')
             : ($package['name'] . ' • ' . $prodi['name']);
 
+        if ($useExistingAccount) {
+            Flash::set(
+                'success',
+                'Pesanan baru berhasil ditambahkan! Penanda Pesanan: ' . $orderMarker
+                . ' • Kode Invoice: ' . $invoiceCode
+                . ' • Program: ' . $courseSummary
+                . ' • Kuota: ' . $totalSessions . ' Sesi.'
+            );
+            redirect('/dashboard');
+        }
+
+        // Pastikan jika sebelumnya ada sesi login aktif (mis. admin/dosen), keluar terlebih dahulu agar diarahkan ke Login Peserta
+        if (Auth::check()) {
+            Auth::logout();
+            Auth::startSession();
+        }
+
         Flash::setOld(['identifier' => $username]);
         Flash::set(
             'success',
-            'Pendaftaran UP SKILLING berhasil diaktifkan! Program: ' . $courseSummary
-            . ' • Invoice: ' . $invoiceCode . ' • Kuota: ' . $totalSessions . ' Pertemuan • ID Peserta: ' . $nim
-            . '. Silakan login ke Ruang Kelas untuk mulai belajar & meraih Sertifikat Digital.'
+            'Pendaftaran UP SKILLING berhasil diaktifkan! Penanda Pesanan: ' . $orderMarker
+            . ' • Kode Invoice: ' . $invoiceCode
+            . ' • Program: ' . $courseSummary
+            . ' • ID Peserta: ' . $nim
+            . '. Silakan login untuk mulai belajar.'
         );
         redirect('/login/mahasiswa');
     }

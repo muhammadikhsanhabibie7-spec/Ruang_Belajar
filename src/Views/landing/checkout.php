@@ -320,6 +320,21 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
                                 &bull; <?= (int) $activeCourse['duration_sessions'] ?> Sesi (<?= (int) $activeCourse['duration_hours'] ?> Jam)
                             <?php endif; ?>
                         </div>
+
+                        <!-- PENANDA PESANAN ANTI-TERTUKAR (COURSE + TIER + URUTAN) -->
+                        <div class="mt-3 p-3 rounded-4" style="background:rgba(255,255,255,0.10);border:1px dashed rgba(251,191,36,0.65);">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+                                <span class="small fw-bold text-warning"><i class="bi bi-tag-fill me-1"></i>PENANDA PESANAN ANTI-TERTUKAR</span>
+                                <span id="sumTierPill" class="badge rounded-pill fw-bold" style="background:#fef3c7;color:#92400e;">T2 &bull; Standard + Live</span>
+                            </div>
+                            <div class="font-monospace fw-bold text-white" style="font-size:0.9rem;" id="sumOrderMarker">
+                                [<?= e($activeCourse['code'] ?? 'IT-01') ?> | T2-STANDARD #auto]
+                            </div>
+                            <div class="small text-white-50 mt-1" style="font-size:0.74rem;">
+                                Kode Invoice: <code class="text-info" id="sumInvoicePreview">RB-<?= e(preg_replace('/[^A-Z0-9]/', '', strtoupper((string) ($activeCourse['code'] ?? 'IT01')))) ?>-T2-<?= date('Ymd') ?>-XXXXX</code><br>
+                                Meski membeli kursus yang sama berkali-kali, setiap pesanan diberi <strong>kode Tier + nomor urut (#01, #02, ...)</strong> agar tidak pernah tertukar di sistem.
+                            </div>
+                        </div>
                     </div>
 
                     <div class="d-flex justify-content-between small mb-2">
@@ -346,6 +361,56 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
             <!-- KOLOM KANAN: FORM REGISTRASI PESERTA & METODE PEMBAYARAN -->
             <div class="col-lg-7">
                 <div class="checkout-card p-4 p-lg-5" style="border-top:4px solid var(--brand-mid);">
+                    <?php if (!empty($loggedInStudent)): ?>
+                        <input type="hidden" name="existing_account" value="1">
+                        <h2 class="h5 fw-bold mb-1" style="font-family:'DM Sans',sans-serif;">
+                            <i class="bi bi-bag-plus-fill text-primary me-2"></i>2. Tambah Pesanan Kursus ke Akun Anda
+                        </h2>
+                        <p class="text-muted small mb-3">
+                            Pesanan baru ini akan dicatat terpisah dengan <strong>Penanda Pesanan &amp; Kode Tier unik</strong> pada akun aktif Anda, sehingga pesanan kursus lama dan baru tidak akan tertukar.
+                        </p>
+
+                        <div class="alert alert-primary border-primary-subtle rounded-4 d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                            <div>
+                                <div class="small text-primary fw-bold"><i class="bi bi-person-check-fill me-1"></i>AKUN PESERTA AKTIF</div>
+                                <div class="fw-bold text-dark"><?= e($loggedInStudent['full_name']) ?> <span class="text-muted fw-normal">(@<?= e($loggedInStudent['username']) ?>)</span></div>
+                                <div class="small text-muted"><?= e($loggedInStudent['email'] ?? '') ?></div>
+                            </div>
+                            <a href="<?= e(url('/dashboard')) ?>" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
+                                <i class="bi bi-speedometer2 me-1"></i>Lihat Pesanan Saya
+                            </a>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="learningMode" class="form-label fw-semibold">Mode Pembelajaran <span class="text-danger">*</span></label>
+                                <select class="form-select" id="learningMode" name="learning_mode" required>
+                                    <?php foreach (['Online Interaktif', 'Tatap Muka', 'Hybrid'] as $mode): ?>
+                                        <option value="<?= e($mode) ?>" <?= $selectedMode === $mode ? 'selected' : '' ?>><?= e($mode) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Metode Pembayaran <span class="text-danger">*</span></label>
+                                <select class="form-select" id="paymentMethod" name="payment_method" required>
+                                    <?php foreach (['QRIS Instant', 'Transfer Virtual Account BCA', 'Transfer Virtual Account Mandiri', 'E-Wallet GoPay / OVO / DANA'] as $pm): ?>
+                                        <option value="<?= e($pm) ?>" <?= $selectedPay === $pm ? 'selected' : '' ?>><?= e($pm) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+
+                            <div class="col-12 pt-2">
+                                <div class="alert alert-success bg-success-subtle border-success-subtle small mb-3">
+                                    <i class="bi bi-tag-fill me-1"></i>
+                                    Pesanan baru akan langsung diterbitkan dengan <strong>Penanda Pesanan unik (Kursus + Tier + Nomor Urut)</strong> dan langsung muncul di <strong>Daftar Pesanan Aktif</strong> pada Beranda Belajar Anda.
+                                </div>
+                                <button type="submit" class="btn btn-activate w-100">
+                                    <i class="bi bi-shield-check me-2"></i>Konfirmasi &amp; Tambahkan Pesanan Bertanda ke Akun Saya <i class="bi bi-arrow-right ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    <?php else: ?>
                     <h2 class="h5 fw-bold mb-1" style="font-family:'DM Sans',sans-serif;">
                         <i class="bi bi-person-vcard-fill text-primary me-2"></i>2. Registrasi Akun Peserta UP SKILLING
                     </h2>
@@ -425,13 +490,14 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
                         <div class="col-12 pt-2">
                             <div class="alert alert-success bg-success-subtle border-success-subtle small mb-3">
                                 <i class="bi bi-info-circle-fill me-1"></i>
-                                Begitu pendaftaran dikonfirmasi, akun peserta UP SKILLING langsung diaktifkan dan Anda akan <strong>otomatis diarahkan ke Halaman Login</strong> untuk mengakses Ruang Kelas &amp; Sertifikat Digital.
+                                Begitu pendaftaran dikonfirmasi, akun peserta UP SKILLING langsung diaktifkan dengan <strong>Penanda Pesanan &amp; Kode Tier unik</strong> lalu diarahkan ke Halaman Login.
                             </div>
                             <button type="submit" class="btn btn-activate w-100">
                                 <i class="bi bi-shield-check me-2"></i>Konfirmasi Pembayaran &amp; Daftar UP SKILLING <i class="bi bi-arrow-right ms-1"></i>
                             </button>
                         </div>
                     </div>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -483,10 +549,30 @@ $defaultPkgId = (int) ($selectedPackageId ?? ($packages[0]['id'] ?? 1));
         });
 
         const total = activeTier === 'self_paced' ? pSelf : (activeTier === 'mentoring' ? pMent : pStd);
-        document.getElementById('sumCourseTitle').textContent = (opt.dataset.code || '') + ' — ' + (opt.dataset.title || '');
+        const cCode = (opt.dataset.code || 'IT-01').toUpperCase();
+        const cClean = cCode.replace(/[^A-Z0-9]/g, '');
+        const todayYmd = '<?= date('Ymd') ?>';
+        const tierVisual = {
+            self_paced: { short: 'T1', marker: 'T1-SELF-PACED', label: 'T1 • Self-Paced', bg: '#e0f2fe', fg: '#0369a1' },
+            standard:   { short: 'T2', marker: 'T2-STANDARD',   label: 'T2 • Standard + Live', bg: '#fef3c7', fg: '#92400e' },
+            mentoring:  { short: 'T3', marker: 'T3-MENTORING',  label: 'T3 • Mentoring Kelas Kecil', bg: '#7c3aed', fg: '#ffffff' }
+        }[activeTier] || { short: 'T2', marker: 'T2-STANDARD', label: 'T2 • Standard + Live', bg: '#fef3c7', fg: '#92400e' };
+
+        document.getElementById('sumCourseTitle').textContent = cCode + ' — ' + (opt.dataset.title || '');
         document.getElementById('sumTierMeta').textContent = activeTierName + ' • ' + (opt.dataset.sessions || '8') + ' Sesi (' + (opt.dataset.hours || '24') + ' Jam)';
         document.getElementById('sumAccessDays').textContent = (opt.dataset.access || '120') + ' Hari';
         document.getElementById('sumTotal').textContent = fmtRp(total);
+
+        const pillEl = document.getElementById('sumTierPill');
+        if (pillEl) {
+            pillEl.textContent = tierVisual.label;
+            pillEl.style.background = tierVisual.bg;
+            pillEl.style.color = tierVisual.fg;
+        }
+        const markerEl = document.getElementById('sumOrderMarker');
+        if (markerEl) markerEl.textContent = '[' + cCode + ' | ' + tierVisual.marker + ' #auto]';
+        const invEl = document.getElementById('sumInvoicePreview');
+        if (invEl) invEl.textContent = 'RB-' + cClean + '-' + tierVisual.short + '-' + todayYmd + '-XXXXX';
     }
 
     if (courseSel) courseSel.addEventListener('change', syncCheckout);

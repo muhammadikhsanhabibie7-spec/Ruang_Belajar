@@ -106,18 +106,31 @@ class DashboardService
             $recentKrs = $stmtRecent->fetchAll();
         }
 
-        $recentSubscriptions = $pdo->query(
-            "SELECT ss.invoice_code, ss.learning_mode, ss.payment_method, ss.amount_paid, ss.status, ss.started_at, ss.expires_at, ss.campus_origin,
-                    u.full_name AS student_name, s.nim,
-                    lp.name AS package_name, sp.code AS prodi_code, sp.name AS prodi_name
-             FROM student_subscriptions ss
-             INNER JOIN students s ON s.id = ss.student_id
-             INNER JOIN users u ON u.id = ss.user_id
-             INNER JOIN learning_packages lp ON lp.id = ss.package_id
-             INNER JOIN study_programs sp ON sp.id = ss.study_program_id
-             ORDER BY ss.created_at DESC
-             LIMIT 8"
-        )->fetchAll();
+        $tierFilter = strtoupper(trim((string) ($_GET['tier'] ?? '')));
+        $subSql = "SELECT ss.id, ss.invoice_code, ss.selected_tier, ss.tier_code, ss.order_marker,
+                          ss.learning_mode, ss.payment_method, ss.amount_paid,
+                          ss.total_sessions, ss.remaining_sessions, ss.status, ss.started_at, ss.expires_at, ss.campus_origin,
+                          u.full_name AS student_name, s.nim,
+                          lp.name AS package_name, sp.code AS prodi_code, sp.name AS prodi_name,
+                          uc.code AS upskilling_code, uc.title AS upskilling_title,
+                          ua.short_name AS academy_short
+                   FROM student_subscriptions ss
+                   INNER JOIN students s ON s.id = ss.student_id
+                   INNER JOIN users u ON u.id = ss.user_id
+                   INNER JOIN learning_packages lp ON lp.id = ss.package_id
+                   INNER JOIN study_programs sp ON sp.id = ss.study_program_id
+                   LEFT JOIN upskilling_courses uc ON uc.id = ss.upskilling_course_id
+                   LEFT JOIN upskilling_academies ua ON ua.id = uc.academy_id
+                   WHERE 1=1";
+        $subParams = [];
+        if (in_array($tierFilter, ['T1-SP', 'T2-STD', 'T3-MNT'], true)) {
+            $subSql .= ' AND ss.tier_code = :tc';
+            $subParams[':tc'] = $tierFilter;
+        }
+        $subSql .= ' ORDER BY ss.created_at DESC, ss.id DESC LIMIT 25';
+        $stSubAdm = $pdo->prepare($subSql);
+        $stSubAdm->execute($subParams);
+        $recentSubscriptions = $stSubAdm->fetchAll();
 
         return [
             'activeYear' => $activeYear,
@@ -127,6 +140,7 @@ class DashboardService
             'gradeDist' => $gradeDist,
             'recentKrs' => $recentKrs,
             'recentSubscriptions' => $recentSubscriptions,
+            'tierFilter' => $tierFilter,
         ];
     }
 
@@ -302,11 +316,11 @@ class DashboardService
              LEFT JOIN upskilling_courses uc ON uc.id = ss.upskilling_course_id
              LEFT JOIN upskilling_academies ua ON ua.id = uc.academy_id
              WHERE ss.student_id = :sid
-             ORDER BY ss.id DESC
-             LIMIT 1"
+             ORDER BY ss.id DESC"
         );
         $stmtSub->execute([':sid' => $studentId]);
-        $subscription = $stmtSub->fetch() ?: null;
+        $allSubscriptions = $stmtSub->fetchAll();
+        $subscription = $allSubscriptions[0] ?? null;
 
         $gamification = (new GamificationService())->getStudentGamification($studentId, (float) ($transcript['ipk'] ?? 0));
 
@@ -319,6 +333,7 @@ class DashboardService
             'totalMeetings' => (int) $att['total_meetings'],
             'advisor' => $advisor,
             'subscription' => $subscription,
+            'subscriptions' => $allSubscriptions,
             'gamification' => $gamification,
         ];
     }

@@ -251,3 +251,18 @@ if (!function_exists('role_label_badge')) {
         };
     }
 }
+
+if (!function_exists('rb_tier_badge')) {
+    function rb_tier_badge(?string $tierCode, ?string $tierLabel = null): string
+    {
+        $tc = strtoupper(trim((string) $tierCode));
+        $tl = strtolower(trim((string) $tierLabel));
+        if ($tc === 'T1-SP' || $tc === 'T1' || str_contains($tl, 'self')) {
+            return '<span class="badge rounded-pill fw-bold" style="background:#e0f2fe;color:#0369a1;border:1px solid #7dd3fc;"><i class="bi bi-play-circle-fill me-1"></i>T1 &bull; Self-Paced</span>';
+        }
+        if ($tc === 'T3-MNT' || $tc === 'T3' || str_contains($tl, 'mentor')) {
+            return '<span class="badge rounded-pill fw-bold text-white" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);border:1px solid #5b21b6;"><i class="bi bi-gem me-1"></i>T3 &bull; Mentoring Kelas Kecil</span>';
+        }
+        return '<span class="badge rounded-pill fw-bold" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;"><i class="bi bi-camera-video-fill me-1"></i>T2 &bull; Standard + Live</span>';
+    }
+}
