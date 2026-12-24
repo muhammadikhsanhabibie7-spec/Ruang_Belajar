@@ -56,19 +56,6 @@ $isAdminPortal = ($cfg['portal'] ?? '') === 'admin';
             <?= rb_lang_switcher(false) ?>
         </div>
 
-        <?php $curPortal = (string) ($cfg['portal'] ?? 'mahasiswa'); ?>
-        <div class="d-flex flex-wrap gap-1 mb-3 p-1 bg-light rounded-3 border">
-            <a href="<?= e(url('/login/mahasiswa')) ?>" class="btn btn-sm flex-fill fw-semibold <?= $curPortal === 'mahasiswa' ? 'btn-primary shadow-sm' : 'btn-light text-muted border-0' ?>">
-                <i class="bi bi-person-badge-fill me-1"></i>Peserta
-            </a>
-            <a href="<?= e(url('/login/dosen')) ?>" class="btn btn-sm flex-fill fw-semibold <?= $curPortal === 'dosen' ? 'btn-success shadow-sm' : 'btn-light text-muted border-0' ?>" style="<?= $curPortal === 'dosen' ? 'background:#0f766e;border-color:#0f766e;' : '' ?>">
-                <i class="bi bi-person-video3 me-1"></i>Tutor / Kepala
-            </a>
-            <a href="<?= e(url('/login/admin')) ?>" class="btn btn-sm flex-fill fw-semibold <?= $curPortal === 'admin' ? 'btn-dark shadow-sm' : 'btn-light text-muted border-0' ?>">
-                <i class="bi bi-shield-lock-fill me-1"></i>Admin
-            </a>
-        </div>
-
         <?php foreach ($flashMessages as $flash): ?>
             <div class="alert alert-<?= e($flash['type']) ?> py-2 small"><?= e($flash['message']) ?></div>
         <?php endforeach; ?>

@@ -148,9 +148,10 @@ try {
     $pdo->exec("UPDATE session_reschedules SET reason = 'Bentrok dengan jadwal kerja lembur pada hari Senin pagi.', review_notes = 'Disetujui, sesi live dipindahkan ke Rabu malam pukul 19:00 WIB.' WHERE id = 1");
     $pdo->exec("UPDATE session_reschedules SET reason = 'Izin mengikuti kegiatan komunitas teknologi, mohon pindah ke hari Kamis sore.' WHERE id = 2");
 
-    // 9. Portofolio Proyek Akhir (tabel student_portfolios)
-    $pdo->exec("UPDATE student_portfolios SET title = 'Platform LMS Kursus Nonformal & Sertifikasi Digital PHP MVC', description = 'Membangun platform kursus nonformal lengkap dengan 3 tier belajar, ruang kelas interaktif, penilaian Tugas Mandiri per sesi, dan cetak Sertifikat Kompetensi Digital PDF otomatis.', project_url = 'https://github.com/ruangbelajar-demo/up-skilling-lms' WHERE id = 1");
-    $pdo->exec("UPDATE student_portfolios SET title = 'Analisis Sentimen Ulasan Peserta Kursus Menggunakan Python AI', description = 'Model Machine Learning untuk menganalisis kepuasan peserta kursus daring dengan akurasi uji 91,4% pada dataset 2.500 ulasan.' WHERE id = 2");
+    // 9. Portofolio Proyek Akhir (tabel student_portfolios — arahkan ke link GitHub/Figma aktif agar tidak 404)
+    $pdo->exec("UPDATE student_portfolios SET title = 'Platform LMS Kursus Nonformal & Sertifikasi Digital PHP MVC', description = 'Membangun platform kursus nonformal lengkap dengan 3 tier belajar, ruang kelas interaktif, penilaian Tugas Mandiri per sesi, dan cetak Sertifikat Kompetensi Digital PDF otomatis.', project_url = 'https://github.com/muhammadikhsanhabibie7-spec/Ruang_Belajar' WHERE id = 1");
+    $pdo->exec("UPDATE student_portfolios SET title = 'Analisis Sentimen Ulasan Peserta Kursus Menggunakan Python AI', description = 'Model Machine Learning untuk menganalisis kepuasan peserta kursus daring dengan akurasi uji 91,4% pada dataset 2.500 ulasan.', project_url = 'https://github.com/muhammadikhsanhabibie7-spec/Ruang_Belajar/tree/main/docs%20alur%20kerja' WHERE id = 2");
+    $pdo->exec("UPDATE student_portfolios SET project_url = 'https://github.com/muhammadikhsanhabibie7-spec' WHERE id = 4 AND project_url LIKE '%ruangbelajar-demo%'");
 
     // 10. Konten LMS E-Learning (assignments, discussions, sessions, submissions)
     $pdo->exec("UPDATE elearning_assignments SET
