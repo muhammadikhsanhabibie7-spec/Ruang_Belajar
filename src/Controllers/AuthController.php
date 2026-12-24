@@ -86,7 +86,7 @@ class AuthController
                 'form_title' => 'Masuk Portal Peserta',
                 'form_sub' => 'Gunakan Username, ID Peserta, atau Email yang Anda daftarkan.',
                 'id_label' => 'ID Peserta / Username / Email',
-                'id_placeholder' => 'Contoh: ahmad.rizky atau username akun Anda',
+                'id_placeholder' => 'Contoh: 202401001 atau ahmad.rizky@peserta.ruangbelajar.id',
                 'action' => '/login/mahasiswa',
                 'gradient' => 'linear-gradient(155deg,#070e33 0%,#0c1f5c 58%,#0f4c81 100%)',
                 'accent_border' => '#1d4ed8',
@@ -180,7 +180,8 @@ class AuthController
             redirect($cfg['action']);
         }
 
-        $result = Auth::attempt($identifier, $password, $cfg['allowed_roles']);
+        // Auto-detect semua role aktif dari portal login mana pun agar akun valid tidak terblokir karena beda URL login
+        $result = Auth::attempt($identifier, $password, null);
         if (!$result['ok']) {
             Flash::setOld($_POST);
             Flash::set('danger', $result['message']);

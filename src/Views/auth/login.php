@@ -28,7 +28,7 @@ $isAdminPortal = ($cfg['portal'] ?? '') === 'admin';
         <div class="position-relative" style="z-index:3;">
             <div class="mb-4 pt-2">
                 <a href="<?= e(url('/')) ?>" class="text-decoration-none d-inline-block">
-                    <?= rb_brand_logo(true, lang_t('brand_sub') . ' & LMS', 42) ?>
+                    <?= rb_brand_logo(true, lang_t('brand_sub'), 42) ?>
                 </a>
             </div>
             <span class="badge mb-2" style="background:<?= $isAdminPortal ? 'rgba(220,38,38,0.28)' : 'rgba(22,163,74,0.25)' ?>;border:1px solid <?= $isAdminPortal ? 'rgba(248,113,113,0.45)' : 'rgba(74,222,128,0.4)' ?>;color:<?= $isAdminPortal ? '#fecaca' : '#bbf7d0' ?>;">
@@ -54,6 +54,19 @@ $isAdminPortal = ($cfg['portal'] ?? '') === 'admin';
                 <p class="text-muted small mb-0"><?= e($cfg['form_sub']) ?></p>
             </div>
             <?= rb_lang_switcher(false) ?>
+        </div>
+
+        <?php $curPortal = (string) ($cfg['portal'] ?? 'mahasiswa'); ?>
+        <div class="d-flex flex-wrap gap-1 mb-3 p-1 bg-light rounded-3 border">
+            <a href="<?= e(url('/login/mahasiswa')) ?>" class="btn btn-sm flex-fill fw-semibold <?= $curPortal === 'mahasiswa' ? 'btn-primary shadow-sm' : 'btn-light text-muted border-0' ?>">
+                <i class="bi bi-person-badge-fill me-1"></i>Peserta
+            </a>
+            <a href="<?= e(url('/login/dosen')) ?>" class="btn btn-sm flex-fill fw-semibold <?= $curPortal === 'dosen' ? 'btn-success shadow-sm' : 'btn-light text-muted border-0' ?>" style="<?= $curPortal === 'dosen' ? 'background:#0f766e;border-color:#0f766e;' : '' ?>">
+                <i class="bi bi-person-video3 me-1"></i>Tutor / Kepala
+            </a>
+            <a href="<?= e(url('/login/admin')) ?>" class="btn btn-sm flex-fill fw-semibold <?= $curPortal === 'admin' ? 'btn-dark shadow-sm' : 'btn-light text-muted border-0' ?>">
+                <i class="bi bi-shield-lock-fill me-1"></i>Admin
+            </a>
         </div>
 
         <?php foreach ($flashMessages as $flash): ?>
